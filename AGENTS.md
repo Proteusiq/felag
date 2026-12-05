@@ -22,7 +22,8 @@ Break any of these and the project stops being what it claims to be.
    uv scripts with inline PEP 723 dependencies.
 4. **Generated data is generated; written data is written.** `tools/content.py`
    owns `questions.jsonl`, `eras.jsonl`, `sagas.jsonl`, `sources.json` and the
-   explicitly accepted `material.json` stamp. It must never write `explanations.jsonl`,
+   explicitly accepted `material.json` stamp; `tools/dates.py` owns `exams.json`.
+   Neither may write `explanations.jsonl`,
    `currency.jsonl`, `kinship.jsonl`, `principles.jsonl`, `stories.jsonl` or
    `further.json` —
    those are human judgement, joined by id.
@@ -78,6 +79,14 @@ commit `data/material.json`, and rerun the sequence.
 
 Then, by hand: write explanations for the uncovered questions, and rule on the
 proposed pairs.
+
+## When SIRI publishes next year's dates
+
+By 1 October, as a PDF linked from their table. The monthly workflow runs
+`uv run tools/dates.py` and opens a `content/dates` pull request. Read every
+date against the PDF before merging; the countdown on both the shore and the
+road counts to the first date that has not passed, and that is the one number
+on the site somebody plans a fee and a year around.
 
 ## Ruling on kinship pairs
 

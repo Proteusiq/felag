@@ -1,7 +1,8 @@
 name: Refresh question bank
 
-# SIRI publishes a new exam roughly twice a year, and replaces the whole
-# læremateriale each August. Checking monthly is generous and cheap.
+# SIRI publishes a new exam roughly twice a year, replaces the whole
+# læremateriale each August, and publishes next year's sittings by 1 October.
+# Checking monthly is generous and cheap.
 on:
   schedule:
     - cron: '0 6 1 * *'
@@ -60,4 +61,47 @@ jobs:
             data/eras.jsonl
             data/sagas.jsonl
             data/sources.json
+          delete-branch: true
+
+  # A job of its own, on a branch of its own, so a læremateriale reissue that
+  # stops the bank cannot also stop the countdown. SIRI publishes the following
+  # year's sittings by 1 October, so the November run at the latest carries
+  # them here half a year before the first one.
+  dates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Read the sittings
+        run: |
+          set -o pipefail
+          uv run tools/dates.py | tee summary.txt
+
+      - name: Summarise
+        run: |
+          {
+            echo "Indfødsretsprøven dates read from SIRI's own page and PDF:"
+            echo "https://danskogproever.dk/tilmeldingsfrister-og-proevedatoer/"
+            echo
+            echo '```'
+            cat summary.txt
+            echo '```'
+            echo
+            echo "Check each date against the linked PDF before merging. The countdown"
+            echo "on the site counts to the first one that has not passed."
+          } > body.md
+          cat body.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: content/dates
+          title: 'Content: new Indfødsretsprøven dates from SIRI'
+          body-path: body.md
+          commit-message: 'content: read Indfødsretsprøven dates from danskogproever.dk'
+          add-paths: |
+            data/exams.json
           delete-branch: true

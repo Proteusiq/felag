@@ -1,12 +1,14 @@
 const FILES = [
   'questions', 'explanations', 'currency', 'principles', 'eras', 'sagas',
-  'stories', 'further', 'kinship', 'sources',
+  'stories', 'further', 'kinship', 'sources', 'exams',
 ];
+
+const EXAM_SOURCE = 'https://danskogproever.dk/tilmeldingsfrister-og-proevedatoer/';
 
 const lines = (text) => text.split('\n').filter(Boolean).map((line) => JSON.parse(line));
 
 async function grab(name) {
-  const extension = ['further', 'sources'].includes(name) ? 'json' : 'jsonl';
+  const extension = ['further', 'sources', 'exams'].includes(name) ? 'json' : 'jsonl';
   const path = `./data/${name}.${extension}`;
   const response = await fetch(path);
   if (!response.ok) throw new Error(`Mangler ${path}`);
@@ -23,6 +25,13 @@ export async function loadContent() {
   const eras = lines(data.eras);
   const sagas = lines(data.sagas);
   const further = JSON.parse(data.further);
+  // Written by tools/dates.py, but still the only thing here that becomes a
+  // number on the page with a deadline behind it, so a malformed entry is
+  // dropped rather than counted down to.
+  const exams = JSON.parse(data.exams);
+  const examDates = (Array.isArray(exams.dates) ? exams.dates : [])
+    .filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)))
+    .sort();
   const stories = lines(data.stories).map((story) => ({
     ...story,
     further: further[story.id] ?? [],
@@ -54,6 +63,7 @@ export async function loadContent() {
     bank,
     bankById: new Map(bank.map((question) => [question.id, question])),
     sources,
+    exams: { dates: examDates, source: EXAM_SOURCE },
     principles,
     eras,
     sagas,

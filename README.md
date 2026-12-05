@@ -6,7 +6,7 @@
 
 [![Open the site](https://img.shields.io/badge/Begynd%20vandringen-proteusiq.github.io%2Ffelag-d3a24c?style=for-the-badge)](https://proteusiq.github.io/felag/)
 
-[![Version](https://img.shields.io/badge/version-0.0.58-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
+[![Version](https://img.shields.io/badge/version-0.0.59-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
 [![Questions](https://img.shields.io/badge/spørgsmål-544-223448?style=flat-square)](data/questions.jsonl)
 [![Papers](https://img.shields.io/badge/prøver-14%20(2020–2026)-223448?style=flat-square)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/forberedelse-til-indfoedsretsproeven/)
 [![Price](https://img.shields.io/badge/pris-0%20kr-8fae8c?style=flat-square)](#)
@@ -79,8 +79,8 @@ Beyond them stand:
 - **Fortællinger**, cited stories that join people, periods and questions into understanding
 - **Sagaerne**, explanations from the læremateriale, cut into 58 stretches and sized by how much of the exam came off each one
 
-And on the road itself, the only date that matters: how many days until the ship
-puts in.
+And on the shore and on the road, the only date that matters: how many days
+until the ship puts in.
 
 A challenge is a link and nothing else. Against the same question-bank version,
 the seed rebuilds the identical paper in the same order with the same option
@@ -200,24 +200,32 @@ rule, and the traps, which are always two facts wearing one answer.
 ## The tide table
 
 SIRI holds the test twice a year, in May or June and in November or December,
-and publishes the coming year's dates by 1 October. Félag carries the next one
-in a single object at the head of `js/app.js`, beside the day it was last
-checked against the source:
+and publishes the coming year's dates by 1 October, as a PDF linked from
+[their own table](https://danskogproever.dk/tilmeldingsfrister-og-proevedatoer/).
+`tools/dates.py` reads that PDF and writes every sitting it finds into
+`data/exams.json`:
 
-```js
-const EXAM = { date: '2027-05-26', checked: '2026-12-05', source: '…' };
+```json
+{ "dates": ["2027-05-26", "2027-11-24"], "source": "…" }
 ```
 
-One line on the road says how many days remain. Not a card: three of those
-stand above it already, and a fourth would compete with the thing you came to
-click. Deadlines, fees and enrolment are SIRI's business and are left to SIRI.
+The page's own sentence, *"Indfødsretsprøven afholdes næste gang den …"*, is a
+second witness. If it names a day the PDF does not hold, the tool fails rather
+than write a countdown to the wrong one.
+
+The count stands in two places. On the shore it is a fourth fact beside the
+bank's own numbers, so it is there before anybody has chosen a guide. On the
+road it is one line below the destinations. Not a card: three of those stand
+above it already, and a fourth would compete with the thing you came to click.
+Deadlines, fees and enrolment are SIRI's business and are left to SIRI.
 
 > [!IMPORTANT]
-> **Twice a year, somebody must look this up.** The line refuses to count
-> downwards past its own date: once `date` is in the past it shows no number at
-> all, only the way to
-> [SIRI's own table](https://danskogproever.dk/tilmeldingsfrister-og-proevedatoer/).
-> A confidently wrong date here is worse than no date.
+> **Nobody has to remember to look this up.** The monthly workflow runs
+> `tools/dates.py` in a job of its own and raises a pull request when SIRI
+> publishes a new year, so the 2028 sittings arrive by November 2027 at the
+> latest. Read them against the PDF before merging. Should every date in the
+> file pass anyway, the count shows no number at all, only the way to SIRI's
+> table. A confidently wrong date is worse than no date.
 
 ## The law of the Ting
 
@@ -272,6 +280,7 @@ uv run tools/content.py stamp    # accept a reissue after human review
 uv run tools/kinship.py           # check data/kinship.jsonl is whole
 uv run tools/kinship.py --propose # print pairs nobody has ruled on yet
 uv run tools/stories.py           # check every story, page and question id
+uv run tools/dates.py             # read the coming sittings off SIRI's page
 ```
 
 `AGENTS.md` has the whole sequence for when SIRI publishes a new paper, and the
@@ -312,7 +321,9 @@ js/sound.js              synthesised answer cues
 tools/content.py         uv script: fetch, read, ground in the material
 tools/kinship.py         propose and check kinship; never writes it
 tools/stories.py         check authored stories, citations and further reading
+tools/dates.py           uv script: read the coming sittings off SIRI's page
 data/sagas.jsonl         the material cut into readable stretches, derived
+data/exams.json          the coming sittings, read off SIRI's page
 data/kinship.jsonl       questions that teach one fact, written by hand
 data/stories.jsonl       connected learning stories, written and cited by hand
 data/further.json        optional institutional reading, joined by story id

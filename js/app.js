@@ -51,19 +51,13 @@ const store = () => profiles.storage(state.profile);
 const RULES = { total: 45, pass: 36, values: 5, valuesPass: 4, minutes: 45 };
 
 /**
- * The next sitting, as SIRI publishes it. Two sittings a year, in May/June and
- * November/December, and the dates for the following year appear on their page
- * by 1 October. So this needs updating roughly twice a year, and the whole
- * card refuses to draw once the date is past rather than counting downwards
- * into the negative: a confidently wrong date here costs somebody a year and a
- * fee, so no card is the safe failure.
- * Source: https://danskogproever.dk/tilmeldingsfrister-og-proevedatoer/
+ * The sittings, as SIRI publishes them, come from data/exams.json, which
+ * tools/dates.py reads off SIRI's own page and PDF each month. The countdown
+ * takes the first one that has not passed, and once every listed date is behind
+ * it, it shows no number at all rather than count into the negative: a
+ * confidently wrong date costs somebody a year and a fee, so no number is the
+ * safe failure.
  */
-const EXAM = {
-  date: '2027-05-26',
-  checked: '2026-12-05',
-  source: 'https://danskogproever.dk/tilmeldingsfrister-og-proevedatoer/',
-};
 const NUMERAL = ['Nul', 'Én', 'To', 'Tre', 'Fire', 'Fem', 'Seks', 'Syv', 'Otte', 'Ni', 'Ti'];
 
 const state = {
@@ -502,24 +496,48 @@ function daysTo(iso) {
   return Math.round((Date.parse(`${iso}T00:00:00Z`) - today) / 86400000);
 }
 
+function nextExam() {
+  for (const date of state.exams?.dates ?? []) {
+    const left = daysTo(date);
+    if (left >= 0) {
+      const when = new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'long', year: 'numeric' })
+        .format(new Date(`${date}T00:00:00Z`));
+      return { left, when };
+    }
+  }
+  return null;
+}
+
 function renderExamDate() {
-  const left = daysTo(EXAM.date);
-  // Past its own date it knows only that it is out of date, so it stops
+  const exam = nextExam();
+  const source = state.exams?.source;
+  // Past its last date it knows only that it is out of date, so it stops
   // counting and points at the table that is still right.
-  if (left < 0) {
+  if (!exam) {
     $('examDate').innerHTML = `<em>Næste prøvedato offentliggøres af
-      <a href="${EXAM.source}" target="_blank" rel="noopener">SIRI</a>.</em>`;
+      <a href="${source}" target="_blank" rel="noopener">SIRI</a>.</em>`;
     return;
   }
   // No weekday: it is one more word between you and the date itself.
-  const when = new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'long', year: 'numeric' })
-    .format(new Date(`${EXAM.date}T00:00:00Z`));
   $('examDate').innerHTML = `
     <span class="landing-boat" aria-hidden="true">${BOAT}</span>
-    <b>${left === 0 ? 'I dag' : `${left} ${left === 1 ? 'dag' : 'dage'}`}</b>
-    <em>${left === 0
+    <b>${exam.left === 0 ? 'I dag' : `${exam.left} ${exam.left === 1 ? 'dag' : 'dage'}`}</b>
+    <em>${exam.left === 0
       ? 'Indfødsretsprøven er i dag.'
-      : `til Indfødsretsprøven · den <a href="${EXAM.source}" target="_blank" rel="noopener" title="Kontrolleret ${EXAM.checked}">${when}</a>`}</em>`;
+      : `til Indfødsretsprøven · den <a href="${source}" target="_blank" rel="noopener" title="Kilde: SIRI">${exam.when}</a>`}</em>`;
+}
+
+/* The shore carries the same date as a fourth fact beside the bank's own
+   numbers, so it is there before anybody has chosen a guide. */
+function renderWelcomeExam() {
+  const exam = nextExam();
+  const source = state.exams?.source;
+  $('welcomeNextDays').textContent = exam ? (exam.left === 0 ? 'I dag' : exam.left.toLocaleString('da-DK')) : '–';
+  $('welcomeNextLabel').innerHTML = !exam
+    ? `næste prøvedato hos <a href="${source}" target="_blank" rel="noopener">SIRI</a>`
+    : exam.left === 0
+      ? `er prøvedagen · <a href="${source}" target="_blank" rel="noopener">SIRI</a>`
+      : `${exam.left === 1 ? 'dag' : 'dage'} til prøven · <a href="${source}" target="_blank" rel="noopener">${exam.when}</a>`;
 }
 
 function showTraining() {
@@ -1338,6 +1356,7 @@ async function main() {
   $('shoreQuestionCount').textContent = `En historisk bank på ${state.bank.length.toLocaleString('da-DK')} rigtige spørgsmål`;
   $('welcomePapers').textContent = state.paperCount.toLocaleString('da-DK');
   $('welcomeHalls').textContent = HALLS.length.toLocaleString('da-DK');
+  renderWelcomeExam();
   $('valuesAsked').textContent = state.valuesAsked.toLocaleString('da-DK');
   $('valuesUnique').textContent = state.valuesUnique.toLocaleString('da-DK');
 
