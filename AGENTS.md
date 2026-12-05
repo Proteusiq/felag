@@ -21,7 +21,7 @@ Break any of these and the project stops being what it claims to be.
 3. **No dependencies in the site.** `js/` is plain ES modules. Tools may use
    uv scripts with inline PEP 723 dependencies.
 4. **Generated data is generated; written data is written.** `tools/content.py`
-   owns `questions.jsonl`, `eras.jsonl`, `sagas.jsonl`, `sources.json` and the
+   owns `questions.jsonl`, `eras.jsonl`, `sagas.jsonl`, `papers.jsonl`, `sources.json` and the
    explicitly accepted `material.json` stamp; `tools/dates.py` owns `exams.json`.
    Neither may write `explanations.jsonl`,
    `currency.jsonl`, `kinship.jsonl`, `principles.jsonl`, `stories.jsonl` or

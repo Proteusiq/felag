@@ -193,6 +193,11 @@ const DESTINATIONS = [
     id: 'alting', da: 'Altinget', en: 'The full test', accent: '--thor', icon: 'parliament',
     blurb: '45 spørgsmål på 45 minutter. Feedback og kilder vises efter aflevering.', tag: '45 spørgsmål',
   },
+  {
+    id: 'proever', da: 'Tidligere prøver', en: 'Past papers', accent: '--ingrid', icon: 'constitution',
+    blurb: 'SIRIs offentliggjorte prøver, én ad gangen, i den rækkefølge spørgsmålene blev stillet, på tid og med prøvens eget beståkrav.',
+    tag: 'Som de blev stillet',
+  },
 ];
 
 function modeCard(mode, index) {
@@ -233,7 +238,7 @@ const renderWelcomeJourney = () => halls.renderWelcome(RUNESTONE_ICON);
 
 const RESTORABLE_VIEWS = new Set([
   'viewPath', 'viewTraining', 'viewHalls', 'viewSagaer', 'viewStories', 'viewStory',
-  'viewSagas', 'viewMap', 'viewTime', 'viewArena', 'viewTing',
+  'viewSagas', 'viewMap', 'viewTime', 'viewArena', 'viewTing', 'viewPapers',
 ]);
 const routeKey = () => state.profile ? `felag.route.${state.profile.slug}` : null;
 
@@ -263,6 +268,7 @@ function restoreRoute(route) {
   } else if (route.view === 'viewMap') showMap();
   else if (route.view === 'viewTime') showTime();
   else if (route.view === 'viewArena') showArena();
+  else if (route.view === 'viewPapers') showPapers();
   else if (route.view === 'viewTing') {
     assemblyDoor = route.origin === 'map' ? showMap : showTraining;
     showTing();
@@ -271,7 +277,8 @@ function restoreRoute(route) {
 }
 
 /** Leaving a drill returns where it was started from, not to the map. */
-const leave = (mode) => mode?.hall ? hallDoor()
+const leave = (mode) => mode?.paper ? showPapers()
+  : mode?.hall ? hallDoor()
   : mode?.story ? showStory(mode.story)
   : mode?.review ? showPath()
   : mode?.training ? showTraining()
@@ -340,7 +347,7 @@ function weighted(list, n, rand) {
 /* ============================================================
    Views
    ============================================================ */
-const VIEWS = ['viewWho', 'viewShore', 'viewPath', 'viewTraining', 'viewHalls', 'viewSagaer', 'viewStories', 'viewStory', 'viewSagas', 'viewMap', 'viewTime', 'viewArena', 'viewTing', 'viewQuiz', 'viewResult'];
+const VIEWS = ['viewWho', 'viewShore', 'viewPath', 'viewTraining', 'viewHalls', 'viewSagaer', 'viewStories', 'viewStory', 'viewSagas', 'viewMap', 'viewTime', 'viewArena', 'viewTing', 'viewPapers', 'viewQuiz', 'viewResult'];
 function go(id, scene) {
   const swap = () => {
     // The counter and clock belong to a run; nothing else should inherit them.
@@ -796,6 +803,57 @@ function eraMode(era) {
   };
 }
 
+/* ---------- Tidligere prøver ----------
+   A past paper as it was sat: SIRI's questions in SIRI's order, the paper's own
+   time limit and the pass mark its retteark printed. Only the options move,
+   reshuffled every attempt, so a second sitting tests the matter and not the
+   memory of where the answer stood. Answers that have gone stale since are
+   kept and scored as SIRI marked them that day; the review says which. */
+const longDate = (iso, weekday = false) => new Intl.DateTimeFormat('da-DK', {
+  ...(weekday ? { weekday: 'long' } : {}), day: 'numeric', month: 'long', year: 'numeric',
+}).format(new Date(`${iso}T00:00:00Z`));
+
+function paperMode(paper) {
+  return {
+    id: `prove-${paper.sitting}`, da: `Prøven ${longDate(paper.date)}`, accent: '--ingrid',
+    paper, exam: true,
+    rules: { total: paper.total, pass: paper.pass, values: paper.values, valuesPass: paper.valuesPass, minutes: paper.minutes },
+    build: () => paper.questions,
+  };
+}
+
+const paperRule = (paper) => paper.pass === null
+  ? 'Rettearket angiver ikke et beståkrav'
+  : `Bestå: ${paper.pass} af ${paper.total}${paper.values ? ` · ${paper.valuesPass} af ${paper.values} værdier` : ''}`;
+
+function paperCard(paper, index) {
+  const sections = ['laeremateriale', 'aktuelt', 'vaerdier']
+    .map((section) => [section, paper.questions.filter((question) => question.section === section).length])
+    .filter(([, count]) => count);
+  const names = { laeremateriale: 'fra lærematerialet', aktuelt: 'aktuelle', vaerdier: 'værdispørgsmål' };
+  const stale = paper.questions.filter((question) => !usable(question)).length;
+  const best = state.best[`prove-${paper.sitting}`];
+  return `<button class="mode" type="button" data-paper="${paper.sitting}" style="--accent:var(--ingrid); --d:${index * 0.06}s">
+      <span class="mode-title">${topicIcon('constitution', 'mode-icon')}${sitting(`${paper.sitting}#1`).replace(/^./, (c) => c.toUpperCase())}${Number.isFinite(best) ? ` <span class="best">bedste ${best}/${paper.total}</span>` : ''}</span>
+      <span class="en">${longDate(paper.date, true)}</span>
+      <p>${sections.map(([section, count]) => `${count} ${names[section]}`).join(' · ')}, ${paper.minutes} minutter.${stale ? ` ${stale === 1 ? 'Ét svar er siden blevet forældet og tæller, som SIRI rettede det' : `${stale} svar er siden blevet forældede og tæller, som SIRI rettede dem`} dengang.` : ''}</p>
+      <span class="tag">${paperRule(paper)}</span>
+    </button>`;
+}
+
+function showPapers() {
+  $('hudTitle').textContent = 'Tidligere prøver';
+  $('hudBackLabel').textContent = 'Tilbage til vejen';
+  $('hudBack').setAttribute('aria-label', 'Tilbage til vejen');
+  $('hudBack').dataset.tooltip = 'Tilbage til vejen';
+  $('papersSigil').innerHTML = topicIcon('constitution');
+  const years = [...new Set(state.pastPapers.map((paper) => paper.sitting.slice(0, 4)))];
+  $('paperList').innerHTML = years.map((year) => `
+    <h3 class="section-head">${year}</h3>
+    <div class="modes">${state.pastPapers.filter((paper) => paper.sitting.startsWith(year)).map(paperCard).join('')}</div>`).join('');
+  go('viewPapers', 'alting');
+}
+
 /* ---------- Tinget ---------- */
 function showTing() {
   $('hudTitle').textContent = 'Tinget';
@@ -867,7 +925,7 @@ function start(modeId, override, ghost) {
     mode, seed, questions, i: 0, marks: Array(questions.length).fill(null),
     choices: Array(questions.length).fill(null),
     ghost: ghost ?? null,
-    deadline: mode.exam ? Date.now() + RULES.minutes * 60000 : null,
+    deadline: mode.exam ? Date.now() + (mode.rules ?? RULES).minutes * 60000 : null,
   };
   checkpointRun();
   showRun();
@@ -875,7 +933,9 @@ function start(modeId, override, ghost) {
 
 function showRun() {
   const { mode } = state.run;
-  const returnLabel = mode.hall
+  const returnLabel = mode.paper
+    ? 'Tilbage til Tidligere prøver'
+    : mode.hall
     ? 'Tilbage til De Seks Haller'
     : (mode.exam || mode.id === 'ting') && assemblyDoor === showMap
     ? 'Tilbage til Kortet'
@@ -938,6 +998,10 @@ function modeById(id) {
   if (id?.startsWith('princip-')) {
     const p = state.principles.find((x) => x.id === id.slice(8));
     return p ? principleMode(p) : null;
+  }
+  if (id?.startsWith('prove-')) {
+    const paper = state.pastPapers.find((item) => item.sitting === id.slice(6));
+    return paper ? paperMode(paper) : null;
   }
   if (id?.startsWith('story-')) {
     const story = state.stories.find((item) => item.id === id.slice(6));
@@ -1134,16 +1198,19 @@ function finish() {
 
   let passed = null;
   let gate = '';
-  if (mode.exam) {
-    const okTotal = score >= RULES.pass;
-    const okValues = valuesScore >= RULES.valuesPass;
+  const rules = mode.rules ?? RULES;
+  if (mode.exam && rules.pass === null) {
+    passed = null;
+  } else if (mode.exam) {
+    const okTotal = score >= rules.pass;
+    const okValues = !rules.values || valuesScore >= rules.valuesPass;
     passed = okTotal && okValues;
-    gate = `<div class="gate ${okValues ? 'ok' : 'no'}">
-      Værdispørgsmål: <b>${valuesScore} af ${RULES.values}</b> rigtige.
+    gate = rules.values ? `<div class="gate ${okValues ? 'ok' : 'no'}">
+      Værdispørgsmål: <b>${valuesScore} af ${rules.values}</b> rigtige.
       ${okValues
-        ? 'Kravet om mindst 4 er opfyldt.'
-        : 'Kravet er mindst 4. Uden det dumper du prøven, uanset din samlede score.'}
-    </div>`;
+        ? `Kravet om mindst ${rules.valuesPass} er opfyldt.`
+        : `Kravet er mindst ${rules.valuesPass}. Uden det dumper du prøven, uanset din samlede score.`}
+    </div>` : '';
     if (okTotal && !okValues) {
       gate += `<p class="note">Du havde nok rigtige i alt, men værdikravet er en selvstændig hurdle.
         Det er præcis dér, folk falder.</p>`;
@@ -1159,7 +1226,7 @@ function finish() {
   const label = sunk
     ? 'Skibet sank'
     : mode.exam
-    ? (passed ? 'Bestået' : 'Ikke bestået')
+    ? (passed === null ? 'Gennemført' : passed ? 'Bestået' : 'Ikke bestået')
     : (passed === null ? 'Gennemført' : passed ? 'Bestået' : 'Ikke bestået');
 
   const ghost = state.run.ghost;
@@ -1243,6 +1310,11 @@ function finish() {
           : sunk
           ? 'Du nåede ikke frem denne gang. Brug forklaringerne og prøv hallen igen.'
           : `Du skal have ${Math.ceil(questions.length * HALL_PASS)} af ${questions.length} for at rydde hallen. Spørgsmålene blandes hver gang.`}</p>`
+      : mode.paper
+      ? `<p class="note">${finished.timedOut ? 'Tiden løb ud. ' : ''}${rules.pass === null
+          ? `Rettearket fra ${longDate(mode.paper.date)} angiver ikke et beståkrav, så her står kun din score.`
+          : `Ved prøven ${longDate(mode.paper.date)} skulle man have mindst ${rules.pass} af ${rules.total} rigtige${rules.values ? `, heraf ${rules.valuesPass} af de ${rules.values} værdispørgsmål` : ''}.`}
+          ${questions.some((question) => !usable(question)) ? 'Svar, der siden er blevet forældede, tæller, som SIRI rettede dem dengang, og gennemgangen siger hvorfor.' : ''}</p>`
       : mode.exam
       ? `<p class="note">${finished.timedOut ? 'Tiden løb ud. ' : ''}Til den rigtige prøve skal du have ${RULES.pass} af ${RULES.total} rigtige.</p>`
       : mode.story
@@ -1275,7 +1347,7 @@ function finish() {
     </button>` : ''}
     ${mode.exam ? examReview(finished) : ''}
     <div class="actions ${mode.duel ? 'with-challenge' : ''}">
-      <button class="btn primary" id="againBtn" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0 2 5M20 4v7h-7"/></svg>${ghost ? (ghost.house ? 'Kræv omkamp' : 'Sejl igen') : mode.time ? 'Prøv perioden igen' : mode.story ? 'Prøv fortællingen igen' : mode.review ? 'Tilbage til vejen' : 'Få nye spørgsmål'}</button>
+      <button class="btn primary" id="againBtn" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0 2 5M20 4v7h-7"/></svg>${ghost ? (ghost.house ? 'Kræv omkamp' : 'Sejl igen') : mode.paper ? 'Tag prøven igen' : mode.time ? 'Prøv perioden igen' : mode.story ? 'Prøv fortællingen igen' : mode.review ? 'Tilbage til vejen' : 'Få nye spørgsmål'}</button>
       ${mode.duel ? `<button class="challenge-btn" id="shareBtn" type="button" data-tooltip="Din danske viking får det samme sæt spørgsmål og kan slå din score.">
         <span class="challenge-sigil" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m11 39 26-30m-26 0 26 30"/><path d="m8 10 9 2-4 8-7-4 2-6Zm32 0-9 2 4 8 7-4-2-6Z" fill="currentColor"/><path d="M24 19v16M17 35h14"/></svg></span>
         <span><b>Udfordr en dansk viking</b><small>Hvem kender Danmark bedst?</small></span>
@@ -1410,6 +1482,10 @@ function openMode(id) {
   start(mode.id);
 }
 
+$('paperList').addEventListener('click', (e) => {
+  const paper = state.pastPapers.find((item) => item.sitting === e.target.closest('[data-paper]')?.dataset.paper);
+  if (paper) start(null, paperMode(paper));
+});
 $('modes').addEventListener('click', (e) => {
   const btn = e.target.closest('.mode');
   if (!btn) return;
@@ -1417,6 +1493,7 @@ $('modes').addEventListener('click', (e) => {
   if (btn.dataset.id === 'stories') return showStories();
   if (btn.dataset.id === 'sagaer') return reading.showIndex();
   if (btn.dataset.id === 'training') return showTraining();
+  if (btn.dataset.id === 'proever') return showPapers();
   if (btn.dataset.id === 'alting') assemblyDoor = showPath;
   openMode(btn.dataset.id);
 });

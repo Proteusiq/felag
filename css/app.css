@@ -456,6 +456,9 @@ body:has(.welcome:not([hidden])) > :is(.credit,.hud,.stage,.foot){ visibility:hi
   font-family:var(--display);
   font-weight:600; font-size:20px; margin:8px 0 4px; align-self:flex-start;
 }
+#paperList{ align-self:stretch; }
+#paperList .section-head{ margin-top:30px; }
+#paperList .section-head:first-child{ margin-top:4px; }
 .section-note{ font-size:13px; color:var(--parchment-dim); margin:0 0 18px; align-self:flex-start; max-width:560px; line-height:1.55; }
 .learning-path{
   display:grid; grid-template-columns:76px 1fr auto; align-items:center; gap:17px; width:100%; max-width:760px;

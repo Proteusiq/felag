@@ -1,6 +1,6 @@
 const FILES = [
   'questions', 'explanations', 'currency', 'principles', 'eras', 'sagas',
-  'stories', 'further', 'kinship', 'sources', 'exams',
+  'stories', 'further', 'kinship', 'sources', 'exams', 'papers',
 ];
 
 const EXAM_SOURCE = 'https://danskogproever.dk/tilmeldingsfrister-og-proevedatoer/';
@@ -58,6 +58,20 @@ export async function loadContent() {
   if (unexplained.length) throw new Error(`${unexplained.length} spørgsmål mangler en gennemgået forklaring`);
 
   const papers = new Set(bank.flatMap((question) => question.seen.map((seen) => seen.split('#')[0])));
+  // Each past paper rebuilt in SIRI's own order from the `seen` tags. A paper
+  // that does not come back whole is left out rather than sat with gaps.
+  const order = new Map();
+  for (const question of bank) {
+    for (const tag of question.seen) {
+      const [sitting, number] = tag.split('#');
+      if (!order.has(sitting)) order.set(sitting, []);
+      order.get(sitting)[Number(number) - 1] = question;
+    }
+  }
+  const pastPapers = lines(data.papers)
+    .map((paper) => ({ ...paper, questions: order.get(paper.sitting) ?? [] }))
+    .filter((paper) => paper.questions.length === paper.total && paper.questions.every(Boolean))
+    .sort((a, b) => b.sitting.localeCompare(a.sitting));
   const values = bank.filter((question) => question.section === 'vaerdier');
   return {
     bank,
@@ -70,6 +84,7 @@ export async function loadContent() {
     stories,
     kin,
     paperCount: papers.size,
+    pastPapers,
     valuesAsked: values.reduce((count, question) => count + question.seen.length, 0),
     valuesUnique: values.length,
   };

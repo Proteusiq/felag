@@ -60,6 +60,7 @@ jobs:
             data/questions.jsonl
             data/eras.jsonl
             data/sagas.jsonl
+            data/papers.jsonl
             data/sources.json
           delete-branch: true
 

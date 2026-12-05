@@ -6,7 +6,7 @@
 
 [![Open the site](https://img.shields.io/badge/Begynd%20vandringen-proteusiq.github.io%2Ffelag-d3a24c?style=for-the-badge)](https://proteusiq.github.io/felag/)
 
-[![Version](https://img.shields.io/badge/version-0.0.59-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
+[![Version](https://img.shields.io/badge/version-0.0.60-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
 [![Questions](https://img.shields.io/badge/spørgsmål-544-223448?style=flat-square)](data/questions.jsonl)
 [![Papers](https://img.shields.io/badge/prøver-14%20(2020–2026)-223448?style=flat-square)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/forberedelse-til-indfoedsretsproeven/)
 [![Price](https://img.shields.io/badge/pris-0%20kr-8fae8c?style=flat-square)](#)
@@ -75,6 +75,7 @@ Beyond them stand:
 - **Dysten**, a race against Bjørn or against a friend, settled under a raised banner or a struck one, with both scores side by side
 - **Tinget**, the five values questions, taught as ten principles rather than drilled
 - **Altinget**, the whole paper on the clock
+- **Tidligere prøver**, every published paper as it was sat: SIRI's order, the paper's own clock and pass mark, the options reshuffled each attempt
 - **Dagens genbesøg**, due facts mixed across chapters at widening local intervals
 - **Fortællinger**, cited stories that join people, periods and questions into understanding
 - **Sagaerne**, explanations from the læremateriale, cut into 58 stretches and sized by how much of the exam came off each one
@@ -215,8 +216,8 @@ than write a countdown to the wrong one.
 
 The count stands in two places. On the shore it is a fourth fact beside the
 bank's own numbers, so it is there before anybody has chosen a guide. On the
-road it is one line below the destinations. Not a card: three of those stand
-above it already, and a fourth would compete with the thing you came to click.
+road it is one line below the destinations. Not a card: a whole row of those
+stands above it already, and one more would compete with the thing you came to click.
 Deadlines, fees and enrolment are SIRI's business and are left to SIRI.
 
 > [!IMPORTANT]
@@ -324,6 +325,7 @@ tools/stories.py         check authored stories, citations and further reading
 tools/dates.py           uv script: read the coming sittings off SIRI's page
 data/sagas.jsonl         the material cut into readable stretches, derived
 data/exams.json          the coming sittings, read off SIRI's page
+data/papers.jsonl        each paper's date, clock and pass mark, as printed
 data/kinship.jsonl       questions that teach one fact, written by hand
 data/stories.jsonl       connected learning stories, written and cited by hand
 data/further.json        optional institutional reading, joined by story id

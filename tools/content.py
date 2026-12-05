@@ -25,6 +25,9 @@ Design notes that are easy to get wrong:
 * Counts (how often a question has been asked) are derived from `seen` at
   runtime, not stored, so adding one exam does not rewrite unrelated lines.
 * Records are sorted by id, so rebuilds remain stable and reviewable.
+* Each paper's date, time limit and pass mark are read from the paper and its
+  retteark into data/papers.jsonl. The question order is not stored there: it
+  is already in every question's `seen`, and storing it twice invites drift.
 * Explanations are hand-written in data/explanations.jsonl and joined by id.
   This script never writes that file, so re-running it cannot destroy them.
 """
@@ -67,6 +70,17 @@ QUESTION = re.compile(r"^\s*(\d{1,2})\.\s+(.*)")
 # leaving the option as a bare "  A: text". One regex covers both shapes.
 OPTION = re.compile(r"^\s*[\u2610\u2612]?\s*([ABC]):\s+(.*)")
 ANSWER = re.compile(r"^\s*(\d{1,2})\s+([ABC])\s*$")
+
+# What a paper says about itself. Every paper prints its time limit and date,
+# and every retteark since November 2020 prints its pass mark. June 2020 does
+# not, and that paper is left without one rather than lent a neighbour's.
+PAPERS = Path("data/papers.jsonl")
+MONTHS = ("januar", "februar", "marts", "april", "maj", "juni", "juli", "august",
+          "september", "oktober", "november", "december")
+HELD = re.compile(rf"(\d{{1,2}})\.\s*({'|'.join(MONTHS)})\s+(\d{{4}})")
+MINUTES = re.compile(r"Tid:\s*(\d+)\s*minutter")
+PASS_MARK = re.compile(r"mindst (\d+) ud af de (\d+) spørgsmål")
+VALUES_MARK = re.compile(r"korrekt på mindst (\d+) ud af (?:de )?(\d+)(?:nr\.|[^.])*?værdier")
 
 
 class Section(StrEnum):
@@ -809,8 +823,46 @@ def fetch(force: bool = False) -> int:
     return verify_material()
 
 
-def build() -> tuple[list[Entry], list[str]]:
+def flat(path: Path) -> str:
+    """Whole-document text on one line, with the typesetter's hyphen breaks welded."""
+    with pymupdf.open(path) as document:
+        text = "\n".join(page.get_text() for page in document)
+    return re.sub(r"\s+", " ", re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", text))
+
+
+def paper_rules(paper: Path, key: Path, total: int) -> dict | str:
+    """The sitting's own date, time limit and pass mark, or why they could not be read."""
+    sitting = paper.stem.removeprefix("indfoedsretsproeven-")
+    sheet, rules = flat(paper), flat(key)
+    held = HELD.search(rules) or HELD.search(sheet)
+    minutes = MINUTES.search(sheet)
+    if not held or not minutes:
+        return f"{sitting}: no date or time limit printed on the paper"
+    day, month, year = held.groups()
+    record = {
+        "sitting": sitting,
+        "date": f"{year}-{MONTHS.index(month) + 1:02d}-{int(day):02d}",
+        "minutes": int(minutes.group(1)),
+        "total": total,
+        "pass": None,
+        "values": max(0, total - 40),
+        "valuesPass": None,
+    }
+    if mark := PASS_MARK.search(rules):
+        if int(mark.group(2)) != total:
+            return f"{sitting}: retteark speaks of {mark.group(2)} questions, the paper has {total}"
+        record["pass"] = int(mark.group(1))
+        if record["values"]:
+            values = VALUES_MARK.search(rules)
+            if not values or int(values.group(2)) != record["values"]:
+                return f"{sitting}: retteark states a pass mark but no values requirement"
+            record["valuesPass"] = int(values.group(1))
+    return record
+
+
+def build() -> tuple[list[Entry], list[dict], list[str]]:
     bank: dict[str, Entry] = {}
+    sittings: list[dict] = []
     rejected: list[str] = []
 
     for paper in papers():
@@ -832,6 +884,12 @@ def build() -> tuple[list[Entry], list[str]]:
                 f"got {len(posed)} questions and {len(key)} answers")
             continue
 
+        rules = paper_rules(paper, key_path, expected)
+        if isinstance(rules, str):
+            rejected.append(rules)
+            continue
+        sittings.append(rules)
+
         for item in posed:
             index = ord(key.get(item.number, "?")) - ord("A")
             if not item.valid or not 0 <= index < len(item.options):
@@ -850,7 +908,7 @@ def build() -> tuple[list[Entry], list[str]]:
             ))
             entry.seen.append(f"{sitting}#{item.number}")
 
-    return sorted(bank.values(), key=lambda e: e.id), rejected
+    return sorted(bank.values(), key=lambda e: e.id), sittings, rejected
 
 
 def report(entries: list[Entry]) -> None:
@@ -886,7 +944,7 @@ def extract() -> int:
     if verify_material():
         return 1
 
-    entries, rejected = build()
+    entries, sittings, rejected = build()
     if rejected:
         print(f"\nrejected {len(rejected)}: {rejected[:8]}", file=sys.stderr)
         return 1
@@ -915,6 +973,12 @@ def extract() -> int:
         "".join(json.dumps(s, ensure_ascii=False, sort_keys=True) + "\n" for s in reading),
         encoding="utf-8")
     BANK.write_text("".join(e.as_json() + "\n" for e in entries), encoding="utf-8")
+    PAPERS.write_text(
+        "".join(json.dumps(p, ensure_ascii=False, sort_keys=True) + "\n" for p in sittings),
+        encoding="utf-8")
+    unmarked = [p["sitting"] for p in sittings if p["pass"] is None]
+    print(f"\npapers: {len(sittings)} with date and time limit"
+          + (f"; no pass mark printed for {', '.join(unmarked)}" if unmarked else ""))
     covered = sum(len(e["questions"]) for e in periods)
     print(f"\neras: {len(periods)} periods covering {covered} chapter-1 questions")
     settled = [s for s in reading if s["questions"]]
