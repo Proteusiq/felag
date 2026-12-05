@@ -6,7 +6,7 @@
 
 [![Open the site](https://img.shields.io/badge/Begynd%20vandringen-proteusiq.github.io%2Ffelag-d3a24c?style=for-the-badge)](https://proteusiq.github.io/felag/)
 
-[![Version](https://img.shields.io/badge/version-0.0.61-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
+[![Version](https://img.shields.io/badge/version-0.0.62-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
 [![Questions](https://img.shields.io/badge/spørgsmål-544-223448?style=flat-square)](data/questions.jsonl)
 [![Papers](https://img.shields.io/badge/prøver-14%20(2020–2026)-223448?style=flat-square)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/forberedelse-til-indfoedsretsproeven/)
 [![Price](https://img.shields.io/badge/pris-0%20kr-8fae8c?style=flat-square)](#)
@@ -82,7 +82,26 @@ Beyond them stand:
 
 Every question answers to the keyboard as well as the pointer: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> (or 1–3) to answer, <kbd>Enter</kbd> to go on, and in a full test <kbd>←</kbd> to step back. The way on stays at the bottom of the screen, so a long explanation never hides it.
 
-Above the six doors, **Din stilling** shows only what was measured: material questions met, answers right on three separate days, and the best full paper. There is no pass probability, because nothing here could honestly compute one.
+Above the six doors, **Din stilling** shows only what was measured: material questions met, answers right on three separate days, and the best full paper, with the plain arithmetic beneath it: how many wait, how many days remain, and roughly how many new ones a day that makes. There is no pass probability, because nothing here could honestly compute one.
+
+### Stjernehimlen
+
+Four hundred facts are hard to feel. A sky is not. Every question SIRI has drawn
+from the læremateriale is a star, set in its hall's constellation and clustered
+with the others from the same stretch of the book; the lines are the shortest
+ones that join each cluster. A star's size is how often it has been asked. Its
+light is what you have done with it, read from the same record the daily
+revisit uses: dark until met, an ember when last answered wrong, lit when right,
+gold when right on three separate days in a row. Touch a star for the question,
+SIRI's answer and the explanation. The layout is seeded by question id, so a
+star stays where it was learned.
+
+### Small things that are not small
+
+- **Søg i runerne** (<kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd>) searches every question, SIRI's answer, every written explanation, the values principles and the stories, instantly and offline. Kin are shown once. Wrong options are not searched, since finding a party under the question it is the wrong answer to teaches the wrong thing. Closed during a run, where it would make the test an open book.
+- **Læs op** (<kbd>L</kbd>) reads the question and choices aloud in Danish, and after an answer the answer and its explanation, with the voice already on the device. Without a Danish voice the button never appears: Danish read by an English voice is worse than silence.
+- **Ceremonies.** Passing a full paper or opening a hall's gate gets a moment of its own: the rune ring draws itself, your guide stands in it, and one press moves on. With reduced motion it is the same picture, still.
+- **Offline.** After one visit the whole site works without a connection. Every request is network first, so online you always get what is published now; the cache is only the fallback, because a stale answer is the one thing this must not serve.
 
 And on the shore and on the road, the only date that matters: how many days
 until the ship puts in.
@@ -323,6 +342,11 @@ js/review.js             local spaced-review scheduling
 js/profiles.js           named and guest device-local persistence
 js/random.js             reproducible question and option ordering
 js/sound.js              synthesised answer cues
+js/search.js             Søg i runerne: instant search over questions, explanations and stories
+js/sky.js                Stjernehimlen: the material drawn as a sky that lights up
+js/speech.js             Danish read-aloud from the device's own voice
+js/ceremony.js           the moment a paper is passed or a gate opens
+sw.js                    offline, network first; keep its file list whole
 tools/content.py         uv script: fetch, read, ground in the material
 tools/kinship.py         propose and check kinship; never writes it
 tools/stories.py         check authored stories, citations and further reading

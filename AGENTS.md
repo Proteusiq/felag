@@ -155,6 +155,8 @@ sagaen" at full strength.
 - Comments explain *why*, especially where the obvious approach was tried and
   failed. The code is full of these; keep them accurate or delete them.
 - Danish in the interface, English in the code and commits.
+- A new file under `js/`, `data/` or `assets/fonts/` goes into the `SHELL` list in
+  `sw.js`, or the first offline visit misses it.
 - Releases: bump the README badge on the last commit of the release, tag it
   lightweight, and write the GitHub release notes. Tag and badge must agree.
 - Pushing needs the `Proteusiq` account active: `gh auth switch -u Proteusiq`.

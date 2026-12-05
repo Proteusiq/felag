@@ -17,8 +17,12 @@ import { hash, present, rng, shuffle } from './random.js';
 import { createSound } from './sound.js';
 import { loadContent } from './content.js';
 import { createReading } from './reading.js';
-import { createExplanations } from './explanations.js';
+import { WARN, createExplanations } from './explanations.js';
+import { createSearch } from './search.js';
+import { createSky, lightOf } from './sky.js';
+import { celebrate } from './ceremony.js';
 import { HALLS, HALL_PASS, createHalls } from './halls.js';
+import { createSpeech, plain } from './speech.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -74,6 +78,7 @@ const state = {
 let welcomeHall = null;
 let welcomeMode = null;
 const sfx = createSound(() => state.sound);
+const voice = createSpeech();
 const explanations = createExplanations(state, { topicIcon, topicKey, topicLabel });
 const { sitting, materialLink, materialSource, buildWhy, examReview } = explanations;
 
@@ -238,7 +243,7 @@ const renderWelcomeJourney = () => halls.renderWelcome(RUNESTONE_ICON);
 
 const RESTORABLE_VIEWS = new Set([
   'viewPath', 'viewTraining', 'viewHalls', 'viewSagaer', 'viewStories', 'viewStory',
-  'viewSagas', 'viewMap', 'viewTime', 'viewArena', 'viewTing', 'viewPapers',
+  'viewSagas', 'viewMap', 'viewTime', 'viewArena', 'viewTing', 'viewPapers', 'viewSky',
 ]);
 const routeKey = () => state.profile ? `felag.route.${state.profile.slug}` : null;
 
@@ -269,6 +274,7 @@ function restoreRoute(route) {
   else if (route.view === 'viewTime') showTime();
   else if (route.view === 'viewArena') showArena();
   else if (route.view === 'viewPapers') showPapers();
+  else if (route.view === 'viewSky') showSky();
   else if (route.view === 'viewTing') {
     assemblyDoor = route.origin === 'map' ? showMap : showTraining;
     showTing();
@@ -347,11 +353,13 @@ function weighted(list, n, rand) {
 /* ============================================================
    Views
    ============================================================ */
-const VIEWS = ['viewWho', 'viewShore', 'viewPath', 'viewTraining', 'viewHalls', 'viewSagaer', 'viewStories', 'viewStory', 'viewSagas', 'viewMap', 'viewTime', 'viewArena', 'viewTing', 'viewPapers', 'viewQuiz', 'viewResult'];
+const VIEWS = ['viewWho', 'viewShore', 'viewPath', 'viewTraining', 'viewHalls', 'viewSagaer', 'viewStories', 'viewStory', 'viewSagas', 'viewMap', 'viewTime', 'viewArena', 'viewTing', 'viewPapers', 'viewSky', 'viewQuiz', 'viewResult'];
 function go(id, scene) {
   const swap = () => {
     // The counter and clock belong to a run; nothing else should inherit them.
+    $('hudSearch').hidden = id === 'viewQuiz';
     if (id !== 'viewQuiz') {
+      voice.stop();
       $('hudMeta').textContent = '';
       $('hudMeta').removeAttribute('aria-label');
     }
@@ -499,26 +507,40 @@ function renderPath() {
 /* Where the learner stands, in things that were measured rather than guessed:
    material questions met, ones answered right on three separate days, and the
    best full paper. No pass probability, because nothing here could honestly
-   compute one. Hidden until there is something to show, so the first visit
-   stays calm. */
+   compute one. The plan beneath is arithmetic on the same numbers and the
+   exam date, and the whole strip is the door to the sky they draw. */
 function renderStanding() {
   const material = state.bank.filter((question) => question.section === 'laeremateriale' && usable(question));
   const known = new Set(material.map((question) => question.id));
   const met = Object.keys(state.review ?? {}).filter((id) => known.has(id));
-  const sure = met.filter((id) => (state.review[id].step ?? 0) >= 2 && state.review[id].correct).length;
+  const sure = met.filter((id) => lightOf(state.review[id]) === 'gold').length;
   const papers = [
     ['alting', RULES.total, 'Altinget'],
     ...state.pastPapers.map((paper) => [`prove-${paper.sitting}`, paper.total, `Prøven ${longDate(paper.date)}`]),
   ].filter(([id]) => Number.isFinite(state.best[id]));
   const best = papers.sort((a, b) => state.best[b[0]] / b[1] - state.best[a[0]] / a[1])[0];
-  const box = $('standing');
-  box.hidden = !met.length && !best;
-  if (box.hidden) return;
   const share = Math.round((met.length / material.length) * 100);
+  const waiting = material.length - met.length;
+  const exam = nextExam();
+  const plan = !waiting
+    ? 'Du har mødt hvert spørgsmål. Hold dem varme i Dagens genbesøg.'
+    : exam && exam.left > 0
+    ? `${waiting} spørgsmål venter · ${exam.left} dage til prøven · cirka ${Math.ceil(waiting / exam.left)} nye om dagen`
+    : `${waiting} spørgsmål venter på dig`;
+  const box = $('standing');
+  box.hidden = false;
+  box.setAttribute('aria-label', `Din stilling: ${met.length} af ${material.length} spørgsmål mødt, ${sure} sikre svar. Åbn stjernehimlen.`);
   box.innerHTML = `
     <span class="standing-item"><b>${met.length}<small> af ${material.length}</small></b><em>spørgsmål mødt</em><i style="--p:${share}%" aria-hidden="true"></i></span>
-    <span class="standing-item" title="Rigtige på tre forskellige dage i træk"><b>${sure}</b><em>sikre svar</em></span>
-    <span class="standing-item"${best ? ` title="${best[2]}"` : ''}><b>${best ? `${state.best[best[0]]}<small>/${best[1]}</small>` : '–'}</b><em>${best ? 'bedste hele prøve' : 'ingen hel prøve endnu'}</em></span>`;
+    <span class="standing-item"><b>${sure}</b><em>sikre svar</em></span>
+    <span class="standing-item"><b>${best ? `${state.best[best[0]]}<small>/${best[1]}</small>` : '–'}</b><em>${best ? 'bedste hele prøve' : 'ingen hel prøve endnu'}</em></span>
+    <span class="standing-foot"><span>${plan}</span><span class="standing-open"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 1.9 5.6L19.5 9l-4.6 3.4 1.6 5.6L12 14.7 7.5 18l1.6-5.6L4.5 9l5.6-.4L12 3Z"/></svg>Se stjernehimlen</span></span>`;
+}
+
+function showSky() {
+  $('hudTitle').textContent = 'Stjernehimlen';
+  go('viewSky', 'alting');
+  requestAnimationFrame(() => sky.render());
 }
 
 /* Whole calendar days from today to an ISO date, counted on the day boundary
@@ -1135,8 +1157,13 @@ function renderQuestion() {
   $('quizNext').setAttribute('aria-label', nextLabel);
   $('quizNext').dataset.tooltip = nextLabel;
 
+  voice.stop();
   $('quizCard').innerHTML = `
-    <div class="q-topic">${topicIcon(topic)}<span>${topicName}</span></div>
+    <div class="q-topic">${topicIcon(topic)}<span>${topicName}</span>
+      <button class="q-speak" id="quizSpeak" type="button" aria-pressed="false" aria-label="Læs op (L)" data-tooltip="Læs op · L"${voice.available() ? '' : ' hidden'}>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="wave1" d="M16 9c1 .8 1.5 1.8 1.5 3s-.5 2.2-1.5 3"/><path class="wave2" d="M18.5 6.5C20.2 8 21 9.8 21 12s-.8 4-2.5 5.5"/></svg>
+      </button>
+    </div>
     <h2 class="q" id="questionTitle" tabindex="-1">${q.q}</h2>
     ${q.options.map((o, n) => `
       <button class="opt" type="button" data-n="${n}" style="--d:${n * 0.05}s">
@@ -1145,12 +1172,46 @@ function renderQuestion() {
 
   $('quizCard').querySelectorAll('.opt').forEach((btn) =>
     btn.addEventListener('click', () => answer(Number(btn.dataset.n)), { once: !exam }));
+  $('quizSpeak').addEventListener('click', readAloud);
   if (exam) markPicked(run.choices[run.i]);
   $('quizPrev').hidden = !exam;
   $('quizPrev').disabled = run.i === 0;
   renderExamMap();
   requestAnimationFrame(() => $('questionTitle').focus({ preventScroll: true }));
 }
+
+/* Before an answer it reads the question and the choices; after one, in a
+   drill, the right answer and its explanation. A full test never reads an
+   answer, since nothing is revealed there until hand-in. */
+function readAloud() {
+  const run = state.run;
+  if (!run) return;
+  const q = run.questions[run.i];
+  const answered = !run.mode.exam && run.marks[run.i] !== null;
+  const key = `${run.seed}:${run.i}:${answered ? 'why' : 'q'}`;
+  if (!answered) {
+    voice.speak([q.q, ...q.options.map((option, n) => `${String.fromCharCode(65 + n)}: ${option}.`)], key);
+    return;
+  }
+  const principle = q.section === 'vaerdier'
+    ? state.principles.find((item) => item.questions.includes(q.id))
+    : null;
+  voice.speak([
+    `${run.marks[run.i] ? 'Rigtigt' : 'Forkert'}. Det rigtige svar er: ${q.answer}.`,
+    q.explain ?? (principle ? `${principle.title}. ${principle.rule}` : ''),
+  ], key);
+}
+
+voice.onChange(() => {
+  $('keysSpeak').hidden = !voice.available();
+  const button = document.getElementById('quizSpeak');
+  if (!button) return;
+  button.hidden = !voice.available();
+  const on = [...document.querySelectorAll('.q-speak')].length && state.run
+    && (voice.speaking(`${state.run.seed}:${state.run.i}:q`) || voice.speaking(`${state.run.seed}:${state.run.i}:why`));
+  button.classList.toggle('speaking', Boolean(on));
+  button.setAttribute('aria-pressed', String(Boolean(on)));
+});
 
 /* ---------- the full test behaves like the paper ----------
    The paper lets you leave a question, come back, and change your cross until
@@ -1379,7 +1440,12 @@ function finish() {
   // The prize fires once, at the crossing from "not all" to "all six".
   const wonAll = wasCleared < HALLS.length && state.cleared >= HALLS.length;
   save();
-  if (passed !== false) sfx.done();
+  // Passing a full paper and opening a gate are events, not just numbers:
+  // they get a moment of their own over the result, with a fuller fanfare.
+  const gateOpened = mode.hall && passed && state.cleared > wasCleared;
+  const ceremony = (mode.exam && passed === true) || gateOpened;
+  if (ceremony) sfx.triumph();
+  else if (passed !== false) sfx.done();
 
   // A duel is settled head to head, so the solo score and the neutral
   // "Gennemført" give way to the banner and the two numbers side by side.
@@ -1542,6 +1608,26 @@ function finish() {
       prompt('Kopiér dit løb:', link);
     }
   };
+  if (ceremony) {
+    const mentor = byId(state.guide) ?? CAST[0];
+    const unlocked = HALLS[state.cleared];
+    celebrate(mode.exam ? {
+      kicker: mode.paper ? `Prøven ${longDate(mode.paper.date)}` : 'Altinget',
+      title: 'Bestået',
+      line: `${score} af ${questions.length} rigtige${(mode.rules ?? RULES).values ? `, og ${valuesScore} af ${(mode.rules ?? RULES).values} værdispørgsmål` : ''}${mode.paper ? ', under de samme regler som dengang' : ', under prøvens egne regler'}. ${mentor.name} har set det.`,
+      guide: mentor.svg,
+      action: 'Se resultatet',
+    } : {
+      kicker: `Hal ${mode.hall.numeral} · ${mode.hall.da}`,
+      title: wonAll ? 'Alle seks porte er åbne' : 'Porten er åbnet',
+      line: wonAll
+        ? 'Hele læringsstien er gået. Nu venter Altinget: hele prøven, på tid.'
+        : `${score} af ${questions.length} rigtige. Hal ${unlocked.numeral}, ${unlocked.da}, venter bag den næste dør.`,
+      accent: mode.hall.accent,
+      guide: mentor.svg,
+      action: 'Videre',
+    });
+  }
   clearRun();
   state.run = null;
 }
@@ -1552,6 +1638,15 @@ function finish() {
 async function main() {
   scenes.mount($('scene'));
   load();
+  // Offline after the first visit. Only over https or on this machine, where
+  // browsers allow service workers at all; a failure here changes nothing.
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+    addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}), { once: true });
+  }
+  const tellNetwork = () => { $('offlinePill').hidden = navigator.onLine; };
+  addEventListener('online', tellNetwork);
+  addEventListener('offline', tellNetwork);
+  tellNetwork();
   const content = await loadContent();
   Object.assign(state, content);
   $('welcomeQuestions').textContent = state.bank.length.toLocaleString('da-DK');
@@ -1640,6 +1735,31 @@ reading = createReading({
   retryHall: (hall) => start(null, hallMode(hall, HALLS.findIndex((item) => item.chapter === hall.chapter))),
 });
 halls = createHalls({ state, $, usable, weighted, topicIcon, topicLabel, icon: ICON, reading, go });
+const search = createSearch({
+  state, usable, sitting, materialLink, materialSource, topicIcon, topicKey, topicLabel, warn: WARN,
+  openStory: (storyId) => {
+    const story = state.stories.find((item) => item.id === storyId);
+    if (story) showStory(story);
+  },
+});
+const sky = createSky({
+  state, $, halls: HALLS, usable,
+  onReadHall: (hall) => reading.showHall(hall, null, showSky),
+});
+$('standing').addEventListener('click', showSky);
+$('hudSearch').addEventListener('click', () => search.open());
+$('pathSearch').addEventListener('click', () => search.open());
+// "/" and Ctrl/Cmd+K open search anywhere except inside a run, where looking
+// things up would turn a test into an open book.
+addEventListener('keydown', (e) => {
+  if (state.run || !$('welcome').hidden || $('search').open) return;
+  if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+  const slash = e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey;
+  const command = e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey);
+  if (!slash && !command) return;
+  e.preventDefault();
+  search.open();
+});
 const storyDeck = storyView.deck(
   $('storyList'),
   (storyId) => {
@@ -1735,6 +1855,11 @@ $('eras').addEventListener('click', (e) => {
   if (btn) start(null, eraMode(state.eras[Number(btn.dataset.i)]));
 });
 $('quizNext').addEventListener('click', next);
+// The sentinel sits just after the bar: once it drops below the screen, the
+// bar is riding over content and earns its fade.
+new IntersectionObserver(([entry]) => {
+  document.querySelector('.quiz-nav').classList.toggle('stuck', !entry.isIntersecting && entry.boundingClientRect.top > 0);
+}).observe($('quizNavSentinel'));
 $('quizPrev').addEventListener('click', () => goTo((state.run?.i ?? 0) - 1));
 $('examMapGrid').addEventListener('click', (e) => {
   const target = e.target.closest('[data-goto]');
@@ -1750,6 +1875,11 @@ addEventListener('keydown', (e) => {
   if ($('viewQuiz').hidden || !state.run || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
   const key = e.key.toLowerCase();
+  if (key === 'l') {
+    const speaker = document.getElementById('quizSpeak');
+    if (speaker && !speaker.hidden) { e.preventDefault(); speaker.click(); }
+    return;
+  }
   const choice = { a: 0, b: 1, c: 2, 1: 0, 2: 1, 3: 2 }[key];
   if (choice !== undefined) {
     const option = $('quizCard').querySelectorAll('.opt')[choice];

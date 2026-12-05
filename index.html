@@ -159,8 +159,28 @@
     <span class="sr-only" id="hudBackLabel">Tilbage til vejen og hallerne</span>
   </button>
   <span class="hud-title" id="hudTitle"></span>
+  <button class="hud-search" id="hudSearch" type="button" aria-label="Søg (/)" data-tooltip="Søg · /" data-tooltip-side="down"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
   <span class="hud-meta" id="hudMeta"></span>
 </header>
+
+<p class="offline-pill" id="offlinePill" role="status" hidden>
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9c5-4.5 13-4.5 18 0M6.5 12.5c3-2.6 8-2.6 11 0M10 16c1.2-1 2.8-1 4 0"/><path d="m3 3 18 18"/></svg>
+  Offline · alt virker stadig
+</p>
+
+<dialog class="search" id="search" aria-labelledby="searchTitle">
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 class="sr-only" id="searchTitle">Søg i runerne</h2>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input class="search-input" id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Søg: et navn, et årstal, et begreb …" aria-describedby="searchCount">
+      <button class="search-close" id="searchClose" type="button" aria-label="Luk søgning"><kbd>Esc</kbd></button>
+    </div>
+    <p class="search-count" id="searchCount" aria-live="polite"></p>
+    <ol class="search-results" id="searchResults"></ol>
+    <p class="search-foot">Spørgsmål, SIRIs svar, forklaringer og fortællinger. Spørgsmål, der lærer det samme, vises én gang.</p>
+  </div>
+</dialog>
 
 <main class="stage">
 
@@ -229,8 +249,12 @@
 
     <p class="path-sub" id="pathSub"></p>
 
+    <button class="search-launch" id="pathSearch" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Søg i runerne · <em>Stauning, grundloven, 1849 …</em></span><kbd>/</kbd>
+    </button>
+
     <button class="learning-path" id="learningPath" type="button"></button>
-    <div class="standing" id="standing" hidden></div>
+    <button class="standing" id="standing" type="button" hidden></button>
 
     <h3 class="section-head">Veje videre</h3>
     <p class="section-note">Læs forklaringerne, træn ét område, tag kampen, eller stå hele prøven.</p>
@@ -260,6 +284,21 @@
     </div>
     <p class="path-sub">Vælg det, du vil træne lige nu. Du kan altid vende tilbage til de andre veje.</p>
     <div class="modes" id="trainingModes"></div>
+  </section>
+
+  <!-- ============ STJERNEHIMLEN: the material as a sky that lights up ============ -->
+  <section class="view sky" id="viewSky" hidden>
+    <div class="training-head">
+      <span class="training-sigil sky-sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.9 5.6L19.5 9l-4.6 3.4 1.6 5.6L12 14.7 7.5 18l1.6-5.6L4.5 9l5.6-.4L12 3Z"/></svg></span>
+      <div><p class="path-kicker">Hvert spørgsmål er en stjerne</p><h2 class="path-title">Stjernehimlen</h2></div>
+    </div>
+    <p class="path-sub">Lærematerialets spørgsmål, samlet i de seks hallers stjernebilleder. Jo oftere SIRI har stillet et spørgsmål, jo større stjerne. Den tænder, når du svarer rigtigt, og bliver til guld, når svaret har siddet fast tre dage i træk.</p>
+    <div class="sky-summary" id="skySummary"></div>
+    <div class="sky-stage">
+      <div class="sky-chart" id="skyChart"></div>
+      <div class="sky-card" id="skyCard" role="status" aria-live="polite" hidden></div>
+    </div>
+    <div class="sky-halls" id="skyHalls"></div>
   </section>
 
   <!-- ============ TIDLIGERE PRØVER: the papers as they were sat ============ -->
@@ -470,7 +509,7 @@
       <button class="quiz-nav-icon exit" id="quizExit" type="button" aria-label="Tilbage til vejen og hallerne" data-tooltip="Tilbage til vejen og hallerne">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>
       </button>
-      <span class="quiz-keys" aria-hidden="true"><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd> svar · <kbd>Enter</kbd> videre</span>
+      <span class="quiz-keys" aria-hidden="true"><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd> svar · <kbd>Enter</kbd> videre<span id="keysSpeak" hidden> · <kbd>L</kbd> læs op</span></span>
       <button class="quiz-nav-icon prev" id="quizPrev" type="button" hidden aria-label="Forrige spørgsmål" data-tooltip="Forrige spørgsmål">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 5-7 7 7 7m-6-7h10"/></svg>
       </button>
@@ -479,6 +518,7 @@
         <span id="quizNextLabel">Sejl videre</span>
       </button>
     </div>
+    <span class="quiz-nav-sentinel" id="quizNavSentinel" aria-hidden="true"></span>
   </section>
 
   <!-- ============ RESULT ============ -->
