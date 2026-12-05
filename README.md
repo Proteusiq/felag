@@ -6,7 +6,7 @@
 
 [![Open the site](https://img.shields.io/badge/Begynd%20vandringen-proteusiq.github.io%2Ffelag-d3a24c?style=for-the-badge)](https://proteusiq.github.io/felag/)
 
-[![Version](https://img.shields.io/badge/version-0.0.65-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
+[![Version](https://img.shields.io/badge/version-0.0.66-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
 [![Questions](https://img.shields.io/badge/spørgsmål-544-223448?style=flat-square)](data/questions.jsonl)
 [![Papers](https://img.shields.io/badge/prøver-14%20(2020–2026)-223448?style=flat-square)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/forberedelse-til-indfoedsretsproeven/)
 [![Price](https://img.shields.io/badge/pris-0%20kr-8fae8c?style=flat-square)](#)
@@ -98,7 +98,7 @@ star stays where it was learned.
 
 ### Small things that are not small
 
-- **Søg i runerne**, always in the top-right corner and as a full bar on Vejen frem (<kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd>), searches every question, SIRI's answer, every written explanation, the values principles and the stories, instantly and offline. Kin are shown once. Wrong options are not searched, since finding a party under the question it is the wrong answer to teaches the wrong thing. Closed during a run, where it would make the test an open book.
+- **Søg i runerne**, in the top-right corner of every screen except Vejen frem, which has a full bar of its own (<kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd>), searches every question, SIRI's answer, every written explanation, the values principles and the stories, instantly and offline. Kin are shown once. Wrong options are not searched, since finding a party under the question it is the wrong answer to teaches the wrong thing. Closed during a run, where it would make the test an open book.
 - **Læs op** (<kbd>L</kbd>) reads the question and choices aloud in Danish, and after an answer the answer and its explanation, with the voice already on the device. Without a Danish voice the button never appears: Danish read by an English voice is worse than silence.
 - **Ceremonies.** Passing a full paper or opening a hall's gate gets a moment of its own: the rune ring draws itself, your guide stands in it, and one press moves on. With reduced motion it is the same picture, still.
 - **Offline.** After one visit the whole site works without a connection. Every request is network first, so online you always get what is published now; the cache is only the fallback, because a stale answer is the one thing this must not serve.

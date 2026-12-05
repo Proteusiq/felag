@@ -290,7 +290,9 @@ body:has(#viewQuiz:not([hidden])) .offline-pill{ bottom:auto; top:calc(max(12px,
 /* One search, always in the same corner: top right, on every screen but the
    landing and a running test, where it would make the test an open book. */
 .corner-search{ position:fixed; top:max(12px,env(safe-area-inset-top)); right:max(14px,env(safe-area-inset-right)); z-index:31; display:inline-flex; align-items:center; gap:8px; height:34px; padding:0 9px 0 11px; color:var(--parchment-dim); font:600 12px var(--text); letter-spacing:.04em; cursor:pointer; border:1px solid rgba(239,227,200,.16); border-radius:18px; background:rgba(8,20,25,.72); backdrop-filter:blur(6px); box-shadow:0 6px 16px -10px #000; transition:color .2s ease,border-color .2s ease,background .2s ease; }
-.corner-search[hidden],body:has(#viewQuiz:not([hidden])) .corner-search{ display:none; }
+.corner-search[hidden],body:has(#viewQuiz:not([hidden])) .corner-search,body:has(#viewPath:not([hidden])) .corner-search{ display:none; }
+/* Vejen frem has its own full search bar, so the corner gives way there and the credit takes the corner back. */
+body:has(#viewPath:not([hidden])) .credit{ right:max(14px,env(safe-area-inset-right)); }
 .corner-search svg{ color:var(--gold); }
 .corner-search kbd{ display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 5px; color:var(--parchment-dim); font:600 11px/1 var(--text); border:1px solid rgba(239,227,200,.22); border-bottom-width:2px; border-radius:6px; background:rgba(239,227,200,.05); }
 .corner-search:hover,.corner-search:focus-visible{ color:var(--parchment); border-color:var(--gold); background:rgba(8,20,25,.9); outline:none; }
