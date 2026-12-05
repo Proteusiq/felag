@@ -1,7 +1,7 @@
 {"by": "judged", "questions": ["00ab2b838a", "69cbfb9816", "6bc9b70dc9"], "seen": ["2022-06#31", "2023-05#15", "2024-11#34", "2026-06#2"]}
 {"by": "judged", "questions": ["0231346f36", "8be61ce3ee"], "seen": ["2023-11#18", "2025-05#30"]}
 {"by": "exact", "questions": ["028f8b4850", "91305d978d"], "seen": ["2024-11#17", "2026-06#8"]}
-{"by": "judged", "questions": ["051f51753c", "981b86a3a9", "b560110bdd"], "seen": ["2020-11#24", "2022-06#32", "2023-11#35", "2024-11#31"]}
+{"by": "judged", "questions": ["051f51753c", "981b86a3a9", "b560110bdd", "c8e8cd5374"], "seen": ["2020-11#24", "2022-06#32", "2023-11#35", "2024-11#31", "2026-11#22"]}
 {"by": "judged", "questions": ["0735282020", "68e81318cb", "b63dc05859"], "seen": ["2022-11#9", "2025-05#27", "2026-06#24"]}
 {"by": "judged", "questions": ["080bca08df", "1734ebb81a", "3eb6160783"], "seen": ["2020-11#9", "2021-06#20", "2022-06#14", "2023-11#33", "2025-05#1", "2025-11#20"]}
 {"by": "judged", "questions": ["08eefb4baa", "dde32d96c9", "f5dac8e597"], "seen": ["2021-11#29", "2023-05#27", "2025-05#33"]}
@@ -13,18 +13,18 @@
 {"by": "judged", "questions": ["1051b9935e", "76b94df0c2"], "seen": ["2020-06#13", "2023-11#15"]}
 {"by": "exact", "questions": ["1546f41ab3", "29d3f41247"], "seen": ["2021-06#7", "2022-11#28"]}
 {"by": "judged", "questions": ["1576cffcc6", "e1037b4de5"], "seen": ["2022-06#35", "2023-11#7"]}
-{"by": "judged", "questions": ["16b8fb6dc7", "874478990b", "813734e472"], "seen": ["2020-06#4", "2022-06#1", "2025-05#20"]}
+{"by": "judged", "questions": ["16b8fb6dc7", "874478990b", "813734e472", "d6de389fd0"], "seen": ["2020-06#4", "2022-06#1", "2025-05#20", "2026-11#31"]}
 {"by": "judged", "questions": ["1958fd3272", "c54ea08847"], "seen": ["2020-11#5", "2022-11#26", "2025-05#6"]}
 {"by": "judged", "questions": ["1a56f35efe", "2d3a4cce08", "8ac993e911", "9a403f999c"], "seen": ["2020-06#3", "2021-11#7", "2023-05#35", "2026-06#7"]}
 {"by": "judged", "questions": ["1bb1c9b52c", "36f6ee57c8", "59d9af87ec", "da92c62c70", "0d19471d19"], "seen": ["2020-11#1", "2022-11#27", "2024-05#1", "2024-11#5", "2026-06#30"], "why": "Alle fem spørger til den samme begivenhed: Grundloven blev indført i 1849."}
-{"by": "judged", "questions": ["1dd914486d", "1df97b374d", "2fbb669cff"], "seen": ["2021-11#22", "2024-05#23", "2025-11#31"]}
+{"by": "judged", "questions": ["1dd914486d", "1df97b374d", "2fbb669cff", "a7827b5bfb"], "seen": ["2021-11#22", "2024-05#23", "2025-11#31", "2026-11#27"]}
 {"by": "exact", "questions": ["2284e1d225", "58cf22d172"], "seen": ["2021-11#18", "2024-05#20"]}
 {"by": "exact", "questions": ["2469b0035b", "b8f15047a6"], "seen": ["2024-11#33", "2026-06#4"]}
 {"by": "exact", "questions": ["24e283e3af", "559e7d0982", "9137149331"], "seen": ["2020-06#16", "2021-11#16", "2023-05#22", "2024-05#31", "2025-11#15"]}
-{"by": "judged", "questions": ["25b6ebbb43", "815430df6e", "fedcbce63d"], "seen": ["2020-06#8", "2022-11#32", "2023-11#30", "2025-05#34"]}
+{"by": "judged", "questions": ["25b6ebbb43", "815430df6e", "fedcbce63d", "4472110f3a"], "seen": ["2020-06#8", "2022-11#32", "2023-11#30", "2025-05#34", "2026-11#33"]}
 {"by": "exact", "questions": ["2b4bd3cdf9", "4f157ceaea"], "seen": ["2022-11#33", "2024-05#28"]}
 {"by": "judged", "questions": ["2c98f0cadb", "9f83d78e85"], "seen": ["2024-05#4", "2026-06#15"]}
-{"by": "judged", "questions": ["2c9fa1caef", "ff66d861e2"], "seen": ["2021-11#6", "2023-11#32"]}
+{"by": "judged", "questions": ["2c9fa1caef", "ff66d861e2", "07a9f24bb3"], "seen": ["2021-11#6", "2023-11#32", "2026-11#18"]}
 {"by": "judged", "questions": ["2cf2c15e30", "cdbcdaf70d", "3bbaef2d94"], "seen": ["2020-11#10", "2023-11#25", "2026-06#14"]}
 {"by": "judged", "questions": ["340b58db73", "dece3199f9"], "seen": ["2021-11#30", "2023-05#17"]}
 {"by": "judged", "questions": ["38ed765672", "b503fb28b8"], "seen": ["2021-11#21", "2024-05#16"]}
@@ -40,14 +40,14 @@
 {"by": "judged", "questions": ["4b7887535c", "f6920cb5e6"], "seen": ["2020-11#29", "2021-06#10"]}
 {"by": "judged", "questions": ["4e13cb991b", "f632a01065"], "seen": ["2021-06#25", "2024-11#1"]}
 {"by": "exact", "questions": ["4f5075eeeb", "5ec2809bfe"], "seen": ["2023-11#23", "2025-05#10"]}
-{"by": "exact", "questions": ["51f3e6cb66", "7f1ea52568"], "seen": ["2020-11#11", "2022-06#20"]}
+{"by": "exact", "questions": ["51f3e6cb66", "7f1ea52568", "ff93764313"], "seen": ["2020-11#11", "2022-06#20", "2026-11#11"]}
 {"by": "judged", "questions": ["53285b4354", "5e3f464b5f"], "seen": ["2020-11#8", "2022-06#25"]}
 {"by": "exact", "questions": ["554b419738", "7ec7bbf2c9"], "seen": ["2022-06#23", "2023-11#5"]}
 {"by": "judged", "questions": ["576777bf1c", "d678a3b099"], "seen": ["2020-11#7", "2025-05#29"]}
 {"by": "exact", "questions": ["5970fe4786", "9c9ed6d089"], "seen": ["2023-05#26", "2025-05#11"]}
 {"by": "exact", "questions": ["5c41a369d1", "c4d44c9081"], "seen": ["2021-11#32", "2023-05#16"]}
 {"by": "judged", "questions": ["5fbe7781d0", "accd75eff0"], "seen": ["2020-11#19", "2022-06#9"]}
-{"by": "exact", "questions": ["7547a33faf", "f29c489db0"], "seen": ["2021-11#34", "2025-05#8"]}
+{"by": "exact", "questions": ["7547a33faf", "f29c489db0", "d3ae83c06a"], "seen": ["2021-11#34", "2025-05#8", "2026-11#9"]}
 {"by": "judged", "questions": ["79d0ba5410", "b3e072763a"], "seen": ["2020-06#15", "2023-11#1"]}
 {"by": "judged", "questions": ["7ce7a888e3", "b17ede1ba7"], "seen": ["2020-06#10", "2025-11#18"]}
 {"by": "judged", "questions": ["7f597cd219", "ded3f55d64"], "seen": ["2020-06#28", "2021-06#31"]}
@@ -101,3 +101,18 @@
 {"by": "judged", "questions": ["463f811b4c", "863d3af3ca", "cad02fd5b1"], "seen": ["2020-11#16", "2025-05#30", "2026-06#33"]}
 {"by": "judged", "questions": ["b56df2f690", "60ddd63446"], "seen": ["2022-11#30", "2025-11#5"]}
 {"by": "judged", "questions": ["8b5f327868", "07760b4deb"], "seen": ["2020-06#19", "2021-06#23", "2022-06#18", "2023-05#21"]}
+{"by": "exact", "questions": ["bd63ea93eb", "6ce1abc8eb"], "seen": ["2024-11#7", "2026-11#26"]}
+{"by": "exact", "questions": ["44de978b5b", "d37ecbd430"], "seen": ["2025-05#17", "2026-11#19"]}
+{"by": "exact", "questions": ["b53a6cb519", "dabc2c4434"], "seen": ["2024-11#19", "2026-11#16"]}
+{"by": "judged", "questions": ["947b146732", "8713e1292f"], "seen": ["2024-11#6", "2026-11#6"]}
+{"by": "judged", "questions": ["f33f66f1e2", "4244c942d0"], "seen": ["2024-11#18", "2026-11#14"]}
+{"by": "judged", "questions": ["5e1dec192f", "a5993b5cdf"], "seen": ["2024-05#34", "2026-11#3"]}
+{"by": "judged", "questions": ["fc32072424", "2ff78dfea6"], "seen": ["2024-05#27", "2026-11#24"]}
+{"by": "judged", "questions": ["82406e2791", "8e21003388"], "seen": ["2022-11#5", "2025-11#28"]}
+{"by": "judged", "questions": ["78b37a6831", "dfd6beb950"], "seen": ["2021-06#22", "2026-11#10"]}
+{"apart": ["8a256f475f", "cf6e4ae0e7"], "why": "Jobcentre, ældrepleje, vuggestuer og børnetandpleje er fire kommunale opgaver, ikke én kendsgerning."}
+{"apart": ["cdcac7ffaf", "cf6e4ae0e7"], "why": "Jobcentre, ældrepleje, vuggestuer og børnetandpleje er fire kommunale opgaver, ikke én kendsgerning."}
+{"apart": ["1958fd3272", "6132dc7e25"], "why": "Spørgsmålene har modsatte svar, ja og nej, og skal mødes hver for sig."}
+{"apart": ["a49fefd171", "b3e072763a"], "why": "Anders Fogh Rasmussen og Poul Nyrup Rasmussen er to statsministre fra to partier."}
+{"by": "judged", "questions": ["708dbced23", "81325e61ee"], "seen": ["2020-11#28", "2026-11#7"]}
+{"by": "judged", "questions": ["78803060c4", "a0711cb1a4"], "seen": ["2025-05#31", "2026-11#17"]}

@@ -7,8 +7,8 @@
 [![Open the site](https://img.shields.io/badge/Begynd%20vandringen-proteusiq.github.io%2Ffelag-d3a24c?style=for-the-badge)](https://proteusiq.github.io/felag/)
 
 [![Version](https://img.shields.io/badge/version-0.0.57-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
-[![Questions](https://img.shields.io/badge/spørgsmål-508-223448?style=flat-square)](data/questions.jsonl)
-[![Papers](https://img.shields.io/badge/prøver-13%20(2020–2026)-223448?style=flat-square)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/forberedelse-til-indfoedsretsproeven/)
+[![Questions](https://img.shields.io/badge/spørgsmål-544-223448?style=flat-square)](data/questions.jsonl)
+[![Papers](https://img.shields.io/badge/prøver-14%20(2020–2026)-223448?style=flat-square)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/forberedelse-til-indfoedsretsproeven/)
 [![Price](https://img.shields.io/badge/pris-0%20kr-8fae8c?style=flat-square)](#)
 
 [![Félag](assets/hero.png)](https://proteusiq.github.io/felag/)
@@ -25,7 +25,7 @@ paywall.
 ## Of the road, and why it was made
 
 The realm sets a test for those who would join it. The material for that test
-is already free, and thirteen past papers lie in the open with their answer
+is already free, and fourteen past papers lie in the open with their answer
 keys beside them.
 
 Others have fenced that common ground and asked coin for passage, sometimes
@@ -39,19 +39,19 @@ Every question was truly asked. The answers are SIRI's own, taken from the
 than the source.
 
 ```
-570 questions asked across 13 papers, from 2020 to 2026
--> 508 that differ
-   397 laeremateriale   35 of the 45 you will face
-    46 vaerdier          5 you will face, and 4 you must answer
-    65 aktuelt           5 historical examples of the half-year news format
+615 questions asked across 14 papers, from 2020 to 2026
+-> 544 that differ
+   425 laeremateriale   35 of the 45 you will face
+    49 vaerdier          5 you will face, and 4 you must answer
+    70 aktuelt           5 historical examples of the half-year news format
 ```
 
 The three kinds do not behave alike, and so they are not trained alike.
 
 | Kind | Returns between papers | What that demands |
 |---|---|---|
-| Læremateriale | 31 in 100 | Drill it. How often a thing is asked is itself worth knowing. |
-| Værdier | 8 in 100 | Barely returns. Learn the principle, never the answer. |
+| Læremateriale | 13 in 100 | Drill it. How often a thing is asked is itself worth knowing. |
+| Værdier | 11 in 100 | Barely returns. Learn the principle, never the answer. |
 | Aktuelt | none | Never returns. The old ones show the shape, not the answer. |
 
 ## The road itself
@@ -62,12 +62,12 @@ without ever barring the door.
 
 | | Hall | Questions |
 |---|---|---|
-| I | Danmarks historie | 128 |
-| II | Det danske demokrati | 67 |
-| III | Den danske økonomi | 20 |
-| IV | Danmark og omverdenen | 23 |
-| V | Dansk kulturliv | 47 |
-| VI | Temaopslag | 104 |
+| I | Danmarks historie | 138 |
+| II | Det danske demokrati | 71 |
+| III | Den danske økonomi | 23 |
+| IV | Danmark og omverdenen | 24 |
+| V | Dansk kulturliv | 50 |
+| VI | Temaopslag | 111 |
 
 Beyond them stand:
 
@@ -77,7 +77,7 @@ Beyond them stand:
 - **Altinget**, the whole paper on the clock
 - **Dagens genbesøg**, due facts mixed across chapters at widening local intervals
 - **Fortællinger**, cited stories that join people, periods and questions into understanding
-- **Sagaerne**, explanations from the læremateriale, cut into 56 stretches and sized by how much of the exam came off each one
+- **Sagaerne**, explanations from the læremateriale, cut into 58 stretches and sized by how much of the exam came off each one
 
 And on the road itself, the only date that matters: how many days until the ship
 puts in.
@@ -131,12 +131,12 @@ greeted you, or it is just a token.
 The halls ask; the læremateriale answers, and it is 246 pages. Félag reads the
 book by its own typography rather than by guessing at its text — 38pt is a
 section number, 13pt in the heading face a heading, 13pt in the text face a
-table caption that only looks like one — and cuts it into **56 stretches**, each
-holding the questions drawn from its pages. All 397 land in exactly one.
+table caption that only looks like one — and cuts it into **58 stretches**, each
+holding the questions drawn from its pages. All 425 land in exactly one.
 
 Each stretch is a settlement sized by how much of the exam came off those pages,
 because the material is steeply uneven: the ten most-used pages hold about 18
-questions in every 100, and 97 pages have never been examined at all. Those stand as
+questions in every 100, and 93 pages have never been examined at all. Those stand as
 **ødegårde**, the word for a farm left empty after the plague. The pages are
 there and nobody lives on them, which is worth knowing when you are studying
 against a clock.
@@ -149,8 +149,8 @@ against a clock.
 since SIRI reuses a stem with a different option set and a different answer.
 That is right for drilling and wrong for reading: Vikingetid printed "Freja og
 Thor" twice, 2024 and 2026 with one distractor swapped, each claiming to have
-been asked once. `data/kinship.jsonl` says which questions teach one fact — 397
-questions, 313 readings. It is written by hand and joined by id like
+been asked once. `data/kinship.jsonl` says which questions teach one fact — 425
+questions, 306 readings. It is written by hand and joined by id like
 `data/explanations.jsonl`, because deciding that two questions teach the same
 thing is a claim about Danish history and law, not a string operation.
 `tools/kinship.py` proposes and checks; it never writes it. `AGENTS.md` has the
@@ -174,9 +174,9 @@ rule, and the traps, which are always two facts wearing one answer.
 > teach it confidently to the wrong end.
 
 > [!TIP]
-> **The third door opens more often than the others.** Across the thirteen
-> papers, C is correct in 38.5 of 100 three-choice questions, where blind chance
-> would give 33.3. That is 177 of 460, some 2.3 standard deviations out. It is
+> **The third door opens more often than the others.** Across the fourteen
+> papers, C is correct in 38.7 of 100 three-choice questions, where blind chance
+> would give 33.3. That is 192 of 496, some 2.5 standard deviations out. It is
 > real, it is weak, and it will not carry you. Félag shuffles the choices at
 > every sitting so that what you learn is the matter itself and not the seat it
 > sat in.
@@ -184,8 +184,9 @@ rule, and the traps, which are always two facts wearing one answer.
 > [!WARNING]
 > **Facts age, and the stale ones are thrown out.** A current-affairs answer was
 > true only on the day it was set. *"Hvilket politisk parti er i regering?"*
-> answered Socialdemokratiet in 2020; since 2022 it has been a coalition of
-> Socialdemokratiet, Venstre and Moderaterne. Denmark had a Queen until January
+> answered Socialdemokratiet in 2020; from 2022 it was a coalition of
+> Socialdemokratiet, Venstre and Moderaterne, and since June 2026 it has been
+> Socialdemokratiet, SF, Moderaterne and Radikale Venstre. Denmark had a Queen until January
 > 2024 and has had King Frederik X since.
 >
 > Answers that have gone stale are hand-checked against the current material and
@@ -194,7 +195,7 @@ rule, and the traps, which are always two facts wearing one answer.
 > altogether and appear only in the full mock, each labelled with its sitting.
 > Where an answer still holds but rests on something that moves, the panel says
 > so: Venstre became the largest mayoral party at the election of 18 November
-> 2025 with 40 mayors to Socialdemokratiet's 26.
+> 2025 with 42 mayors to Socialdemokratiet's 26.
 
 ## The tide table
 

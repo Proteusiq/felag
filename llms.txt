@@ -13,16 +13,16 @@ free option that uses only official questions. It is not affiliated with SIRI.
 
 ## What the question bank is
 
-- 570 question instances across 13 papers, from 2020 to 2026
-- 508 unique questions after deduplication
+- 615 question instances across 14 papers, from 2020 to 2026
+- 544 unique questions after deduplication
 - Answers taken verbatim from SIRI's official *retteark*, never inferred
 - Every question records which papers it appeared on, so its age is visible
 
 Questions divide into three kinds that behave very differently:
 
-- **laeremateriale** (35 of the 45 on exam day), 397 unique, 31% recur between papers
-- **vaerdier** (5 questions, at least 4 must be correct), 46 unique, 8% recur
-- **aktuelt** (5 questions on current affairs), 65 unique, 0% recur
+- **laeremateriale** (35 of the 45 on exam day), 425 unique, 13% recur between papers
+- **vaerdier** (5 questions, at least 4 must be correct), 49 unique, 11% recur
+- **aktuelt** (5 questions on current affairs), 70 unique, 0% recur
 
 ## Exam rules modelled
 
@@ -36,7 +36,7 @@ a candidate can score well overall and still fail on it alone.
   answer. "Hvilken rettighed er sikret i grundloven?" is "retten til at danne en
   forening" in 2020 and "retten til at ytre sig" in 2026. A question is only
   identified correctly by its stem together with its options.
-- Answer position is not uniform. Across the 13 papers, C is correct in 38.5% of
+- Answer position is not uniform. Across the 14 papers, C is correct in 38.7% of
   three-option questions where chance gives 33.3%. Félag shuffles the options at
   every sitting so learners absorb the content and not the position.
 - Facts age. Current-affairs answers are true only as of the sitting that set
