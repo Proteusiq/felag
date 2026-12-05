@@ -337,27 +337,46 @@
   </section>
 
   <!-- ============ FORTÆLLINGER: connected learning ============ -->
-  <section class="view" id="viewStories" hidden>
+  <section class="view stories" id="viewStories" hidden>
     <div class="learning-view-head">
       <span class="learning-sigil" aria-hidden="true"><svg viewBox="0 0 64 56" fill="none"><path d="M9 45V12l18-5 10 7 18-5v33l-18 5-10-7-18 5Z"/><path d="M27 7v33m10-26v33M16 19h5m-5 8h5m22-7h5m-5 8h5"/></svg></span>
       <div><p class="path-kicker">Forstå forbindelserne</p><h2 class="path-title">Fortællinger</h2></div>
     </div>
-    <p class="path-sub">Mennesker, begivenheder og kultur samlet i kildebelagte historier. Læsningen er altid åben.</p>
-    <div class="story-list" id="storyList"></div>
-    <p class="sr-only" id="storyDeckStatus" role="status" aria-live="polite"></p>
+    <p class="path-sub">Mennesker, begivenheder og kultur samlet i kildebelagte historier, lagt ud langs tiden. Læsningen er altid åben.</p>
+    <figure class="story-river" id="storyRiver">
+      <figcaption>Tidsstrømmen · hver fortælling spænder over sine egne år</figcaption>
+      <div class="story-river-chart" id="storyRiverChart"></div>
+    </figure>
+    <ol class="story-codex" id="storyList" aria-label="Fortællinger i tidsrækkefølge"></ol>
   </section>
 
+  <div class="story-progress" id="storyProgress" aria-hidden="true" hidden><i></i></div>
   <article class="view story" id="viewStory" hidden>
-    <header class="story-head">
-      <p class="path-kicker" id="storyEyebrow"></p>
-      <h2 class="path-title" id="storyTitle"></h2>
-      <p class="story-intro" id="storyIntro"></p>
-      <div class="story-connections" id="storyConnections" aria-label="Forbindelser"></div>
+    <header class="story-head" id="storyHead">
+      <span class="story-emblem" id="storyEmblem" aria-hidden="true"></span>
+      <div class="story-head-copy">
+        <p class="path-kicker" id="storyEyebrow"></p>
+        <h2 class="path-title" id="storyTitle"></h2>
+        <p class="story-meta" id="storyMeta"></p>
+        <p class="story-intro" id="storyIntro"></p>
+        <div class="story-connections" id="storyConnections" aria-label="Forbindelser · søg i spørgsmålene"></div>
+      </div>
     </header>
-    <section class="story-timeline" id="storyTimeline" aria-label="Tidslinje"></section>
-    <div class="story-sections" id="storySections"></div>
-    <footer class="story-sources" id="storySources"></footer>
-    <button class="btn primary story-quiz" id="storyQuiz" type="button"></button>
+    <section class="story-thread" aria-labelledby="storyThreadTitle">
+      <h3 class="story-thread-title" id="storyThreadTitle">Tidstråden</h3>
+      <ol class="story-timeline" id="storyTimeline"></ol>
+    </section>
+    <div class="story-layout">
+      <nav class="story-toc" id="storyToc" aria-label="Kapitler"></nav>
+      <div class="story-main">
+        <div class="story-sections" id="storySections"></div>
+        <footer class="story-sources" id="storySources"></footer>
+        <div class="story-end" id="storyEnd">
+          <button class="btn primary story-quiz" id="storyQuiz" type="button"></button>
+          <button class="story-next" id="storyNext" type="button" hidden></button>
+        </div>
+      </div>
+    </div>
   </article>
 
   <!-- ============ SAGAERNE: the reading room ============ -->

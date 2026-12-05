@@ -6,7 +6,7 @@
 
 [![Open the site](https://img.shields.io/badge/Begynd%20vandringen-proteusiq.github.io%2Ffelag-d3a24c?style=for-the-badge)](https://proteusiq.github.io/felag/)
 
-[![Version](https://img.shields.io/badge/version-0.0.62-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
+[![Version](https://img.shields.io/badge/version-0.0.63-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
 [![Questions](https://img.shields.io/badge/spørgsmål-544-223448?style=flat-square)](data/questions.jsonl)
 [![Papers](https://img.shields.io/badge/prøver-14%20(2020–2026)-223448?style=flat-square)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/forberedelse-til-indfoedsretsproeven/)
 [![Price](https://img.shields.io/badge/pris-0%20kr-8fae8c?style=flat-square)](#)
@@ -77,7 +77,7 @@ Beyond them stand:
 - **Altinget**, the whole paper on the clock, sat like the paper: an overview of every question, free movement between them, answers that stay open until you hand in, and a result split by hall that points at the weakest one
 - **Tidligere prøver**, every published paper as it was sat: SIRI's order, the paper's own clock and pass mark, the options reshuffled each attempt
 - **Dagens genbesøg**, due facts mixed across chapters at widening local intervals
-- **Fortællinger**, cited stories that join people, periods and questions into understanding
+- **Fortællinger**, cited stories that join people, periods and questions into understanding, laid out along **Tidsstrømmen**: each story a ribbon over the years its own dated moments cover, read straight from the data, in a codex ordered by time and coloured by hall. A story reads with a chapter rail, a reading bar, its moments on a thread, Danish read-aloud per chapter, connections that search the question bank, and the next story waiting at the end
 - **Sagaerne**, explanations from the læremateriale, cut into 58 stretches and sized by how much of the exam came off each one
 
 Every question answers to the keyboard as well as the pointer: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> (or 1–3) to answer, <kbd>Enter</kbd> to go on, and in a full test <kbd>←</kbd> to step back. The way on stays at the bottom of the screen, so a long explanation never hides it.

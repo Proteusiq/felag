@@ -86,7 +86,7 @@ const { sitting, materialLink, materialSource, buildWhy, examReview } = explanat
    Persistence
    ============================================================ */
 function load() {
-  Object.assign(state, { guide: null, best: {}, hallStats: {}, battles: [], review: {}, cleared: 0, sound: false });
+  Object.assign(state, { guide: null, best: {}, hallStats: {}, battles: [], review: {}, storiesRead: {}, cleared: 0, sound: false });
   if (!state.profile) return;
   try {
     Object.assign(state, JSON.parse(store().getItem(state.profile.key) ?? '{}'));
@@ -97,7 +97,7 @@ function save() {
   try {
     store().setItem(state.profile.key, JSON.stringify({
       guide: state.guide, best: state.best, hallStats: state.hallStats, battles: state.battles,
-      review: state.review, sound: state.sound, cleared: state.cleared,
+      review: state.review, storiesRead: state.storiesRead, sound: state.sound, cleared: state.cleared,
     }));
   } catch { /* private mode: run without persistence rather than fail */ }
 }
@@ -358,6 +358,7 @@ function go(id, scene) {
   const swap = () => {
     // The counter and clock belong to a run; nothing else should inherit them.
     $('hudSearch').hidden = id === 'viewQuiz';
+    $('storyProgress').hidden = id !== 'viewStory';
     if (id !== 'viewQuiz') {
       voice.stop();
       $('hudMeta').textContent = '';
@@ -622,28 +623,104 @@ function showStories() {
   $('hudBackLabel').textContent = 'Tilbage til vejen';
   $('hudBack').setAttribute('aria-label', 'Tilbage til vejen');
   $('hudBack').dataset.tooltip = 'Tilbage til vejen';
-  $('storyList').innerHTML = storyView.list(state.stories, state.best, ICON.chevron);
-  storyDeck.restore(currentStory?.id ?? null);
+  $('storyRiverChart').innerHTML = storyView.river(state.stories, HALLS);
+  // On a phone the river scrolls; it opens on the last centuries, where most
+  // of the stories are, rather than on the empty Middle Ages.
+  requestAnimationFrame(() => { $('storyRiverChart').scrollLeft = $('storyRiverChart').scrollWidth; });
+  $('storyList').innerHTML = storyView.codex(state.stories, HALLS, { best: state.best, read: state.storiesRead ?? {} });
   go('viewStories', 'hall');
+  // Coming back from a story lands on its card, not at the top of the list.
+  const card = currentStory && $('storyList').querySelector(`[data-story="${currentStory.id}"]`);
+  // After the view transition has swapped the views in, not before.
+  if (card) setTimeout(() => {
+    card.scrollIntoView({ block: 'center' });
+    card.focus({ preventScroll: true });
+  }, 120);
+}
+
+/* The river and the codex point at the same stories, so pointing at one
+   lights the other: the ribbon shows where in time a card sits, and the card
+   says what a ribbon is. */
+function linkStory(storyId, on) {
+  if (on) document.querySelectorAll('#viewStories .hot').forEach((element) => element.classList.remove('hot'));
+  document.querySelectorAll(`#viewStories [data-story="${CSS.escape(storyId)}"]`)
+    .forEach((element) => element.classList.toggle('hot', on));
 }
 
 function showStory(story) {
   currentStory = story;
+  const hall = HALLS.find((item) => item.chapter === story.chapter) ?? HALLS[0];
+  const range = storyView.span(story);
+  const ordered = storyView.chronological(state.stories);
+  const following = ordered[(ordered.indexOf(story) + 1) % ordered.length];
   $('hudTitle').textContent = story.title;
   $('hudBackLabel').textContent = 'Tilbage til Fortællinger';
   $('hudBack').setAttribute('aria-label', 'Tilbage til Fortællinger');
   $('hudBack').dataset.tooltip = 'Tilbage til Fortællinger';
+  $('viewStory').style.setProperty('--accent', `var(${hall.accent})`);
+  const label = storyView.spanLabel(range);
+  $('storyEmblem').innerHTML = `<i>${hall.numeral}</i><b style="--size:${Math.min(28, Math.floor(200 / label.length))}px">${label}</b><small>${hall.da}</small>`;
   $('storyEyebrow').textContent = story.eyebrow;
   $('storyTitle').textContent = story.title;
   $('storyIntro').textContent = story.intro;
+  const read = state.storiesRead?.[story.id];
+  $('storyMeta').innerHTML = `${story.sections.length} kapitler · ca. ${storyView.minutes(story)} min læsning · ${story.questions.length} spørgsmål${read ? ' · <b>Læst</b>' : ''}`;
   const content = storyView.content(story, materialSource, topicIcon);
   $('storyConnections').innerHTML = content.connections;
   $('storyTimeline').innerHTML = content.timeline;
+  $('storyToc').innerHTML = content.toc;
   $('storySections').innerHTML = content.sections;
   $('storySources').innerHTML = content.sources;
   $('storyQuiz').innerHTML = content.quiz;
+  $('storySections').querySelectorAll('.story-speak').forEach((button) => { button.hidden = !voice.available(); });
+  const next = $('storyNext');
+  next.hidden = !following || following === story;
+  if (following) {
+    const nextHall = HALLS.find((item) => item.chapter === following.chapter) ?? HALLS[0];
+    next.dataset.story = following.id;
+    next.style.setProperty('--accent', `var(${nextHall.accent})`);
+    next.innerHTML = `<small>Næste fortælling · ${storyView.spanLabel(storyView.span(following))}</small><b>${following.title}</b>${ICON.chevron}`;
+  }
   go('viewStory', 'hall');
+  setTimeout(trackReading, 120);
+  storyRead.disconnect();
+  storyRead.observe($('storyEnd'));
 }
+
+/* A story counts as read when its end comes into view: the learner has been
+   through the chapters, or at least past them. It is a quiet record for the
+   codex, never a gate. */
+const storyRead = new IntersectionObserver((entries) => {
+  if (!currentStory || $('viewStory').hidden || !entries.some((entry) => entry.isIntersecting)) return;
+  state.storiesRead ??= {};
+  if (!state.storiesRead[currentStory.id]) {
+    state.storiesRead[currentStory.id] = new Date().toISOString().slice(0, 10);
+    save();
+  }
+});
+
+/* Reading position: a thin bar under the HUD, and the chapter rail marking
+   the chapter whose heading has most recently passed the upper third. */
+function trackReading() {
+  const view = $('viewStory');
+  const bar = $('storyProgress');
+  bar.hidden = view.hidden;
+  if (view.hidden) return;
+  const box = view.getBoundingClientRect();
+  const travel = Math.max(1, box.height - innerHeight);
+  bar.firstElementChild.style.transform = `scaleX(${Math.min(1, Math.max(0, -box.top / travel)).toFixed(4)})`;
+  let current = 1;
+  view.querySelectorAll('.story-section').forEach((section, index) => {
+    if (section.getBoundingClientRect().top < innerHeight * 0.35) current = index + 1;
+  });
+  view.querySelectorAll('.story-toc a').forEach((link) =>
+    link.classList.toggle('here', Number(link.dataset.section) === current));
+}
+let readingFrame = 0;
+addEventListener('scroll', () => {
+  cancelAnimationFrame(readingFrame);
+  readingFrame = requestAnimationFrame(trackReading);
+}, { passive: true });
 
 /* ---------- the saga map ---------- */
 
@@ -1760,14 +1837,61 @@ addEventListener('keydown', (e) => {
   e.preventDefault();
   search.open();
 });
-const storyDeck = storyView.deck(
-  $('storyList'),
-  (storyId) => {
-    const story = state.stories.find((item) => item.id === storyId);
-    if (story) showStory(story);
-  },
-  (message) => { $('storyDeckStatus').textContent = message; },
-);
+const openStoryById = (storyId) => {
+  const story = state.stories.find((item) => item.id === storyId);
+  if (story) showStory(story);
+};
+['storyList', 'storyRiverChart'].forEach((id) => {
+  $(id).addEventListener('click', (e) => {
+    const target = e.target.closest('[data-story]');
+    if (target) openStoryById(target.dataset.story);
+  });
+  $(id).addEventListener('pointerover', (e) => {
+    const target = e.target.closest('[data-story]');
+    if (target) linkStory(target.dataset.story, true);
+  });
+  $(id).addEventListener('pointerout', (e) => {
+    const target = e.target.closest('[data-story]');
+    if (target && !target.contains(e.relatedTarget)) linkStory(target.dataset.story, false);
+  });
+});
+$('storyList').addEventListener('focusin', (e) => {
+  const target = e.target.closest('[data-story]');
+  if (target) linkStory(target.dataset.story, true);
+});
+$('storyList').addEventListener('focusout', (e) => {
+  const target = e.target.closest('[data-story]');
+  if (target) linkStory(target.dataset.story, false);
+});
+$('storyNext').addEventListener('click', (e) => {
+  openStoryById(e.currentTarget.dataset.story);
+  scrollTo({ top: 0, behavior: 'auto' });
+});
+$('storyConnections').addEventListener('click', (e) => {
+  const term = e.target.closest('[data-search]')?.dataset.search;
+  if (term) search.open(term);
+});
+$('storyToc').addEventListener('click', (e) => {
+  const link = e.target.closest('a[data-section]');
+  if (!link) return;
+  e.preventDefault();
+  const target = document.getElementById(`story-section-${link.dataset.section}`);
+  target?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
+$('storySections').addEventListener('click', (e) => {
+  const button = e.target.closest('[data-speak]');
+  if (!button || !currentStory) return;
+  const section = currentStory.sections[Number(button.dataset.speak)];
+  voice.speak([section.title, ...section.body], `story:${currentStory.id}:${button.dataset.speak}`);
+});
+voice.onChange(() => {
+  document.querySelectorAll('#storySections .story-speak').forEach((button) => {
+    button.hidden = !voice.available();
+    const on = Boolean(currentStory) && voice.speaking(`story:${currentStory.id}:${button.dataset.speak}`);
+    button.classList.toggle('speaking', on);
+    button.setAttribute('aria-pressed', String(on));
+  });
+});
 navigation = createNavigation({
   welcome: $('welcome'),
   edgeNav: $('edgeNav'),
@@ -1780,7 +1904,7 @@ navigation = createNavigation({
   },
   isBlocked: () => Boolean(state.run),
   restore: restoreRoute,
-  ignoreSwipe: (target) => Boolean(target.closest?.('.story-list,.map,.quiz,input,textarea,select')),
+  ignoreSwipe: (target) => Boolean(target.closest?.('.story-river,.story-timeline,.map,.quiz,input,textarea,select')),
 });
 $('storyQuiz').addEventListener('click', () => {
   if (currentStory) start(null, storyMode(currentStory));
