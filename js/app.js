@@ -60,8 +60,8 @@ const RULES = { total: 45, pass: 36, values: 5, valuesPass: 4, minutes: 45 };
  * Source: https://danskogproever.dk/tilmeldingsfrister-og-proevedatoer/
  */
 const EXAM = {
-  date: '2026-11-25',
-  checked: '2026-08-13',
+  date: '2027-05-26',
+  checked: '2026-12-05',
   source: 'https://danskogproever.dk/tilmeldingsfrister-og-proevedatoer/',
 };
 const NUMERAL = ['Nul', 'Én', 'To', 'Tre', 'Fire', 'Fem', 'Seks', 'Syv', 'Otte', 'Ni', 'Ti'];
