@@ -70,6 +70,10 @@ html,body{
   overflow-x:hidden;
   transition:background .9s ease;
 }
+/* hidden on both html and body turns body into a scroll container that never
+   scrolls, and position:sticky then pins to it instead of to the screen. clip
+   cuts the same overflow without becoming a scroller. */
+@supports (overflow-x:clip){ html,body{ overflow-x:clip; } }
 body{ display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
 
 a{ color:var(--parchment); text-underline-offset:3px; }
@@ -460,6 +464,13 @@ body:has(.welcome:not([hidden])) > :is(.credit,.hud,.stage,.foot){ visibility:hi
 #paperList .section-head{ margin-top:30px; }
 #paperList .section-head:first-child{ margin-top:4px; }
 .section-note{ font-size:13px; color:var(--parchment-dim); margin:0 0 18px; align-self:flex-start; max-width:560px; line-height:1.55; }
+.standing{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; width:100%; max-width:760px; margin:12px 0 14px; }
+.standing-item{ position:relative; display:grid; gap:2px; overflow:hidden; padding:12px 16px; border:1px solid rgba(239,227,200,.12); border-radius:12px; background:rgba(8,20,25,.5); }
+.standing-item b{ color:var(--gold); font-family:var(--display); font-size:24px; font-weight:600; line-height:1.1; font-variant-numeric:tabular-nums; }
+.standing-item b small{ color:var(--parchment-dim); font-family:var(--text); font-size:12px; font-weight:500; }
+.standing-item em{ color:var(--parchment-dim); font-size:11px; font-style:normal; letter-spacing:.05em; text-transform:uppercase; }
+.standing-item i{ position:absolute; inset:auto 0 0; height:3px; background:linear-gradient(90deg,var(--gold) var(--p),transparent var(--p)); opacity:.7; }
+@media (max-width:560px){ .standing{ gap:7px; } .standing-item{ padding:10px 11px; } .standing-item b{ font-size:20px; } .standing-item em{ font-size:9.5px; } }
 .learning-path{
   display:grid; grid-template-columns:76px 1fr auto; align-items:center; gap:17px; width:100%; max-width:760px;
   padding:18px 20px; color:var(--parchment); text-align:left; cursor:pointer; font:inherit;
@@ -807,6 +818,10 @@ body:has(.welcome:not([hidden])) > :is(.credit,.hud,.stage,.foot){ visibility:hi
 .mode p{ font-size:13px; line-height:1.55; color:var(--parchment-dim); margin:10px 0 0; }
 .mode .tag{ display:inline-block; margin-top:12px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
 .mode .best{ margin-left:auto; font-family:var(--text); font-size:11px; color:var(--parchment-dim); font-variant-numeric:tabular-nums; }
+/* A card is a button, and a button centres its content, so titles drifted to
+   different heights across a row. Stack from the top and pin the tag down. */
+.mode{ display:flex; flex-direction:column; align-items:stretch; }
+.mode .tag{ align-self:flex-start; margin-top:auto; padding-top:12px; }
 
 /* ---------- Fortællinger ---------- */
 .story-list{ display:block; width:100%; max-width:860px; padding-bottom:20px; }
@@ -1180,9 +1195,42 @@ body:has(.welcome:not([hidden])) > :is(.credit,.hud,.stage,.foot){ visibility:hi
   background:rgba(211,162,76,.08); border:1px solid rgba(211,162,76,.32);
   font-size:12.5px; line-height:1.55; font-style:normal; color:var(--parchment);
 }
+.why .caution.confirmed{ border-color:rgba(143,174,140,.4); background:rgba(143,174,140,.08); }.why .caution.confirmed svg{ color:var(--green); }
 .why .caution svg{ width:15px; height:15px; flex:0 0 auto; margin-top:2px; color:var(--gold); }
 
-.quiz-nav{ display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:20px; }
+/* The way on stays in reach. An answer brings its explanation, which pushed
+   the button below the fold on every question, so the bar rides the bottom
+   of the screen over a fade rather than waiting at the end of the card. */
+.quiz-nav{
+  position:sticky; bottom:0; z-index:6; display:flex; align-items:center; gap:10px; width:100%;
+  margin-top:20px; padding:14px 0 max(14px,env(safe-area-inset-bottom));
+  background:linear-gradient(to top,rgba(9,18,25,.94) 55%,rgba(9,18,25,0));
+}
+.quiz-nav .next{ margin-left:auto; }
+.quiz-nav .prev + .next{ margin-left:0; }
+.quiz-nav .prev{ margin-left:auto; }
+.quiz-keys{ flex:1; text-align:center; color:var(--parchment-dim); font-size:11px; letter-spacing:.04em; opacity:.8; }
+.quiz-keys kbd{ display:inline-grid; place-items:center; min-width:20px; height:20px; margin:0 2px; padding:0 5px; color:var(--parchment); font:600 10px/1 var(--text); border:1px solid rgba(239,227,200,.22); border-bottom-width:2px; border-radius:5px; background:rgba(239,227,200,.05); }
+@media (hover:none), (max-width:560px){ .quiz-keys{ display:none; } .quiz-nav .prev{ margin-left:auto; } }
+.quiz-nav-icon.prev:hover:not(:disabled){ color:var(--parchment); border-color:var(--parchment-dim); transform:translateX(-3px); }
+
+/* ---------- the paper's overview ---------- */
+.exam-map{ width:100%; margin:0 0 14px; border:1px solid rgba(239,227,200,.14); border-radius:13px; background:rgba(8,20,25,.55); }
+.exam-map summary{ display:flex; align-items:center; gap:9px; padding:11px 14px; color:var(--parchment); font-size:13px; cursor:pointer; list-style:none; border-radius:13px; }
+.exam-map summary::-webkit-details-marker{ display:none; }
+.exam-map summary svg{ width:17px; height:17px; flex:0 0 auto; stroke:var(--gold); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.exam-map summary b{ margin-left:auto; color:var(--parchment-dim); font-size:12px; font-weight:500; font-variant-numeric:tabular-nums; }
+.exam-map summary:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.exam-map .exam-map-chevron{ stroke:var(--parchment-dim); transition:transform .2s var(--ease); }
+.exam-map[open] .exam-map-chevron{ transform:rotate(180deg); }
+.exam-map-body{ padding:0 14px 14px; }
+.exam-map-body p{ margin:0 0 10px; color:var(--parchment-dim); font-size:12px; }
+.exam-map-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(38px,1fr)); gap:6px; }
+.exam-map-grid button{ height:38px; padding:0; color:var(--parchment-dim); font:600 12px/1 var(--text); font-variant-numeric:tabular-nums; border:1px solid rgba(239,227,200,.16); border-radius:8px; background:rgba(239,227,200,.03); cursor:pointer; transition:border-color .15s ease,background .15s ease,color .15s ease; }
+.exam-map-grid button:hover{ border-color:var(--parchment-dim); color:var(--parchment); }
+.exam-map-grid button.done{ color:#13252b; border-color:#e0b468; background:linear-gradient(135deg,#e6bd72,#c9923f); }
+.exam-map-grid button.here{ outline:2px solid var(--parchment); outline-offset:2px; }
+.exam-hand-in{ width:100%; margin-top:14px; }
 .quiz-nav-icon{
   display:grid; place-items:center; width:54px; height:54px; padding:0; border-radius:50%; cursor:pointer;
   color:var(--parchment-dim); background:rgba(239,227,200,.045); border:1px solid rgba(239,227,200,.16);
@@ -1192,6 +1240,19 @@ body:has(.welcome:not([hidden])) > :is(.credit,.hud,.stage,.foot){ visibility:hi
 .quiz-nav-icon.exit:hover{ color:var(--parchment); border-color:var(--parchment-dim); transform:translateX(-3px); }.quiz-nav-icon.next{ display:flex; width:auto; min-width:142px; padding:0 18px; border-radius:28px; color:var(--gold); border-color:rgba(211,162,76,.5); background:radial-gradient(circle at 35% 30%,rgba(211,162,76,.2),rgba(211,162,76,.04)); }.quiz-nav-icon.next span{ font:700 11px/1 var(--text); letter-spacing:.08em; text-transform:uppercase; }.quiz-nav-icon.next:hover:not(:disabled){ color:var(--parchment); border-color:var(--gold); transform:translateX(3px); }.quiz-nav-icon:active:not(:disabled){ transform:scale(.93); }.quiz-nav-icon:disabled{ cursor:default; opacity:.35; }
 
 /* ---------- result ---------- */
+.breakdown{ margin:22px 0 4px; text-align:left; }
+.breakdown-parts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; }
+.breakdown-parts span{ display:grid; gap:3px; padding:12px 14px; border:1px solid rgba(239,227,200,.12); border-radius:11px; background:rgba(239,227,200,.035); }
+.breakdown-parts b{ color:var(--parchment); font-family:var(--display); font-size:24px; font-weight:600; font-variant-numeric:tabular-nums; }
+.breakdown-parts b small{ color:var(--parchment-dim); font-size:14px; }
+.breakdown-parts em{ color:var(--parchment-dim); font-size:11px; font-style:normal; letter-spacing:.06em; text-transform:uppercase; }
+.breakdown-halls{ display:grid; gap:7px; margin:14px 0 0; padding:0; list-style:none; }
+.breakdown-halls li{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(60px,1fr) 3.4em; align-items:center; gap:12px; color:var(--parchment-dim); font-size:13px; }
+.breakdown-halls li span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.breakdown-halls i{ height:6px; border-radius:6px; background:linear-gradient(90deg,var(--accent) var(--p),rgba(239,227,200,.1) var(--p)); }
+.breakdown-halls b{ color:var(--parchment); font-weight:600; font-variant-numeric:tabular-nums; text-align:right; }
+.breakdown-halls li.weak span{ color:var(--parchment); }
+.breakdown .read-back{ margin-top:16px; }
 .result{ text-align:center; max-width:560px; }
 .result .lead{ text-transform:uppercase; letter-spacing:.16em; font-size:12px; color:var(--parchment-dim); margin:0; }
 .result .score{ font-family:var(--display); font-weight:700; font-size:52px; margin:8px 0 2px; font-variant-numeric:tabular-nums; }

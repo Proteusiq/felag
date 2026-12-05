@@ -157,7 +157,7 @@ const MODES = [
   },
   {
     id: 'alting', da: 'Altinget', en: 'The full assembly', accent: '--thor', icon: 'parliament',
-    blurb: '45 spørgsmål på 45 minutter med prøvens beståkrav. Svar og forklaringer vises først, når du afleverer.',
+    blurb: '45 spørgsmål på 45 minutter med prøvens beståkrav. Spring frem og tilbage, og ret dine svar som på papiret. Svar og forklaringer vises, når du afleverer.',
     tag: '45 spørgsmål',
     build: (rand) => [
       ...pick(pool('laeremateriale'), 35, rand),
@@ -191,7 +191,7 @@ const DESTINATIONS = [
   },
   {
     id: 'alting', da: 'Altinget', en: 'The full test', accent: '--thor', icon: 'parliament',
-    blurb: '45 spørgsmål på 45 minutter. Feedback og kilder vises efter aflevering.', tag: '45 spørgsmål',
+    blurb: '45 spørgsmål på 45 minutter, som på papiret: spring frem og tilbage, ret dine svar, og aflever når du er klar.', tag: '45 spørgsmål',
   },
   {
     id: 'proever', da: 'Tidligere prøver', en: 'Past papers', accent: '--ingrid', icon: 'constitution',
@@ -485,6 +485,7 @@ function renderPath() {
   $('pathSub').textContent = c.recommends;
 
   renderLearningPath();
+  renderStanding();
   const due = dueQuestions();
   const destinations = due.length ? [{
     id: 'review', da: 'Dagens genbesøg', en: 'Spaced review', accent: '--green', icon: 'grundtvig',
@@ -493,6 +494,31 @@ function renderPath() {
   }, ...DESTINATIONS] : DESTINATIONS;
   $('modes').innerHTML = destinations.map(modeCard).join('');
   renderExamDate();
+}
+
+/* Where the learner stands, in things that were measured rather than guessed:
+   material questions met, ones answered right on three separate days, and the
+   best full paper. No pass probability, because nothing here could honestly
+   compute one. Hidden until there is something to show, so the first visit
+   stays calm. */
+function renderStanding() {
+  const material = state.bank.filter((question) => question.section === 'laeremateriale' && usable(question));
+  const known = new Set(material.map((question) => question.id));
+  const met = Object.keys(state.review ?? {}).filter((id) => known.has(id));
+  const sure = met.filter((id) => (state.review[id].step ?? 0) >= 2 && state.review[id].correct).length;
+  const papers = [
+    ['alting', RULES.total, 'Altinget'],
+    ...state.pastPapers.map((paper) => [`prove-${paper.sitting}`, paper.total, `Prøven ${longDate(paper.date)}`]),
+  ].filter(([id]) => Number.isFinite(state.best[id]));
+  const best = papers.sort((a, b) => state.best[b[0]] / b[1] - state.best[a[0]] / a[1])[0];
+  const box = $('standing');
+  box.hidden = !met.length && !best;
+  if (box.hidden) return;
+  const share = Math.round((met.length / material.length) * 100);
+  box.innerHTML = `
+    <span class="standing-item"><b>${met.length}<small> af ${material.length}</small></b><em>spørgsmål mødt</em><i style="--p:${share}%" aria-hidden="true"></i></span>
+    <span class="standing-item" title="Rigtige på tre forskellige dage i træk"><b>${sure}</b><em>sikre svar</em></span>
+    <span class="standing-item"${best ? ` title="${best[2]}"` : ''}><b>${best ? `${state.best[best[0]]}<small>/${best[1]}</small>` : '–'}</b><em>${best ? 'bedste hele prøve' : 'ingen hel prøve endnu'}</em></span>`;
 }
 
 /* Whole calendar days from today to an ISO date, counted on the day boundary
@@ -957,10 +983,17 @@ function tick() {
     run.timedOut = true;
     return finish();
   }
+  paintClock();
+  setTimeout(tick, 1000);
+}
+
+function paintClock() {
+  const run = state.run;
+  if (!run?.deadline) return;
+  const left = Math.max(0, run.deadline - Date.now());
   const clock = `${String(Math.floor(left / 60000)).padStart(2, '0')}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
   $('hudMeta').textContent = `${run.i + 1} / ${run.questions.length} · ${clock}`;
   $('hudMeta').setAttribute('aria-label', `Spørgsmål ${run.i + 1} af ${run.questions.length}. Tid tilbage ${clock}.`);
-  setTimeout(tick, 1000);
 }
 
 /**
@@ -1089,11 +1122,15 @@ function renderQuestion() {
   if (!run.deadline) {
     $('hudMeta').textContent = `${run.i + 1} / ${run.questions.length}`;
     $('hudMeta').setAttribute('aria-label', `Spørgsmål ${run.i + 1} af ${run.questions.length}.`);
-  }
+  } else paintClock();
   $('quizStatus').textContent = '';
   renderRow();
-  $('quizNext').disabled = true;
-  const nextLabel = run.i === run.questions.length - 1 ? 'Læg til ved land' : 'Sejl videre';
+  // On paper you may skip a question and come back to it, so a full test can
+  // always move on; a drill waits for the answer and its explanation.
+  const exam = Boolean(run.mode.exam);
+  const last = run.i === run.questions.length - 1;
+  $('quizNext').disabled = !exam;
+  const nextLabel = exam ? (last ? 'Aflever prøven' : 'Næste') : last ? 'Læg til ved land' : 'Sejl videre';
   $('quizNextLabel').textContent = nextLabel;
   $('quizNext').setAttribute('aria-label', nextLabel);
   $('quizNext').dataset.tooltip = nextLabel;
@@ -1107,8 +1144,60 @@ function renderQuestion() {
       </button>`).join('')}`;
 
   $('quizCard').querySelectorAll('.opt').forEach((btn) =>
-    btn.addEventListener('click', () => answer(Number(btn.dataset.n)), { once: true }));
+    btn.addEventListener('click', () => answer(Number(btn.dataset.n)), { once: !exam }));
+  if (exam) markPicked(run.choices[run.i]);
+  $('quizPrev').hidden = !exam;
+  $('quizPrev').disabled = run.i === 0;
+  renderExamMap();
   requestAnimationFrame(() => $('questionTitle').focus({ preventScroll: true }));
+}
+
+/* ---------- the full test behaves like the paper ----------
+   The paper lets you leave a question, come back, and change your cross until
+   time is called. The full test does the same: an overview of all questions,
+   free movement between them, answers that stay open, and a hand-in that can
+   come early. Nothing is marked right or wrong until it is handed in. */
+function markPicked(chosen) {
+  const opts = [...$('quizCard').querySelectorAll('.opt')];
+  opts.forEach((btn) => {
+    btn.classList.remove('picked');
+    btn.removeAttribute('aria-pressed');
+    btn.querySelector('.opt-result')?.remove();
+  });
+  if (chosen === null || chosen === undefined || !opts[chosen]) return;
+  opts[chosen].classList.add('picked');
+  opts[chosen].setAttribute('aria-pressed', 'true');
+  opts[chosen].insertAdjacentHTML('beforeend', '<strong class="opt-result picked">Dit svar</strong>');
+}
+
+function renderExamMap() {
+  const run = state.run;
+  const map = $('examMap');
+  map.hidden = !run?.mode.exam;
+  if (map.hidden) return;
+  const answered = run.choices.filter((choice) => choice !== null).length;
+  $('examMapCount').textContent = `${answered} af ${run.questions.length} besvaret`;
+  $('examMapGrid').innerHTML = run.questions.map((_, index) => {
+    const done = run.choices[index] !== null;
+    const label = `Spørgsmål ${index + 1}${done ? ', besvaret' : ', ubesvaret'}${index === run.i ? ', vises nu' : ''}`;
+    return `<button type="button" data-goto="${index}" class="${done ? 'done' : ''}${index === run.i ? ' here' : ''}" aria-label="${label}"${index === run.i ? ' aria-current="step"' : ''}>${index + 1}</button>`;
+  }).join('');
+}
+
+function goTo(index) {
+  const run = state.run;
+  if (!run?.mode.exam || index < 0 || index >= run.questions.length) return;
+  run.i = index;
+  checkpointRun();
+  renderQuestion();
+}
+
+function handIn() {
+  const run = state.run;
+  if (!run) return;
+  const open = run.choices.filter((choice) => choice === null).length;
+  if (open && !confirm(`Aflever prøven nu? ${open === 1 ? 'Ét spørgsmål er' : `${open} spørgsmål er`} ubesvaret og tæller som forkert.`)) return;
+  finish();
 }
 
 function sinkReason(run) {
@@ -1141,16 +1230,15 @@ function answer(chosen) {
   const sunk = right ? null : sinkReason(run);
   run.sunk = sunk;
 
-  const opts = [...$('quizCard').querySelectorAll('.opt')];
-  opts.forEach((b) => { b.disabled = true; });
   if (run.mode.exam) {
-    opts[chosen].classList.add('picked');
-    opts[chosen].insertAdjacentHTML('beforeend', '<strong class="opt-result picked">Dit svar</strong>');
-    $('quizStatus').textContent = 'Svar gemt.';
+    markPicked(chosen);
+    $('quizStatus').textContent = 'Svar gemt. Du kan ændre det, indtil du afleverer.';
     renderRow('stroke');
-    $('quizNext').disabled = false;
+    renderExamMap();
     return;
   }
+  const opts = [...$('quizCard').querySelectorAll('.opt')];
+  opts.forEach((b) => { b.disabled = true; });
   opts[q.answerAt].classList.add('hit');
   opts[q.answerAt].insertAdjacentHTML('beforeend', '<strong class="opt-result">Rigtigt svar</strong>');
   if (!right) {
@@ -1178,6 +1266,7 @@ function answer(chosen) {
 function next() {
   const run = state.run;
   if (run.sunk) return finish();
+  if (run.mode.exam && run.i >= run.questions.length - 1) return handIn();
   if (run.i >= run.questions.length - 1) return finish();
   run.i++;
   checkpointRun();
@@ -1185,6 +1274,43 @@ function next() {
 }
 
 /* ---------- result ---------- */
+/* A full test ends with a number, but the number does not say what to do
+   next. The split does: by kind of question, and for the material by hall, with
+   the weakest hall offered as the place to read. Weakest means lowest share
+   right, and on a tie the hall that cost the most points. */
+function examBreakdown(questions, marks) {
+  const tally = (indices) => ({ right: indices.filter((index) => marks[index]).length, total: indices.length });
+  const at = (test) => questions.map((question, index) => (test(question) ? index : -1)).filter((index) => index >= 0);
+  const parts = [['laeremateriale', 'Lærematerialet'], ['aktuelt', 'Aktuelt'], ['vaerdier', 'Værdier']]
+    .map(([section, label]) => ({ label, ...tally(at((question) => question.section === section)) }))
+    .filter((part) => part.total);
+  const halls = HALLS.map((hall, index) => ({
+    hall, index,
+    ...tally(at((question) => question.section === 'laeremateriale' && question.chapter === hall.chapter)),
+  })).filter((row) => row.total);
+  const weakest = halls.filter((row) => row.right < row.total)
+    .sort((a, b) => a.right / a.total - b.right / b.total || (b.total - b.right) - (a.total - a.right))[0] ?? null;
+  const missed = weakest
+    ? questions.filter((question, index) => !marks[index] && question.section === 'laeremateriale' && question.chapter === weakest.hall.chapter)
+    : [];
+  return {
+    weakest, missed,
+    html: `<section class="breakdown" aria-label="Fordeling af dine svar">
+      <div class="breakdown-parts">${parts.map((part) => `
+        <span><b>${part.right}<small>/${part.total}</small></b><em>${part.label}</em></span>`).join('')}</div>
+      ${halls.length ? `<ul class="breakdown-halls">${halls.map((row) => `
+        <li class="${row === weakest ? 'weak' : ''}" style="--accent:var(${row.hall.accent}); --p:${Math.round((row.right / row.total) * 100)}%">
+          <span>${row.hall.numeral} · ${row.hall.da}</span><i aria-hidden="true"></i><b>${row.right}/${row.total}</b>
+        </li>`).join('')}</ul>` : ''}
+      ${missed.length ? `<button class="read-back" id="weakBtn" type="button">
+        <span class="read-sigil" aria-hidden="true">${ICON.book}</span>
+        <span><b>Læs det, du missede i ${weakest.hall.da}</b><small>${missed.length} spørgsmål · dit svageste område i denne prøve</small></span>
+        <svg class="challenge-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 5 7 7-7 7m6-7H6"/></svg>
+      </button>` : ''}
+    </section>`,
+  };
+}
+
 function finish() {
   if (!state.run || state.run.finishing) return;
   state.run.finishing = true;
@@ -1290,6 +1416,7 @@ function finish() {
   const eraIndex = mode.time ? state.eras.findIndex((era) => era.page === mode.time.page) : -1;
   const nextEra = eraIndex >= 0 ? state.eras.slice(eraIndex + 1).find((era) => era.questions.some((id) => usable(byQuestion(id)))) : null;
   const guide = byId(state.guide) ?? CAST[0];
+  const breakdown = mode.exam ? examBreakdown(questions, marks) : null;
 
   $('resultCard').innerHTML = `
     <p class="lead">${mode.da}</p>
@@ -1345,6 +1472,7 @@ function finish() {
       <span><b>Gennemgå principperne bag dine fejl</b><small>${missedPrinciples.length} ${missedPrinciples.length === 1 ? 'princip' : 'principper'}</small></span>
       <svg class="challenge-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 5 7 7-7 7m6-7H6"/></svg>
     </button>` : ''}
+    ${breakdown?.html ?? ''}
     ${mode.exam ? examReview(finished) : ''}
     <div class="actions ${mode.duel ? 'with-challenge' : ''}">
       <button class="btn primary" id="againBtn" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0 2 5M20 4v7h-7"/></svg>${ghost ? (ghost.house ? 'Kræv omkamp' : 'Sejl igen') : mode.paper ? 'Tag prøven igen' : mode.time ? 'Prøv perioden igen' : mode.story ? 'Prøv fortællingen igen' : mode.review ? 'Tilbage til vejen' : 'Få nye spørgsmål'}</button>
@@ -1381,6 +1509,9 @@ function finish() {
   }
   if (wonAll) {
     $('altingBtn').onclick = () => start('alting');
+  }
+  if (breakdown?.missed.length) {
+    $('weakBtn').onclick = () => reading.showHall(breakdown.weakest.hall, new Set(breakdown.missed.map((q) => q.id)), () => leave(mode));
   }
   if (nextHall) {
     $('nextHallBtn').onclick = () => start(null, hallMode(nextHall, mode.index + 1));
@@ -1604,6 +1735,37 @@ $('eras').addEventListener('click', (e) => {
   if (btn) start(null, eraMode(state.eras[Number(btn.dataset.i)]));
 });
 $('quizNext').addEventListener('click', next);
+$('quizPrev').addEventListener('click', () => goTo((state.run?.i ?? 0) - 1));
+$('examMapGrid').addEventListener('click', (e) => {
+  const target = e.target.closest('[data-goto]');
+  if (!target) return;
+  goTo(Number(target.dataset.goto));
+  $('examMap').open = false;
+});
+$('handIn').addEventListener('click', handIn);
+
+/* Answer with A/B/C or 1/2/3, move on with Enter or the right arrow, and in
+   the full test step back with the left arrow. Alt+arrows stay with history. */
+addEventListener('keydown', (e) => {
+  if ($('viewQuiz').hidden || !state.run || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+  const key = e.key.toLowerCase();
+  const choice = { a: 0, b: 1, c: 2, 1: 0, 2: 1, 3: 2 }[key];
+  if (choice !== undefined) {
+    const option = $('quizCard').querySelectorAll('.opt')[choice];
+    if (option && !option.disabled) { e.preventDefault(); option.click(); }
+    return;
+  }
+  const onControl = e.target.closest?.('a, button:not(.opt), summary');
+  if ((key === 'enter' && !onControl) || key === 'arrowright') {
+    if (!$('quizNext').disabled) { e.preventDefault(); $('quizNext').click(); }
+    return;
+  }
+  if (key === 'arrowleft' && state.run.mode.exam && state.run.i > 0) {
+    e.preventDefault();
+    goTo(state.run.i - 1);
+  }
+});
 const hasActiveAnswers = () => state.run?.marks.some((mark) => mark !== null);
 const abandonRun = () => {
   if (hasActiveAnswers() && !confirm('Forlad denne omgang? Resultatet for den ufærdige omgang bliver ikke gemt.')) return false;

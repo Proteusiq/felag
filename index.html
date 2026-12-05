@@ -230,6 +230,7 @@
     <p class="path-sub" id="pathSub"></p>
 
     <button class="learning-path" id="learningPath" type="button"></button>
+    <div class="standing" id="standing" hidden></div>
 
     <h3 class="section-head">Veje videre</h3>
     <p class="section-note">Læs forklaringerne, træn ét område, tag kampen, eller stå hele prøven.</p>
@@ -452,10 +453,26 @@
       <span class="row-boat" id="rowBoat"></span>
       <span class="row-shore"></span>
     </div>
+    <details class="exam-map" id="examMap" hidden>
+      <summary>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        <span>Oversigt</span><b id="examMapCount"></b>
+        <svg class="exam-map-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="exam-map-body">
+        <p>Spring til et spørgsmål. Du kan ændre dine svar, indtil du afleverer.</p>
+        <div class="exam-map-grid" id="examMapGrid"></div>
+        <button class="btn primary exam-hand-in" id="handIn" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Aflever prøven</button>
+      </div>
+    </details>
     <div class="card" id="quizCard"></div>
     <div class="quiz-nav">
       <button class="quiz-nav-icon exit" id="quizExit" type="button" aria-label="Tilbage til vejen og hallerne" data-tooltip="Tilbage til vejen og hallerne">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>
+      </button>
+      <span class="quiz-keys" aria-hidden="true"><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd> svar · <kbd>Enter</kbd> videre</span>
+      <button class="quiz-nav-icon prev" id="quizPrev" type="button" hidden aria-label="Forrige spørgsmål" data-tooltip="Forrige spørgsmål">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 5-7 7 7 7m-6-7h10"/></svg>
       </button>
       <button class="quiz-nav-icon next" id="quizNext" type="button" disabled aria-label="Sejl videre" data-tooltip="Sejl videre">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 5 7 7-7 7m6-7H6"/></svg>
