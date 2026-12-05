@@ -1825,6 +1825,7 @@ const sky = createSky({
 });
 $('standing').addEventListener('click', showSky);
 $('hudSearch').addEventListener('click', () => search.open());
+$('pathSearch').addEventListener('click', () => search.open());
 // "/" and Ctrl/Cmd+K open search anywhere except inside a run, where looking
 // things up would turn a test into an open book.
 addEventListener('keydown', (e) => {
