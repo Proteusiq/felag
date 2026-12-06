@@ -1,0 +1,4050 @@
+{
+ "entries": [
+  {
+   "id": "1219-dannebrog-falder-ned-fra-himlen",
+   "date": "1219",
+   "title": "Dannebrog falder ned fra himlen",
+   "category": "tradition",
+   "summary": "Ifølge sagnet faldt Dannebrog ned fra himlen under slaget ved Lyndanisse (nu Tallinn) 15. juni 1219. Datoen blev fastlagt i 1599; de ældste versioner nævner Fellin i 1208.",
+   "verified": "V",
+   "source_hint": "Sagn; tjek mod Den Store Danske",
+   "sources": [
+    "https://da.wikipedia.org/wiki/Dannebrog"
+   ]
+  },
+  {
+   "id": "1583-bakken",
+   "date": "1583",
+   "title": "Bakken",
+   "category": "place",
+   "summary": "Dyrehavsbakken regnes for verdens ældste forlystelsespark, der stadig er i drift. Traditionen regner den fra 1583, da Kirsten Piils kilde blev fundet.",
+   "verified": "V",
+   "sources": [
+    "https://lex.dk/Dyrehavsbakken"
+   ]
+  },
+  {
+   "id": "1775-royal-copenhagen-grundlaegges",
+   "date": "1775",
+   "title": "Royal Copenhagen grundlægges",
+   "category": "design-brand",
+   "summary": "Den kongelige Porcelainsfabrik grundlægges.",
+   "verified": "V",
+   "sources": [
+    "https://lex.dk/Georg_Jensen_S%C3%B8lvsmedie_A/S"
+   ]
+  },
+  {
+   "id": "1843-08-15-tivoli-aabner",
+   "date": "1843-08-15",
+   "title": "Tivoli åbner",
+   "category": "place",
+   "summary": "Georg Carstensen åbner Tivoli i København.",
+   "layers": [
+    "must-see"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://www.tivoli.dk/en/about-tivoli/the-history-of-tivoli-gardens"
+   ]
+  },
+  {
+   "id": "1844-den-foerste-hoejskole",
+   "date": "1844",
+   "title": "Den første højskole",
+   "category": "tradition",
+   "summary": "Den første folkehøjskole åbner i Rødding. N.F.S. Grundtvig regnes for idéens fader.",
+   "people": [
+    "N.F.S. Grundtvig"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://da.wikipedia.org/wiki/Rødding_Højskole"
+   ]
+  },
+  {
+   "id": "1847-carlsberg-grundlaegges",
+   "date": "1847",
+   "title": "Carlsberg grundlægges",
+   "category": "food",
+   "summary": "J.C. Jacobsen grundlægger Carlsberg i Valby.",
+   "people": [
+    "J.C. Jacobsen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://www.carlsberggroup.com/about/about-the-carlsberg-group/our-rich-heritage/"
+   ]
+  },
+  {
+   "id": "1847-hoejt-fra-traeets-groenne-top",
+   "date": "1847",
+   "title": "Højt fra træets grønne top",
+   "category": "music",
+   "summary": "Peter Faber skriver teksten i 1847; Emil Hornemans melodi følger i 1848.",
+   "people": [
+    "Peter Faber",
+    "Emil Horneman"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://hojskolesangbogen.dk/om-sangbogen/historier-om-sangene/h-i/hoejt-fra-traeets-groenne-top"
+   ]
+  },
+  {
+   "id": "1877-schoennemann",
+   "date": "1877",
+   "title": "Schønnemann",
+   "category": "food",
+   "summary": "Frokostrestauranten på Hauser Plads har serveret smørrebrød siden 1877.",
+   "verified": "V",
+   "sources": [
+    "https://www.visitcopenhagen.dk/koebenhavn/planlaeg-din-tur/schoennemann-gdk412669"
+   ]
+  },
+  {
+   "id": "1885-midsommervisen",
+   "date": "1885",
+   "title": "Midsommervisen",
+   "category": "tradition",
+   "summary": "Holger Drachmanns \"Vi elsker vort land\", som synges ved bålet Sankt Hans aften 23. juni.",
+   "people": [
+    "Holger Drachmann"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://da.wikipedia.org/wiki/Midsommervisen"
+   ]
+  },
+  {
+   "id": "1894-hoejskolesangbogens-foerste-udgave",
+   "date": "1894",
+   "title": "Højskolesangbogens første udgave",
+   "category": "music",
+   "summary": "Første udgave af Højskolesangbogen med 300 sange.",
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Højskolesangbogen"
+  },
+  {
+   "id": "1897-danmark-begynder-at-lave-film",
+   "date": "1897",
+   "title": "Danmark begynder at lave film",
+   "category": "milestone",
+   "summary": "De første danske film bliver produceret.",
+   "verified": "V",
+   "source_hint": "Dansk filmhistorie (Wikipedia)"
+  },
+  {
+   "id": "1897-frilandsmuseet",
+   "date": "1897",
+   "title": "Frilandsmuseet",
+   "category": "place",
+   "summary": "Grundlagt i 1897 og flyttet til Lyngby i 1901. Et af verdens ældste frilandsmuseer.",
+   "verified": "V",
+   "sources": [
+    "https://lex.dk/Frilandsmuseet"
+   ]
+  },
+  {
+   "id": "1904-georg-jensen",
+   "date": "1904",
+   "title": "Georg Jensen",
+   "category": "design-brand",
+   "summary": "Georg Jensen åbner sin sølvsmedje i København.",
+   "people": [
+    "Georg Jensen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://lex.dk/Georg_Jensen_S%C3%B8lvsmedie_A/S"
+   ]
+  },
+  {
+   "id": "1906-nordisk-films-kompagni-grundlaegges",
+   "date": "1906",
+   "title": "Nordisk Films Kompagni grundlægges",
+   "category": "milestone",
+   "summary": "Ole Olsen grundlægger Nordisk Films Kompagni, det første danske filmselskab. Flere selskaber kommer til fra 1909.",
+   "people": [
+    "Ole Olsen"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk filmhistorie (Wikipedia)"
+  },
+  {
+   "id": "1910-afgrunden",
+   "date": "1910",
+   "title": "Afgrunden",
+   "en": "The Abyss",
+   "category": "film",
+   "summary": "Asta Nielsens debut, skrevet og instrueret af Urban Gad. Premiere 12. september 1910.",
+   "people": [
+    "Asta Nielsen",
+    "Urban Gad"
+   ],
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Abyss_(1910_film)"
+   ]
+  },
+  {
+   "id": "1913-atlantis",
+   "date": "1913",
+   "title": "Atlantis",
+   "category": "film",
+   "summary": "Nordisk Film-produktion instrueret af August Blom. Premiere i København i december 1913.",
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "August Blom"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Atlantis_(1913_film)"
+   ]
+  },
+  {
+   "id": "1913-08-23-den-lille-havfrue",
+   "date": "1913-08-23",
+   "title": "Den lille Havfrue",
+   "category": "place",
+   "summary": "Edvard Eriksens statue, en gave fra Carl Jacobsen, sættes op på Langelinie.",
+   "people": [
+    "Edvard Eriksen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://da.wikipedia.org/wiki/Den_lille_Havfrue"
+   ]
+  },
+  {
+   "id": "1914-den-gamle-by",
+   "date": "1914",
+   "title": "Den Gamle By",
+   "category": "place",
+   "summary": "Verdens første frilandsmuseum for købstadens historie åbner i Aarhus.",
+   "verified": "V",
+   "sources": [
+    "https://lex.dk/Frilandsmuseet"
+   ]
+  },
+  {
+   "id": "1918-himmelskibet",
+   "date": "1918",
+   "title": "Himmelskibet",
+   "en": "A Trip to Mars",
+   "category": "film",
+   "summary": "Science fiction om en rejse til Mars, instrueret af Holger-Madsen for Nordisk Film.",
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Holger-Madsen"
+   ],
+   "sources": [
+    "https://fr.wikipedia.org/wiki/%C3%80_14_millions_de_lieues_de_la_Terre"
+   ]
+  },
+  {
+   "id": "1920-dansk-film-gaar-tilbage",
+   "date": "1920",
+   "label": "1920'erne",
+   "title": "Dansk film går tilbage",
+   "en": "Danish film in decline",
+   "category": "film",
+   "summary": "Trods bedre teknik går det tilbage for dansk film i 1920'erne. A.W. Sandbergs Dickens-film skiller sig ud.",
+   "people": [
+    "A.W. Sandberg"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk filmhistorie (Wikipedia)"
+  },
+  {
+   "id": "1921-blade-af-satans-bog",
+   "date": "1921",
+   "title": "Blade af Satans bog",
+   "en": "Leaves from Satan's Book",
+   "category": "film",
+   "summary": "Carl Th. Dreyers film. Dansk premiere 24. januar 1921, efter verdenspremiere i Oslo i november 1920.",
+   "people": [
+    "Carl Th. Dreyer"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.carlthdreyer.dk/carlthdreyer/filmene/spillefilm/modtagelsen/blade-af-satans-bog"
+   ]
+  },
+  {
+   "id": "1921-fy-og-bi",
+   "date": "1921",
+   "title": "Fy og Bi",
+   "en": "Pat & Patachon",
+   "category": "film",
+   "summary": "Lau Lauritzen Sr. skaber komikerparret Fyrtårnet og Bivognen (Carl Schenstrøm og Harald Madsen), i Tyskland kendt som Pat & Patachon. Deres film kører til 1940.",
+   "people": [
+    "Carl Schenstrøm",
+    "Harald Madsen",
+    "Lau Lauritzen Sr."
+   ],
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://lex.dk/Fyrt%C3%A5rnet_og_Bivognen"
+   ]
+  },
+  {
+   "id": "1922-niels-bohr-faar-nobelprisen",
+   "date": "1922",
+   "title": "Niels Bohr får Nobelprisen",
+   "category": "people",
+   "summary": "Niels Bohr får Nobelprisen i fysik.",
+   "people": [
+    "Niels Bohr"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Niels_Bohr"
+   ]
+  },
+  {
+   "id": "1922-praesten-i-vejlby",
+   "date": "1922",
+   "title": "Præsten i Vejlby",
+   "category": "film",
+   "summary": "Steen Steensen Blichers fortælling er filmatiseret tre gange: 1922 (August Blom), 1931 (George Schnéevoigt) og 1972 (Claus Ørsted).",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "August Blom"
+   ],
+   "sources": [
+    "https://kosmorama.org/viden-om-film/filmdatabasen/film/praesten-i-vejlby-2"
+   ]
+  },
+  {
+   "id": "1925-bang-olufsen",
+   "date": "1925",
+   "title": "Bang & Olufsen",
+   "category": "design-brand",
+   "summary": "Peter Bang og Svend Olufsen grundlægger firmaet i Struer.",
+   "people": [
+    "Peter Bang",
+    "Svend Olufsen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://slks.dk/omraader/kulturarv/bevaringsvaerdige-bygninger-og-miljoeer/bevaringstemaer/industrikultur/industrihistoriens-danmarkskort/bang-olufsen"
+   ]
+  },
+  {
+   "id": "1925-du-skal-aere-din-hustru",
+   "date": "1925",
+   "title": "Du skal ære din hustru",
+   "en": "Master of the House",
+   "category": "film",
+   "summary": "Carl Th. Dreyers film, produceret af Palladium. Premiere 5. oktober 1925.",
+   "people": [
+    "Carl Th. Dreyer"
+   ],
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.carlthdreyer.dk/node/31364"
+   ]
+  },
+  {
+   "id": "1928-jeanne-d-arcs-lidelse-og-doed",
+   "date": "1928",
+   "title": "Jeanne d'Arcs lidelse og død",
+   "en": "The Passion of Joan of Arc",
+   "category": "film",
+   "summary": "Den danske instruktør Carl Th. Dreyers mesterværk. Filmen er en fransk produktion og blev første gang vist i København 21. april 1928.",
+   "people": [
+    "Carl Th. Dreyer"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.carlthdreyer.dk/en/carlthdreyer/films/features/passion-joan-arc"
+   ]
+  },
+  {
+   "id": "1932-lego",
+   "date": "1932",
+   "title": "LEGO",
+   "category": "design-brand",
+   "summary": "Ole Kirk Christiansen starter i Billund i 1932 og kalder firmaet LEGO i 1934, efter \"leg godt\".",
+   "people": [
+    "Ole Kirk Christiansen"
+   ],
+   "layers": [
+    "must-see"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://www.lego.com/en-us/aboutus/lego-group/the-lego-group-history"
+   ]
+  },
+  {
+   "id": "1932-odds-777",
+   "date": "1932",
+   "title": "Odds 777",
+   "category": "film",
+   "summary": "Instrueret af George Schnéevoigt. Premiere 4. november 1932.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://kosmorama.org/viden-om-film/filmdatabasen/film/odds-777"
+   ]
+  },
+  {
+   "id": "1932-vampyr",
+   "date": "1932",
+   "title": "Vampyr",
+   "category": "film",
+   "summary": "Carl Th. Dreyers gyser, en fransk-tysk produktion optaget i Frankrig. Premiere i Berlin 6. maj 1932.",
+   "people": [
+    "Carl Th. Dreyer"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.carlthdreyer.dk/en/carlthdreyer/films/features/vampyr"
+   ]
+  },
+  {
+   "id": "1933-koebenhavnere",
+   "date": "1933",
+   "title": "Københavnere",
+   "category": "film",
+   "summary": "Instrueret af Lau Lauritzen Sr. for Palladium.",
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Lau Lauritzen Sr."
+   ],
+   "sources": [
+    "https://dfi.dk/en/viden-om-film/filmdatabasen/film/kobenhavnere"
+   ]
+  },
+  {
+   "id": "1937-den-afrikanske-farm",
+   "date": "1937",
+   "title": "Den afrikanske farm",
+   "category": "people",
+   "summary": "Karen Blixen udgiver Den afrikanske farm (Out of Africa).",
+   "people": [
+    "Karen Blixen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Karen_Blixen"
+   ]
+  },
+  {
+   "id": "1937-mille-marie-og-mig",
+   "date": "1937",
+   "title": "Mille, Marie og mig",
+   "category": "film",
+   "summary": "Instrueret af Emanuel Gregers. Premiere 27. august 1937.",
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://dfi.dk/en/viden-om-film/filmdatabasen/film/mille-marie-og-mig-0"
+   ]
+  },
+  {
+   "id": "1940-04-09-tyskland-besaetter-danmark",
+   "date": "1940-04-09",
+   "title": "Tyskland besætter Danmark",
+   "category": "milestone",
+   "summary": "Den 9. april 1940 besætter Tyskland Danmark.",
+   "verified": "V",
+   "source_hint": "Lærematerialet / danmarkshistorien.dk",
+   "sources": [
+    "https://en.wikipedia.org/wiki/German_invasion_of_Denmark_(1940)"
+   ]
+  },
+  {
+   "id": "1941-froeken-kirkemus",
+   "date": "1941",
+   "title": "Frøken Kirkemus",
+   "category": "film",
+   "summary": "Af Alice O'Fredericks og Lau Lauritzen Jr. Premiere 26. december 1941.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Alice O'Fredericks",
+    "Lau Lauritzen Jr."
+   ],
+   "sources": [
+    "https://kosmorama.org/viden-om-film/filmdatabasen/film/froken-kirkemus"
+   ]
+  },
+  {
+   "id": "1943-vredens-dag",
+   "date": "1943",
+   "title": "Vredens dag",
+   "en": "Day of Wrath",
+   "category": "film",
+   "summary": "Carl Th. Dreyers film om hekseforfølgelse. Premiere 13. november 1943.",
+   "people": [
+    "Carl Th. Dreyer"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "http://www.carlthdreyer.dk/carlthdreyer/filmene/spillefilm/vredens-dag"
+   ]
+  },
+  {
+   "id": "1943-10-de-danske-joeder-flygter-til-sverige",
+   "date": "1943-10",
+   "title": "De danske jøder flygter til Sverige",
+   "category": "milestone",
+   "summary": "Omkring 7.500 af landets cirka 8.000 jøder flygter over Øresund til Sverige. 464 bliver fanget og deporteret til Theresienstadt.",
+   "verified": "V",
+   "source_hint": "Lærematerialet / danmarkshistorien.dk",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rescue_of_the_Danish_Jews"
+   ]
+  },
+  {
+   "id": "1944-familien-gelinde",
+   "date": "1944",
+   "title": "Familien Gelinde",
+   "category": "film",
+   "summary": "Instrueret af Svend Methling. Premiere 26. september 1944.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/familien-gelinde"
+   ]
+  },
+  {
+   "id": "1945-de-roede-enge",
+   "date": "1945",
+   "title": "De røde enge",
+   "en": "The Red Meadows",
+   "category": "film",
+   "summary": "Modstandsfilm af Bodil Ipsen og Lau Lauritzen Jr. Vandt Grand Prix i Cannes i 1946.",
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Bodil Ipsen",
+    "Lau Lauritzen Jr."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bodil_Ipsen"
+   ]
+  },
+  {
+   "id": "1945-05-04-befrielsen",
+   "date": "1945-05-04",
+   "title": "Befrielsen",
+   "category": "milestone",
+   "summary": "Den tyske kapitulation bliver meldt i BBC kl. 20.36 og træder i kraft kl. 8 den 5. maj. Bornholm er undtagelsen.",
+   "layers": [
+    "must-see"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://da.wikipedia.org/wiki/Besættelsen"
+   ]
+  },
+  {
+   "id": "1946-ditte-menneskebarn",
+   "date": "1946",
+   "title": "Ditte Menneskebarn",
+   "en": "Ditte, Child of Man",
+   "category": "film",
+   "summary": "IMDb 7,5.",
+   "metrics": "IMDb 7,5",
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "IMDb"
+  },
+  {
+   "id": "1947-familien-swedenhielm",
+   "date": "1947",
+   "title": "Familien Swedenhielm",
+   "category": "film",
+   "summary": "Film med Ove Sprogøe.",
+   "people": [
+    "Ove Sprogøe"
+   ],
+   "verified": "V",
+   "source_hint": "Ove Sprogøe (Wikipedia)"
+  },
+  {
+   "id": "1949-y-stolen-wishbone",
+   "date": "1949",
+   "title": "Y-stolen (Wishbone)",
+   "category": "design-brand",
+   "summary": "Hans J. Wegner tegner CH24, som Carl Hansen & Søn har lavet uafbrudt siden 1950.",
+   "people": [
+    "Hans J. Wegner"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://www.carlhansen.com/en/en/collection/chairs/dining-chairs/ch24"
+   ]
+  },
+  {
+   "id": "1950-de-roede-heste",
+   "date": "1950",
+   "title": "De røde heste",
+   "category": "film",
+   "summary": "Med Poul Reichhardt i hovedrollen, instrueret af Alice O'Fredericks og Jon Iversen. Sandsynligvis den mest sete danske film nogensinde.",
+   "metrics": "ca. 2,0-2,6 mio. billetter (skøn)",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film",
+   "conflict": "Kun skøn; tallet varierer mellem kilderne.",
+   "people": [
+    "Poul Reichhardt",
+    "Alice O'Fredericks"
+   ],
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/de-rode-heste-0"
+   ]
+  },
+  {
+   "id": "1952-myren",
+   "date": "1952",
+   "title": "Myren",
+   "category": "design-brand",
+   "summary": "Arne Jacobsens stol for Fritz Hansen. Syveren følger i 1955.",
+   "people": [
+    "Arne Jacobsen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://arnejacobsen.com/collaborators/fritz-hansen/"
+   ]
+  },
+  {
+   "id": "1953-far-til-fire",
+   "date": "1953",
+   "title": "Far til fire",
+   "en": "Father of Four",
+   "category": "film",
+   "summary": "Den første Far til fire-film, instrueret af Alice O'Fredericks. Premiere 2. november 1953.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Alice O'Fredericks"
+   ],
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/far-til-fire"
+   ]
+  },
+  {
+   "id": "1953-vi-som-gaar-koekkenvejen",
+   "date": "1953",
+   "title": "Vi som går køkkenvejen",
+   "category": "film",
+   "summary": "Film med Ove Sprogøe.",
+   "people": [
+    "Ove Sprogøe"
+   ],
+   "verified": "V",
+   "source_hint": "Ove Sprogøe (Wikipedia)"
+  },
+  {
+   "id": "1955-ordet",
+   "date": "1955",
+   "title": "Ordet",
+   "en": "The Word",
+   "category": "film",
+   "summary": "Carl Th. Dreyers film. Vandt Guldløven i Venedig i 1955.",
+   "people": [
+    "Carl Th. Dreyer"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.carlthdreyer.dk/en/carlthdreyer/films/features/awards/word"
+   ]
+  },
+  {
+   "id": "1956-far-til-fire-i-byen",
+   "date": "1956",
+   "title": "Far til fire i byen",
+   "en": "Father of Four in the City",
+   "category": "film",
+   "summary": "Omkring 878.000 billetter, og fast inventar i tv i julen.",
+   "metrics": "ca. 878.000 billetter",
+   "layers": [
+    "hit",
+    "must-see"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film",
+   "conflict": "877.809 eller 877.839 billetter."
+  },
+  {
+   "id": "1956-qivitoq",
+   "date": "1956",
+   "title": "Qivitoq",
+   "category": "film",
+   "summary": "Erik Ballings film. Den første danske film, der blev nomineret til Oscar for bedste udenlandske film.",
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Erik Balling"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Qivitoq_-_Fjeldg%C3%A6ngeren"
+   ]
+  },
+  {
+   "id": "1958-louisiana-aabner",
+   "date": "1958",
+   "title": "Louisiana åbner",
+   "category": "place",
+   "summary": "Knud W. Jensen åbner Louisiana Museum of Modern Art i Humlebæk.",
+   "verified": "V",
+   "sources": [
+    "https://louisiana.dk/en/museum/louisiana-history"
+   ]
+  },
+  {
+   "id": "1958-ph-5",
+   "date": "1958",
+   "title": "PH 5",
+   "category": "design-brand",
+   "summary": "Poul Henningsens lampe til Louis Poulsen, bygget på hans trelagssystem fra 1920'erne.",
+   "people": [
+    "Poul Henningsen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://louispoulsen.com/en/c/indoor-lighting/pendants/ph-5"
+   ]
+  },
+  {
+   "id": "1958-soldaterkammerater",
+   "date": "1958",
+   "title": "Soldaterkammerater",
+   "category": "film",
+   "summary": "Første film i soldaterserien, instrueret af Sven Methling. Premiere 17. oktober 1958.",
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/soldaterkammerater"
+   ]
+  },
+  {
+   "id": "1958-styrmand-karlsen",
+   "date": "1958",
+   "title": "Styrmand Karlsen",
+   "category": "film",
+   "summary": "IMDb 6,5.",
+   "metrics": "IMDb 6,5",
+   "verified": "V",
+   "source_hint": "IMDb"
+  },
+  {
+   "id": "1958-aegget-og-svanen",
+   "date": "1958",
+   "title": "Ægget og Svanen",
+   "category": "design-brand",
+   "summary": "Arne Jacobsen tegner de to stole til SAS Royal Hotel.",
+   "people": [
+    "Arne Jacobsen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://arnejacobsen.com/collaborators/fritz-hansen/"
+   ]
+  },
+  {
+   "id": "1959-poeten-og-lillemor",
+   "date": "1959",
+   "title": "Poeten og Lillemor",
+   "en": "The Poet and Little Mother",
+   "category": "film",
+   "summary": "Erik Ballings komedie. Premiere 6. marts 1959.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Erik Balling"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Poet_and_the_Little_Mother"
+   ]
+  },
+  {
+   "id": "1960-panton-stolen",
+   "date": "1960",
+   "title": "Panton-stolen",
+   "category": "design-brand",
+   "summary": "Verner Panton udtænker stolen i 1960; Vitra laver den første serie i 1967.",
+   "people": [
+    "Verner Panton"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://verner-panton.com/en/collection/prod-panton-chair"
+   ]
+  },
+  {
+   "id": "1960-09-05-baronessen-fra-benzintanken",
+   "date": "1960-09-05",
+   "title": "Baronessen fra benzintanken",
+   "en": "The Baroness from the Gas Station",
+   "category": "film",
+   "summary": "En mekaniker fra en tankstation viser sig at være arving til et slot, og hendes bedstemor gør hende til en dame. Instrueret af Annelise Reenberg.",
+   "metrics": "IMDb ca. 7,0 · 122 min.",
+   "people": [
+    "Ghita Nørby",
+    "Dirch Passer",
+    "Ove Sprogøe",
+    "Annelise Reenberg"
+   ],
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "IMDb / Dansk Wikipedia"
+  },
+  {
+   "id": "1962-den-kaere-familie",
+   "date": "1962",
+   "title": "Den kære familie",
+   "category": "film",
+   "summary": "IMDb 6,2.",
+   "metrics": "IMDb 6,2",
+   "verified": "V",
+   "source_hint": "IMDb"
+  },
+  {
+   "id": "1962-det-tossede-paradis",
+   "date": "1962",
+   "title": "Det tossede paradis",
+   "category": "film",
+   "summary": "Gabriel Axels komedie med Dirch Passer og Ove Sprogøe.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Gabriel Axel",
+    "Dirch Passer",
+    "Ove Sprogøe"
+   ],
+   "sources": [
+    "https://da.wikipedia.org/wiki/Det_tossede_paradis"
+   ]
+  },
+  {
+   "id": "1963-foerste-sejr-i-melodi-grand-prix",
+   "date": "1963",
+   "title": "Første sejr i Melodi Grand Prix",
+   "category": "music",
+   "summary": "Grethe og Jørgen Ingmann vinder Eurovision for Danmark med \"Dansevise\".",
+   "people": [
+    "Grethe Ingmann",
+    "Jørgen Ingmann"
+   ],
+   "verified": "V",
+   "source_hint": "eurovision.tv",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Denmark_in_the_Eurovision_Song_Contest"
+   ]
+  },
+  {
+   "id": "1964-gertrud",
+   "date": "1964",
+   "title": "Gertrud",
+   "category": "film",
+   "summary": "Carl Th. Dreyers sidste film. Verdenspremiere i Paris 18. december 1964.",
+   "people": [
+    "Carl Th. Dreyer"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.carlthdreyer.dk/en/node/41921"
+   ]
+  },
+  {
+   "id": "1965-een-pige-og-39-soemaend",
+   "date": "1965",
+   "title": "Een pige og 39 sømænd",
+   "category": "film",
+   "summary": "IMDb 6,4.",
+   "metrics": "IMDb 6,4",
+   "verified": "V",
+   "source_hint": "IMDb"
+  },
+  {
+   "id": "1965-sytten",
+   "date": "1965",
+   "title": "Sytten",
+   "en": "Seventeen",
+   "category": "film",
+   "summary": "Annelise Meineches filmatisering af Soyas roman.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://da.wikipedia.org/wiki/Sytten_(film)"
+   ]
+  },
+  {
+   "id": "1965-09-03-flaadens-friske-fyre",
+   "date": "1965-09-03",
+   "title": "Flådens friske fyre",
+   "category": "film",
+   "summary": "Komedie med Dirch Passer, Ove Sprogøe og Ghita Nørby, instrueret af Finn Henriksen. Premiere i Saga.",
+   "people": [
+    "Dirch Passer",
+    "Ove Sprogøe",
+    "Ghita Nørby"
+   ],
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://www.danskefilm.dk/film.php?id=138"
+   ]
+  },
+  {
+   "id": "1966-der-var-engang-en-krig",
+   "date": "1966",
+   "title": "Der var engang en krig",
+   "en": "Once There Was a War",
+   "category": "film",
+   "summary": "Palle Kjærulff-Schmidts ungdomsfilm fra besættelsen, skrevet af Klaus Rifbjerg.",
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Palle Kjærulff-Schmidt",
+    "Klaus Rifbjerg"
+   ],
+   "sources": [
+    "https://da.wikipedia.org/wiki/Der_var_engang_en_krig"
+   ]
+  },
+  {
+   "id": "1966-sult",
+   "date": "1966",
+   "title": "Sult",
+   "en": "Hunger",
+   "category": "film",
+   "summary": "Henning Carlsens filmatisering af Knut Hamsuns roman. Per Oscarsson fik prisen for bedste mandlige skuespiller i Cannes i 1966.",
+   "people": [
+    "Henning Carlsen",
+    "Per Oscarsson"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.festival-cannes.com/f/sult/"
+   ]
+  },
+  {
+   "id": "1968-b-52-flyet-styrter-ned-ved-thule",
+   "date": "1968",
+   "title": "B-52-flyet styrter ned ved Thule",
+   "category": "scandal",
+   "summary": "Et amerikansk B-52-fly med fire brintbomber om bord styrter ned nær Thule Air Base i Grønland.",
+   "layers": [
+    "scandal"
+   ],
+   "verified": "V",
+   "source_hint": "Thule-ulykken (Wikipedia)"
+  },
+  {
+   "id": "1968-det-var-en-loerdag-aften",
+   "date": "1968",
+   "title": "Det var en lørdag aften",
+   "category": "film",
+   "summary": "En af årets danske film.",
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia"
+  },
+  {
+   "id": "1968-magic-in-town",
+   "date": "1968",
+   "title": "Magic in Town",
+   "category": "film",
+   "summary": "En af årets danske film.",
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia"
+  },
+  {
+   "id": "1968-soldaterkammerater-paa-bjoernetjeneste",
+   "date": "1968",
+   "title": "Soldaterkammerater på bjørnetjeneste",
+   "category": "film",
+   "summary": "En af årets danske film.",
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia"
+  },
+  {
+   "id": "1968-06-07-legoland-aabner",
+   "date": "1968-06-07",
+   "title": "Legoland åbner",
+   "category": "place",
+   "summary": "Legoland åbner i Billund.",
+   "verified": "V",
+   "sources": [
+    "https://kongehuset.dk/kalender/dkh-prins-joachim-og-prinsesse-marie-deltager-i-aabningen-af-legoland-i-anledning-af-parkens-50-aars"
+   ]
+  },
+  {
+   "id": "1968-10-11-olsen-banden",
+   "date": "1968-10-11",
+   "title": "Olsen-banden",
+   "en": "The Olsen Gang",
+   "category": "film",
+   "summary": "Den første Olsen-banden-film af Erik Balling, med Ove Sprogøe som Egon Olsen.",
+   "metrics": "IMDb 6,6",
+   "people": [
+    "Erik Balling",
+    "Ove Sprogøe",
+    "Morten Grunwald",
+    "Poul Bundgaard"
+   ],
+   "layers": [
+    "hit",
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "IMDb"
+  },
+  {
+   "id": "1969-gasolin-dannes",
+   "date": "1969",
+   "title": "Gasolin' dannes",
+   "category": "music",
+   "summary": "Kim Larsen, Franz Beckerlee og Wili Jonsson danner Gasolin', ofte kaldt Danmarks Beatles.",
+   "people": [
+    "Kim Larsen",
+    "Franz Beckerlee",
+    "Wili Jonsson"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Gasolin' (Wikipedia)"
+  },
+  {
+   "id": "1969-olsen-banden-paa-spanden",
+   "date": "1969",
+   "title": "Olsen-banden på spanden",
+   "category": "film",
+   "summary": "Anden film i serien.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Olsen-banden (Wikipedia)"
+  },
+  {
+   "id": "1970-hurra-for-de-blaa-husarer",
+   "date": "1970",
+   "title": "Hurra for de blå husarer",
+   "category": "film",
+   "summary": "Komedie med Dirch Passer og Ghita Nørby, IMDb 5,9.",
+   "metrics": "IMDb 5,9",
+   "people": [
+    "Dirch Passer",
+    "Ghita Nørby"
+   ],
+   "verified": "V",
+   "source_hint": "IMDb"
+  },
+  {
+   "id": "1970-mange-film-er-seksuelt-orienterede",
+   "date": "1970",
+   "label": "1970'erne",
+   "title": "Mange film er seksuelt orienterede",
+   "en": "The sex-film decade",
+   "category": "film",
+   "summary": "I 1970'erne er mange danske film seksuelt orienterede.",
+   "verified": "V",
+   "source_hint": "Dansk filmhistorie (Wikipedia)"
+  },
+  {
+   "id": "1971-gasolin-s-debutalbum",
+   "date": "1971",
+   "title": "Gasolin's debutalbum",
+   "category": "music",
+   "summary": "Gasolin' udgiver sit første album.",
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Gasolin' (Wikipedia)"
+  },
+  {
+   "id": "1971-olsen-banden-i-jylland",
+   "date": "1971",
+   "title": "Olsen-banden i Jylland",
+   "category": "film",
+   "summary": "Tredje film i serien.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Olsen-banden (Wikipedia)"
+  },
+  {
+   "id": "1971-08-28-foerste-roskilde-festival",
+   "date": "1971-08-28",
+   "title": "Første Roskilde Festival",
+   "category": "music",
+   "summary": "Den første Roskilde Festival holdes 28.-29. august 1971.",
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roskilde_Festival"
+   ]
+  },
+  {
+   "id": "1971-09-26-christiania",
+   "date": "1971-09-26",
+   "title": "Christiania",
+   "category": "place",
+   "summary": "Fristaden Christiania grundlægges; 26. september regnes for fødselsdagen.",
+   "verified": "V",
+   "sources": [
+    "https://danmarkshistorien.dk/vis/materiale/fristaden-christiania-1971"
+   ]
+  },
+  {
+   "id": "1972-det-danske-filminstitut-grundlaegges",
+   "date": "1972",
+   "title": "Det Danske Filminstitut grundlægges",
+   "category": "milestone",
+   "summary": "Filminstituttet (DFI) oprettes for at give statsstøtte til film.",
+   "verified": "V",
+   "source_hint": "dfi.dk"
+  },
+  {
+   "id": "1972-olsen-bandens-store-kup",
+   "date": "1972",
+   "title": "Olsen-bandens store kup",
+   "category": "film",
+   "summary": "Fjerde film i serien.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Olsen-banden (Wikipedia)"
+  },
+  {
+   "id": "1972-01-14-margrethe-ii-bliver-dronning",
+   "date": "1972-01-14",
+   "title": "Margrethe II bliver dronning",
+   "category": "milestone",
+   "summary": "Margrethe II bliver dronning og regerer i præcis 52 år.",
+   "people": [
+    "Margrethe II"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Margrethe_II"
+   ]
+  },
+  {
+   "id": "1973-lars-ole-5-c",
+   "date": "1973",
+   "title": "Lars Ole, 5.c",
+   "category": "film",
+   "summary": "Nils Malmros' film. Premiere i Aarhus 26. marts 1973.",
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Nils Malmros"
+   ],
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/lars-ole-5c"
+   ]
+  },
+  {
+   "id": "1973-olsen-banden-gaar-amok",
+   "date": "1973",
+   "title": "Olsen-banden går amok",
+   "category": "film",
+   "summary": "Femte film i serien.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Olsen-banden (Wikipedia)"
+  },
+  {
+   "id": "1973-10-20-operahuset-i-sydney-aabner",
+   "date": "1973-10-20",
+   "title": "Operahuset i Sydney åbner",
+   "category": "design-brand",
+   "summary": "Jørn Utzons operahus i Sydney indvies.",
+   "people": [
+    "Jørn Utzon"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+   ]
+  },
+  {
+   "id": "1974-noeddebo-praestegaard",
+   "date": "1974",
+   "title": "Nøddebo Præstegård",
+   "category": "film",
+   "summary": "Peer Guldbrandsens film. Premiere 22. november 1974.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/noddebo-praestegard"
+   ]
+  },
+  {
+   "id": "1974-olsen-bandens-sidste-bedrifter",
+   "date": "1974",
+   "title": "Olsen-bandens sidste bedrifter",
+   "category": "film",
+   "summary": "Skulle have været den sidste film i serien.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Olsen-banden (Wikipedia)"
+  },
+  {
+   "id": "1974-shu-bi-duas-foerste-album",
+   "date": "1974",
+   "title": "Shu-bi-duas første album",
+   "category": "music",
+   "summary": "Shu-bi-dua udgiver første album i en lang nummereret række.",
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Shu-bi-dua (Wikipedia)"
+  },
+  {
+   "id": "1975-gasolin-udgiver-gas-5",
+   "date": "1975",
+   "title": "Gasolin' udgiver Gas 5",
+   "category": "music",
+   "summary": "Gasolin'-album fra 1975.",
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Gasolin' (Wikipedia)"
+  },
+  {
+   "id": "1975-olsen-banden-paa-sporet",
+   "date": "1975",
+   "title": "Olsen-banden på sporet",
+   "category": "film",
+   "summary": "648.057 billetter.",
+   "metrics": "648.057 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film"
+  },
+  {
+   "id": "1976-gasolin-udgiver-efter-endnu-en-dag",
+   "date": "1976",
+   "title": "Gasolin' udgiver Efter endnu en dag",
+   "category": "music",
+   "summary": "Gasolin'-album fra 1976.",
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Gasolin' (Wikipedia)"
+  },
+  {
+   "id": "1976-olsen-banden-ser-roedt",
+   "date": "1976",
+   "title": "Olsen-banden ser rødt",
+   "en": "The Olsen Gang Sees Red",
+   "category": "film",
+   "summary": "Den mest sete danske film i den moderne opgørelse. Var Danmarks bud til Oscar.",
+   "metrics": "1.201.293 billetter · IMDb ca. 7,7 (tredjepart)",
+   "layers": [
+    "hit",
+    "critical",
+    "must-see"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film",
+   "conflict": "1.201.293 eller 1.201.669 billetter."
+  },
+  {
+   "id": "1976-stroemer",
+   "date": "1976",
+   "title": "Strømer",
+   "category": "film",
+   "summary": "Anders Refns film med Jens Okking som betjenten Karl Jørgensen.",
+   "people": [
+    "Anders Refn",
+    "Jens Okking"
+   ],
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/stromer"
+   ]
+  },
+  {
+   "id": "1977-gasolin-udgiver-goer-det-noget",
+   "date": "1977",
+   "title": "Gasolin' udgiver Gør' det noget",
+   "category": "music",
+   "summary": "Gasolin'-album fra 1977.",
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Gasolin' (Wikipedia)"
+  },
+  {
+   "id": "1977-olsen-banden-deruda",
+   "date": "1977",
+   "title": "Olsen-banden deruda'",
+   "category": "film",
+   "summary": "1.044.801 billetter.",
+   "metrics": "1.044.801 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film"
+  },
+  {
+   "id": "1977-stelton-kanden",
+   "date": "1977",
+   "title": "Stelton-kanden",
+   "category": "design-brand",
+   "summary": "Erik Magnussen tegner termokanden EM77.",
+   "people": [
+    "Erik Magnussen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://stelton.com/collections/em77-vacuum-jug"
+   ]
+  },
+  {
+   "id": "1978-gasolin-gaar-i-oploesning",
+   "date": "1978",
+   "title": "Gasolin' går i opløsning",
+   "category": "music",
+   "summary": "Gasolin' spiller sidste koncert i Sverige, og Kim Larsen begynder sin solokarriere.",
+   "people": [
+    "Kim Larsen"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Gasolin' (Wikipedia)"
+  },
+  {
+   "id": "1978-matador",
+   "date": "1978",
+   "title": "Matador",
+   "category": "tv",
+   "summary": "Lise Nørgaards serie om byen Korsbæk, instrueret af Erik Balling. 24 afsnit sendt fra 11. november 1978 til 1982.",
+   "people": [
+    "Lise Nørgaard",
+    "Erik Balling",
+    "Ghita Nørby",
+    "Ove Sprogøe"
+   ],
+   "layers": [
+    "must-see"
+   ],
+   "verified": "V",
+   "source_hint": "Lærematerialet s. 169 / DR",
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/matador-0"
+   ]
+  },
+  {
+   "id": "1978-olsen-banden-gaar-i-krig",
+   "date": "1978",
+   "title": "Olsen-banden går i krig",
+   "category": "film",
+   "summary": "1.005.759 billetter.",
+   "metrics": "1.005.759 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film"
+  },
+  {
+   "id": "1978-shu-bi-duas-danmark",
+   "date": "1978",
+   "title": "Shu-bi-duas \"Danmark\"",
+   "category": "music",
+   "summary": "Shu-bi-duas sang \"Danmark\". Gnags fik sin egen \"Danmark\" i 1986, og det er den, der står i Højskolesangbogen i dag.",
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://hojskolesangbogen.dk/om-sangbogen/historier-om-sangene/d/danmark-dit-indre-ocean"
+   ]
+  },
+  {
+   "id": "1979-olsen-banden-overgiver-sig-aldrig",
+   "date": "1979",
+   "title": "Olsen-banden overgiver sig aldrig",
+   "category": "film",
+   "summary": "934.878 billetter.",
+   "metrics": "934.878 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film"
+  },
+  {
+   "id": "1981-gummi-tarzan",
+   "date": "1981",
+   "title": "Gummi Tarzan",
+   "category": "film",
+   "summary": "Søren Kragh-Jacobsens film efter Ole Lund Kirkegaards bog.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Søren Kragh-Jacobsen",
+    "Ole Lund Kirkegaard"
+   ],
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/gummi-tarzan"
+   ]
+  },
+  {
+   "id": "1981-kundskabens-trae",
+   "date": "1981",
+   "title": "Kundskabens træ",
+   "en": "Tree of Knowledge",
+   "category": "film",
+   "summary": "Nils Malmros' film. Premiere 13. november 1981.",
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Nils Malmros"
+   ],
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/kundskabens-trae"
+   ]
+  },
+  {
+   "id": "1981-olsen-banden-over-alle-bjerge",
+   "date": "1981",
+   "title": "Olsen-banden over alle bjerge",
+   "category": "film",
+   "summary": "660.867 billetter.",
+   "metrics": "660.867 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film"
+  },
+  {
+   "id": "1981-olsen-bandens-flugt-over-plankevaerket",
+   "date": "1981",
+   "title": "Olsen-bandens flugt over plankeværket",
+   "category": "film",
+   "summary": "810.956 billetter.",
+   "metrics": "810.956 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film"
+  },
+  {
+   "id": "1984-kim-larsens-midt-om-natten",
+   "date": "1984",
+   "title": "Kim Larsens Midt om natten",
+   "category": "music",
+   "summary": "Et af Danmarks bedst sælgende album.",
+   "people": [
+    "Kim Larsen"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Kim Larsen (Wikipedia)"
+  },
+  {
+   "id": "1985-walter-og-carlo-op-paa-fars-hat",
+   "date": "1985",
+   "title": "Walter og Carlo - op på fars hat",
+   "category": "film",
+   "summary": "Jarl Friis-Mikkelsen og Ole Stephensen i komedien, instrueret af Per Holst. 953.743 billetter.",
+   "metrics": "953.743 billetter",
+   "layers": [
+    "hit",
+    "must-see"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film",
+   "people": [
+    "Jarl Friis-Mikkelsen",
+    "Ole Stephensen"
+   ],
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/walter-og-carlo-op-pa-fars-hat"
+   ]
+  },
+  {
+   "id": "1986-gnags-danmark",
+   "date": "1986",
+   "title": "Gnags' \"Danmark\"",
+   "category": "music",
+   "summary": "\"Danmark, dit indre ocean\" er nummer 406 i Højskolesangbogens 19. udgave.",
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://hojskolesangbogen.dk/om-sangbogen/historier-om-sangene/d/danmark-dit-indre-ocean"
+   ]
+  },
+  {
+   "id": "1986-kim-larsen-bellami",
+   "date": "1986",
+   "title": "Kim Larsen & Bellami",
+   "category": "music",
+   "summary": "Kim Larsen & Bellami begynder (fire album 1986-92), blandt andet Forklædt som voksen.",
+   "people": [
+    "Kim Larsen"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Kim Larsen (Wikipedia)"
+  },
+  {
+   "id": "1987-babettes-gaestebud",
+   "date": "1987",
+   "title": "Babettes gæstebud",
+   "en": "Babette's Feast",
+   "category": "film",
+   "summary": "Gabriel Axels film vinder Oscar for bedste udenlandske film 11. april 1988.",
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "oscars.org",
+   "people": [
+    "Gabriel Axel"
+   ],
+   "sources": [
+    "https://www.oscars.org/oscars/ceremonies/1988"
+   ]
+  },
+  {
+   "id": "1987-pelle-erobreren",
+   "date": "1987",
+   "title": "Pelle Erobreren",
+   "en": "Pelle the Conqueror",
+   "category": "film",
+   "summary": "Bille Augusts film med Max von Sydow vinder Guldpalmen i 1988 og Oscar for bedste udenlandske film i 1989.",
+   "people": [
+    "Bille August",
+    "Max von Sydow"
+   ],
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "oscars.org / festival-cannes.com",
+   "sources": [
+    "https://www.dfi.dk/en/viden-om-film/filmdatabasen/film/pelle-erobreren"
+   ]
+  },
+  {
+   "id": "1988-kim-larsen-231045-0637-og-yummi-yummi",
+   "date": "1988",
+   "title": "Kim Larsen: 231045-0637 og Yummi Yummi",
+   "category": "music",
+   "summary": "To album fra Kim Larsen samme år.",
+   "people": [
+    "Kim Larsen"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Kim Larsen (Wikipedia)"
+  },
+  {
+   "id": "1991-krummerne",
+   "date": "1991",
+   "title": "Krummerne",
+   "category": "film",
+   "summary": "859.383 billetter.",
+   "metrics": "859.383 billetter",
+   "layers": [
+    "hit",
+    "must-see"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film"
+  },
+  {
+   "id": "1991-lyse-naetter",
+   "date": "1991",
+   "title": "Lyse nætter",
+   "category": "music",
+   "summary": "Alberte Windings sang (skrevet 1987, udgivet 1991) er nummer 1 på en dansk top 100.",
+   "people": [
+    "Alberte Winding"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, top 100"
+  },
+  {
+   "id": "1992-danmark-vinder-em-i-fodbold",
+   "date": "1992",
+   "title": "Danmark vinder EM i fodbold",
+   "category": "sport",
+   "summary": "Danmark kommer med i stedet for Jugoslavien og slår Tyskland 2-0 i finalen i Göteborg 26. juni 1992 (mål af John Jensen og Kim Vilfort). Peter Schmeichel står i mål.",
+   "verified": "V",
+   "source_hint": "uefa.com",
+   "people": [
+    "Peter Schmeichel",
+    "Brian Laudrup",
+    "John Jensen",
+    "Kim Vilfort"
+   ],
+   "layers": [
+    "must-see"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/UEFA_Euro_1992_final"
+   ]
+  },
+  {
+   "id": "1992-krummerne-2",
+   "date": "1992",
+   "title": "Krummerne 2",
+   "category": "film",
+   "summary": "Krummerne 2 - Stakkels Krumme. 537.429 billetter.",
+   "metrics": "537.429 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film"
+  },
+  {
+   "id": "1993-de-frigjorte",
+   "date": "1993",
+   "title": "De frigjorte",
+   "category": "film",
+   "summary": "257.345 billetter.",
+   "metrics": "257.345 billetter",
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia"
+  },
+  {
+   "id": "1993-tamilsagen",
+   "date": "1993",
+   "title": "Tamilsagen",
+   "category": "scandal",
+   "summary": "Justitsminister Erik Ninn-Hansen bremsede familiesammenføring for tamilske flygtninge. Sagen fik Poul Schlüters regering til at gå af.",
+   "people": [
+    "Erik Ninn-Hansen",
+    "Poul Schlüter"
+   ],
+   "layers": [
+    "scandal"
+   ],
+   "verified": "V",
+   "source_hint": "Tamilsagen (Wikipedia)"
+  },
+  {
+   "id": "1993-aandernes-hus",
+   "date": "1993",
+   "title": "Åndernes hus",
+   "en": "The House of the Spirits",
+   "category": "film",
+   "summary": "Den eneste anden danske 1990'er-film på top 25-listen 1976-2004.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia"
+  },
+  {
+   "id": "1994-hvem-kan-sige-nej-til-en-engel",
+   "date": "1994",
+   "title": "Hvem kan sige nej til en engel",
+   "category": "music",
+   "summary": "Kim Larsen-album.",
+   "people": [
+    "Kim Larsen"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Kim Larsen (Wikipedia)"
+  },
+  {
+   "id": "1994-jelling-bliver-verdensarv",
+   "date": "1994",
+   "title": "Jelling bliver verdensarv",
+   "category": "place",
+   "summary": "Jellinghøjene, runestenene og kirken kommer på UNESCOs verdensarvsliste.",
+   "verified": "V",
+   "sources": [
+    "https://whc.unesco.org/en/list/697"
+   ]
+  },
+  {
+   "id": "1994-krummerne-3",
+   "date": "1994",
+   "title": "Krummerne 3",
+   "category": "film",
+   "summary": "Krummerne 3 - Fars gode idé, instrueret af Sven Methling.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia",
+   "sources": [
+    "https://da.wikipedia.org/wiki/Krummerne_3_-_Fars_gode_id%C3%A9"
+   ]
+  },
+  {
+   "id": "1995-kim-larsen-kjukken",
+   "date": "1995",
+   "label": "midten af 1990'erne",
+   "title": "Kim Larsen & Kjukken",
+   "category": "music",
+   "summary": "Kim Larsen danner Kjukken med base i Odense.",
+   "people": [
+    "Kim Larsen"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "Kim Larsen (Wikipedia)"
+  },
+  {
+   "id": "1996-bjarne-riis-vinder-tour-de-france",
+   "date": "1996",
+   "title": "Bjarne Riis vinder Tour de France",
+   "category": "sport",
+   "summary": "Første danske vinder. Han indrømmede EPO-doping i 2007 og står stadig som vinder, med en note om tilståelsen.",
+   "people": [
+    "Bjarne Riis"
+   ],
+   "verified": "V",
+   "source_hint": "letour.fr / Wikipedia",
+   "sources": [
+    "https://www.bikeradar.com/news/bjarne-riis-reinstated-as-tour-winner"
+   ]
+  },
+  {
+   "id": "1996-pusher",
+   "date": "1996",
+   "title": "Pusher",
+   "category": "film",
+   "summary": "Nicolas Winding Refns gangsterfilm. Premiere 30. august 1996.",
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Nicolas Winding Refn"
+   ],
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/pusher-ii"
+   ]
+  },
+  {
+   "id": "1998-festen",
+   "date": "1998",
+   "title": "Festen",
+   "en": "The Celebration",
+   "category": "film",
+   "summary": "Thomas Vinterbergs Dogme-drama om en familiefest. Delte juryens pris i Cannes i 1998.",
+   "metrics": "IMDb 8,0",
+   "people": [
+    "Thomas Vinterberg"
+   ],
+   "layers": [
+    "critical",
+    "hit",
+    "must-see"
+   ],
+   "verified": "V",
+   "source_hint": "IMDb",
+   "sources": [
+    "https://www.festival-cannes.com/en/f/festen/"
+   ]
+  },
+  {
+   "id": "1998-idioterne",
+   "date": "1998",
+   "title": "Idioterne",
+   "en": "The Idiots",
+   "category": "film",
+   "summary": "Lars von Triers Dogme-film nummer 2.",
+   "people": [
+    "Lars von Trier"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/idioterne"
+   ]
+  },
+  {
+   "id": "1998-olsen-bandens-sidste-stik",
+   "date": "1998",
+   "title": "Olsen-bandens sidste stik",
+   "category": "film",
+   "summary": "628.801 billetter.",
+   "metrics": "628.801 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film"
+  },
+  {
+   "id": "1999-den-eneste-ene",
+   "date": "1999",
+   "title": "Den eneste ene",
+   "en": "The One and Only",
+   "category": "film",
+   "summary": "Den tredjestørste danske succes i 1990'erne.",
+   "metrics": "ca. 820.000-843.000 billetter",
+   "people": [
+    "Sidse Babett Knudsen"
+   ],
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia",
+   "conflict": "820.000 eller 843.472 billetter."
+  },
+  {
+   "id": "1999-j-dag",
+   "date": "1999",
+   "title": "J-dag",
+   "category": "tradition",
+   "summary": "Siden 1999 kommer Tuborg Julebryg på hylderne første fredag i november kl. 20.59.",
+   "verified": "V",
+   "sources": [
+    "https://lex.dk/J-dag"
+   ]
+  },
+  {
+   "id": "1999-kaerlighed-ved-foerste-hik",
+   "date": "1999",
+   "title": "Kærlighed ved første hik",
+   "en": "Love at First Hiccup",
+   "category": "film",
+   "summary": "460.000 billetter.",
+   "metrics": "460.000 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia"
+  },
+  {
+   "id": "2000-kronborg-bliver-verdensarv",
+   "date": "2000",
+   "title": "Kronborg bliver verdensarv",
+   "category": "place",
+   "summary": "Kronborg i Helsingør, rammen om Shakespeares Hamlet, kommer på UNESCOs verdensarvsliste.",
+   "verified": "V",
+   "sources": [
+    "https://en.kronborg.dk/en/knowledge/history-of-kronborg"
+   ]
+  },
+  {
+   "id": "2000-olsen-brothers-vinder-eurovision",
+   "date": "2000",
+   "title": "Olsen Brothers vinder Eurovision",
+   "category": "music",
+   "summary": "Brødrene Olsen vinder Eurovision med \"Fly on the Wings of Love\".",
+   "people": [
+    "Olsen Brothers"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "eurovision.tv",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Denmark_in_the_Eurovision_Song_Contest"
+   ]
+  },
+  {
+   "id": "2001-en-kort-en-lang",
+   "date": "2001",
+   "title": "En kort en lang",
+   "en": "Shake It All About",
+   "category": "film",
+   "summary": "Hella Joofs komedie.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Hella Joof"
+   ],
+   "sources": [
+    "https://da.wikipedia.org/wiki/Efter_brylluppet"
+   ]
+  },
+  {
+   "id": "2003-se-til-venstre-der-er-en-svensker",
+   "date": "2003",
+   "title": "Se til venstre, der er en svensker",
+   "en": "Old, New, Borrowed and Blue",
+   "category": "film",
+   "summary": "Natasha Arthys komedie.",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Natasha Arthy"
+   ],
+   "sources": [
+    "https://da.wikipedia.org/wiki/Efter_brylluppet"
+   ]
+  },
+  {
+   "id": "2004-broedre",
+   "date": "2004",
+   "title": "Brødre",
+   "en": "Brothers",
+   "category": "film",
+   "summary": "Susanne Biers drama.",
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Susanne Bier"
+   ],
+   "sources": [
+    "https://da.wikipedia.org/wiki/Efter_brylluppet"
+   ]
+  },
+  {
+   "id": "2004-pusher-ii",
+   "date": "2004",
+   "title": "Pusher II",
+   "category": "film",
+   "summary": "Fortsættelsen. Premiere 25. december 2004.",
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/pusher-ii"
+   ]
+  },
+  {
+   "id": "2005-adams-aebler",
+   "date": "2005",
+   "title": "Adams æbler",
+   "en": "Adam's Apples",
+   "category": "film",
+   "summary": "Anders Thomas Jensens sorte komedie.",
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Anders Thomas Jensen"
+   ],
+   "sources": [
+    "https://da.wikipedia.org/wiki/Efter_brylluppet"
+   ]
+  },
+  {
+   "id": "2005-dansk-film-paa-sit-hoejeste-i-20-aar",
+   "date": "2005",
+   "title": "Dansk film på sit højeste i 20 år",
+   "category": "milestone",
+   "summary": "Omkring 4 millioner billetter til danske film og 33 procents markedsandel i første halvår.",
+   "metrics": "ca. 4 mio. billetter · 33 % (1. halvår)",
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2005-far-til-fire-gi-r-aldrig-op",
+   "date": "2005",
+   "title": "Far til fire - gi'r aldrig op!",
+   "category": "film",
+   "summary": "506.770 billetter.",
+   "metrics": "506.770 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia"
+  },
+  {
+   "id": "2005-muhammed-tegningerne",
+   "date": "2005",
+   "title": "Muhammed-tegningerne",
+   "category": "scandal",
+   "summary": "Jyllands-Posten bringer 12 tegninger af profeten Muhammed 30. september 2005, og de udløser en international krise.",
+   "layers": [
+    "scandal"
+   ],
+   "verified": "V",
+   "source_hint": "Den Store Danske",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jyllands-Posten_Muhammad_cartoons_controversy"
+   ]
+  },
+  {
+   "id": "2005-02-07-klovn",
+   "date": "2005-02-07",
+   "title": "Klovn",
+   "category": "tv",
+   "summary": "Casper Christensen og Frank Hvams sitcom har premiere på TV 2 Zulu.",
+   "people": [
+    "Casper Christensen",
+    "Frank Hvam"
+   ],
+   "layers": [
+    "must-see"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://da.wikipedia.org/wiki/Klovn_(tv-serie)"
+   ]
+  },
+  {
+   "id": "2006-efter-brylluppet",
+   "date": "2006",
+   "title": "Efter brylluppet",
+   "en": "After the Wedding",
+   "category": "film",
+   "summary": "Susanne Biers drama, nomineret til Oscar i 2007.",
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "people": [
+    "Susanne Bier"
+   ],
+   "sources": [
+    "https://da.wikipedia.org/wiki/Efter_brylluppet"
+   ]
+  },
+  {
+   "id": "2007-danske-banks-hvidvask-i-estland",
+   "date": "2007",
+   "title": "Danske Banks hvidvask i Estland",
+   "category": "scandal",
+   "summary": "Mistænkelige pengestrømme gennem Danske Banks estiske filial fra 2007 til 2015, over 230 milliarder dollar.",
+   "metrics": "over 230 mia. dollar",
+   "layers": [
+    "scandal"
+   ],
+   "verified": "V",
+   "source_hint": "Reuters / Berlingske",
+   "conflict": "Tidligere tal lød på op til 800 milliarder euro."
+  },
+  {
+   "id": "2008-08-22-nationalpark-thy",
+   "date": "2008-08-22",
+   "title": "Nationalpark Thy",
+   "category": "place",
+   "summary": "Danmarks første nationalpark åbner officielt.",
+   "verified": "V",
+   "sources": [
+    "https://nationalparkthy.dk/om-os"
+   ]
+  },
+  {
+   "id": "2010-klovn-the-movie",
+   "date": "2010",
+   "title": "Klovn - The Movie",
+   "category": "film",
+   "summary": "838.881 billetter.",
+   "metrics": "838.881 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Dansk Wikipedia, mest sete film"
+  },
+  {
+   "id": "2010-noma-kaares-som-verdens-bedste",
+   "date": "2010",
+   "title": "Noma kåres som verdens bedste",
+   "category": "food",
+   "summary": "René Redzepis restaurant kåres som verdens bedste fem gange: 2010, 2011, 2012, 2014 og 2021.",
+   "people": [
+    "René Redzepi"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Noma_(restaurant)"
+   ]
+  },
+  {
+   "id": "2010-submarino",
+   "date": "2010",
+   "title": "Submarino",
+   "category": "film",
+   "summary": "Thomas Vinterbergs film. IMDb 7,5.",
+   "metrics": "IMDb 7,5",
+   "people": [
+    "Thomas Vinterberg"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "IMDb"
+  },
+  {
+   "id": "2010-09-26-borgen",
+   "date": "2010-09-26",
+   "title": "Borgen",
+   "category": "tv",
+   "summary": "DR-serien har premiere med Sidse Babett Knudsen som statsminister Birgitte Nyborg.",
+   "people": [
+    "Sidse Babett Knudsen"
+   ],
+   "layers": [
+    "must-see"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://da.wikipedia.org/wiki/Borgen_(tv-serie)"
+   ]
+  },
+  {
+   "id": "2011-dirch",
+   "date": "2011",
+   "title": "Dirch",
+   "category": "film",
+   "summary": "Film om Dirch Passer. 473.042 billetter.",
+   "metrics": "473.042 billetter",
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2011-far-til-fire-tilbage-til-naturen",
+   "date": "2011",
+   "title": "Far til fire - tilbage til naturen",
+   "category": "film",
+   "summary": "391.456 billetter.",
+   "metrics": "391.456 billetter",
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2011-haevnen-vinder-oscar",
+   "date": "2011",
+   "title": "Hævnen vinder Oscar",
+   "en": "In a Better World",
+   "category": "film",
+   "summary": "Susanne Biers film vinder Oscar for bedste udenlandske film.",
+   "people": [
+    "Susanne Bier"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://www.dfi.dk/en/english/news/another-round-named-best-international-feature-oscars"
+   ]
+  },
+  {
+   "id": "2011-klassefesten",
+   "date": "2011",
+   "title": "Klassefesten",
+   "category": "film",
+   "summary": "505.635 billetter.",
+   "metrics": "505.635 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2012-en-kongelig-affaere",
+   "date": "2012",
+   "title": "En kongelig affære",
+   "en": "A Royal Affair",
+   "category": "film",
+   "summary": "En af tre danske film over 500.000 billetter i rekordåret 2012.",
+   "metrics": "ca. 516.000-528.000 billetter",
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI",
+   "conflict": "515.921 eller 528.425 billetter."
+  },
+  {
+   "id": "2012-love-is-all-you-need",
+   "date": "2012",
+   "title": "Den skaldede frisør",
+   "en": "Love Is All You Need",
+   "category": "film",
+   "summary": "644.729 billetter.",
+   "metrics": "644.729 billetter",
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2012-rekordaar-for-dansk-film",
+   "date": "2012",
+   "title": "Rekordår for dansk film",
+   "category": "milestone",
+   "summary": "Tre danske film over 500.000 billetter, første gang siden 1986.",
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2012-this-life",
+   "date": "2012",
+   "title": "Hvidsten Gruppen",
+   "en": "This Life",
+   "category": "film",
+   "summary": "764.516 billetter.",
+   "metrics": "764.516 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2012-05-20-jagten",
+   "date": "2012-05-20",
+   "title": "Jagten",
+   "en": "The Hunt",
+   "category": "film",
+   "summary": "Thomas Vinterbergs drama har premiere i Cannes, den første dansksprogede film i hovedkonkurrencen siden 1998. Mads Mikkelsen får prisen for bedste mandlige skuespiller.",
+   "metrics": "IMDb 8,3 · Rotten Tomatoes 92 %",
+   "people": [
+    "Thomas Vinterberg",
+    "Mads Mikkelsen"
+   ],
+   "layers": [
+    "critical",
+    "must-see"
+   ],
+   "verified": "V",
+   "source_hint": "IMDb / Rotten Tomatoes"
+  },
+  {
+   "id": "2013-emmelie-de-forest-vinder-eurovision",
+   "date": "2013",
+   "title": "Emmelie de Forest vinder Eurovision",
+   "category": "music",
+   "summary": "Danmark vinder Eurovision med \"Only Teardrops\".",
+   "people": [
+    "Emmelie de Forest"
+   ],
+   "verified": "V",
+   "source_hint": "eurovision.tv",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Denmark_in_the_Eurovision_Song_Contest"
+   ]
+  },
+  {
+   "id": "2013-01-10-jagten-faar-dansk-premiere",
+   "date": "2013-01-10",
+   "title": "Jagten får dansk premiere",
+   "category": "film",
+   "summary": "Omkring 653.000 billetter i Danmark.",
+   "metrics": "ca. 653.000 billetter",
+   "verified": "V",
+   "source_hint": "DFI",
+   "conflict": "Billettallet er dateret 2013 i én kilde."
+  },
+  {
+   "id": "2014-fasandraeberne",
+   "date": "2014",
+   "title": "Fasandræberne",
+   "en": "The Absent One",
+   "category": "film",
+   "summary": "753.837 billetter.",
+   "metrics": "753.837 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2014-klassefesten-2",
+   "date": "2014",
+   "title": "Klassefesten 2",
+   "category": "film",
+   "summary": "596.774 billetter.",
+   "metrics": "596.774 billetter",
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2015-9-april",
+   "date": "2015",
+   "title": "9. april",
+   "en": "April 9th",
+   "category": "film",
+   "summary": "237.918 billetter.",
+   "metrics": "237.918 billetter",
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2016-kollektivet",
+   "date": "2016",
+   "title": "Kollektivet",
+   "en": "The Commune",
+   "category": "film",
+   "summary": "Thomas Vinterbergs film. IMDb 6,4.",
+   "metrics": "IMDb 6,4",
+   "people": [
+    "Thomas Vinterberg"
+   ],
+   "verified": "V",
+   "source_hint": "IMDb"
+  },
+  {
+   "id": "2017-danske-bank-sagen-afsloeres",
+   "date": "2017",
+   "title": "Danske Bank-sagen afsløres",
+   "category": "scandal",
+   "summary": "Berlingske afdækker hvidvasken i 2017-18, og bankens administrerende direktør Thomas Borgen går af i september 2018.",
+   "people": [
+    "Thomas Borgen"
+   ],
+   "layers": [
+    "scandal"
+   ],
+   "verified": "V",
+   "source_hint": "Berlingske / Reuters"
+  },
+  {
+   "id": "2018-journal-64",
+   "date": "2018",
+   "title": "Journal 64",
+   "en": "The Purity of Vengeance",
+   "category": "film",
+   "summary": "Omkring 756.000 billetter. IMDb 7,4.",
+   "metrics": "ca. 756.000 billetter · IMDb 7,4",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI / IMDb"
+  },
+  {
+   "id": "2018-01-wozniacki-vinder-australian-open",
+   "date": "2018-01",
+   "title": "Wozniacki vinder Australian Open",
+   "category": "sport",
+   "summary": "Caroline Wozniacki vinder sin første grand slam og er i alt 71 uger som nummer 1 i verden.",
+   "people": [
+    "Caroline Wozniacki"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Caroline_Wozniacki"
+   ]
+  },
+  {
+   "id": "2018-09-kim-larsen-doer",
+   "date": "2018-09-30",
+   "title": "Kim Larsen dør",
+   "category": "people",
+   "summary": "Kim Larsen dør 30. september 2018 i Odense, 72 år. I oktober synger danskerne hans sange sammen til hans minde.",
+   "people": [
+    "Kim Larsen"
+   ],
+   "layers": [
+    "sing-along"
+   ],
+   "verified": "V",
+   "source_hint": "DR",
+   "sources": [
+    "https://da.wikipedia.org/wiki/Kim_Larsen"
+   ]
+  },
+  {
+   "id": "2018-12-25-ternet-ninja",
+   "date": "2018-12-25",
+   "title": "Ternet Ninja",
+   "en": "Checkered Ninja",
+   "category": "film",
+   "summary": "Anders Matthesens Ternet Ninja. Den mest sete danske film i 34 år ifølge DFI.",
+   "metrics": "over 1 mio. billetter · IMDb 7,1",
+   "people": [
+    "Anders Matthesen"
+   ],
+   "layers": [
+    "hit",
+    "must-see"
+   ],
+   "verified": "V",
+   "source_hint": "DFI",
+   "conflict": "857.818 på et tidligt tidspunkt, 929.159 i 2018, senere over 1 million."
+  },
+  {
+   "id": "2019-06-27-mette-frederiksen-bliver-statsminister",
+   "date": "2019-06-27",
+   "title": "Mette Frederiksen bliver statsminister",
+   "category": "politics",
+   "summary": "Danmarks yngste statsminister og den anden kvinde på posten.",
+   "people": [
+    "Mette Frederiksen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mette_Frederiksen"
+   ]
+  },
+  {
+   "id": "2019-10-22-rubjerg-knude-fyr-flyttes",
+   "date": "2019-10-22",
+   "title": "Rubjerg Knude Fyr flyttes",
+   "category": "place",
+   "summary": "Fyret flyttes 70 meter ind i landet for at redde det fra havet.",
+   "verified": "V",
+   "sources": [
+    "https://naturstyrelsen.dk/nyheder/2019/november/nu-bliver-rubjerg-knude-fyr-genaabnet"
+   ]
+  },
+  {
+   "id": "2020-druk",
+   "date": "2020",
+   "title": "Druk",
+   "en": "Another Round",
+   "category": "film",
+   "summary": "Thomas Vinterbergs film. IMDb 7,7.",
+   "metrics": "802.693 billetter · IMDb 7,7",
+   "people": [
+    "Thomas Vinterberg"
+   ],
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "Nordisk Film / DFI",
+   "conflict": "802.693 (Nordisk Film), ca. 785.000 (DFI-liste) eller \"lidt over 800.000\" (DFI)."
+  },
+  {
+   "id": "2020-klovn-the-final",
+   "date": "2020",
+   "title": "Klovn - The Final",
+   "category": "film",
+   "summary": "Omkring 437.000 billetter.",
+   "metrics": "ca. 437.000 billetter",
+   "verified": "V",
+   "source_hint": "DFI",
+   "conflict": "Ca. 437.000 eller 425.109 billetter."
+  },
+  {
+   "id": "2020-minksagen",
+   "date": "2020",
+   "title": "Minksagen",
+   "category": "scandal",
+   "summary": "Aflivningen af mink under coronaepidemien bliver undersøgt af en minkkommission.",
+   "layers": [
+    "scandal"
+   ],
+   "verified": "V",
+   "source_hint": "Wikipedia"
+  },
+  {
+   "id": "2020-rekordandel-for-danske-film",
+   "date": "2020",
+   "title": "Rekordandel for danske film",
+   "category": "milestone",
+   "summary": "Danske film får 50,4 procent af markedet.",
+   "metrics": "50,4 % markedsandel",
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2020-retfaerdighedens-ryttere",
+   "date": "2020",
+   "title": "Retfærdighedens ryttere",
+   "en": "Riders of Justice",
+   "category": "film",
+   "summary": "Anders Thomas Jensens sorte komedie med Mads Mikkelsen. Premiere 19. november 2020.",
+   "people": [
+    "Anders Thomas Jensen"
+   ],
+   "layers": [
+    "critical",
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI filmdatabase",
+   "sources": [
+    "https://www.dfi.dk/viden-om-film/filmdatabasen/film/retfaerdighedens-ryttere"
+   ]
+  },
+  {
+   "id": "2021-ternet-ninja-2",
+   "date": "2021",
+   "title": "Ternet Ninja 2",
+   "category": "film",
+   "summary": "Omkring 930.000 billetter.",
+   "metrics": "ca. 930.000 billetter",
+   "layers": [
+    "hit"
+   ],
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2021-04-25-druk-vinder-oscar",
+   "date": "2021-04-25",
+   "title": "Druk vinder Oscar",
+   "en": "Another Round",
+   "category": "film",
+   "summary": "Thomas Vinterbergs film vinder Oscar for bedste internationale film.",
+   "people": [
+    "Thomas Vinterberg"
+   ],
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://www.dfi.dk/en/english/news/another-round-named-best-international-feature-oscars"
+   ]
+  },
+  {
+   "id": "2021-06-christian-eriksen-falder-om",
+   "date": "2021-06",
+   "title": "Christian Eriksen falder om",
+   "category": "sport",
+   "summary": "Christian Eriksen får hjertestop i 42. minut af Danmark-Finland i Parken 12. juni 2021, under EM.",
+   "people": [
+    "Christian Eriksen"
+   ],
+   "verified": "V",
+   "source_hint": "uefa.com",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Christian_Eriksen"
+   ]
+  },
+  {
+   "id": "2021-08-viktor-axelsen-vinder-ol-guld",
+   "date": "2021-08",
+   "title": "Viktor Axelsen vinder OL-guld",
+   "category": "sport",
+   "summary": "Badmintonguld i herresingle ved OL i Tokyo, som han vinder igen i Paris i 2024.",
+   "people": [
+    "Viktor Axelsen"
+   ],
+   "verified": "V",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Viktor_Axelsen"
+   ]
+  },
+  {
+   "id": "2022-vingegaard-vinder-tour-de-france",
+   "date": "2022",
+   "title": "Vingegaard vinder Tour de France",
+   "category": "sport",
+   "summary": "Jonas Vingegaard bliver den første danske vinder siden Bjarne Riis.",
+   "people": [
+    "Jonas Vingegaard"
+   ],
+   "verified": "V",
+   "source_hint": "letour.fr",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jonas_Vingegaard"
+   ]
+  },
+  {
+   "id": "2022-11-mette-frederiksen-udskriver-valg",
+   "date": "2022-11",
+   "title": "Mette Frederiksen udskriver valg",
+   "category": "politics",
+   "summary": "Valget kommer efter minksagen og trusler om mistillid. Det giver partiets bedste resultat i 20 år, og en regering med Venstre og Moderaterne.",
+   "people": [
+    "Mette Frederiksen"
+   ],
+   "verified": "V",
+   "source_hint": "Wikipedia"
+  },
+  {
+   "id": "2022-12-danske-bank-erklaerer-sig-skyldig",
+   "date": "2022-12",
+   "title": "Danske Bank erklærer sig skyldig",
+   "category": "scandal",
+   "summary": "Banken erklærer sig skyldig i USA og indvilger i en bøde på 2 milliarder dollar.",
+   "metrics": "2 mia. dollar",
+   "layers": [
+    "scandal"
+   ],
+   "verified": "V",
+   "source_hint": "Reuters / US DOJ"
+  },
+  {
+   "id": "2023-vingegaard-vinder-igen",
+   "date": "2023",
+   "title": "Vingegaard vinder igen",
+   "category": "sport",
+   "summary": "Jonas Vingegaard vinder Tour de France for anden gang.",
+   "people": [
+    "Jonas Vingegaard"
+   ],
+   "verified": "V",
+   "source_hint": "letour.fr",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jonas_Vingegaard"
+   ]
+  },
+  {
+   "id": "2024-danske-film-i-biografen",
+   "date": "2024",
+   "title": "Danske film i biografen",
+   "category": "milestone",
+   "summary": "2,2 millioner billetter og 24 procents markedsandel.",
+   "metrics": "2,2 mio. billetter · 24 %",
+   "verified": "V",
+   "source_hint": "DFI"
+  },
+  {
+   "id": "2024-01-margrethe-ii-abdicerer",
+   "date": "2024-01",
+   "title": "Margrethe II abdicerer",
+   "category": "milestone",
+   "summary": "Dronning Margrethe II træder tilbage 14. januar 2024 efter præcis 52 år, og hendes søn Frederik X bliver konge.",
+   "people": [
+    "Margrethe II",
+    "Frederik X"
+   ],
+   "verified": "V",
+   "source_hint": "kongehuset.dk / Lærematerialet",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Margrethe_II"
+   ]
+  },
+  {
+   "id": "2024-02-dom-i-danske-bank-sagen",
+   "date": "2024-02",
+   "title": "Dom i Danske Bank-sagen",
+   "category": "scandal",
+   "summary": "To medhjælpere dømmes, blandt andet ni år til Irene Ellert.",
+   "layers": [
+    "scandal"
+   ],
+   "verified": "V",
+   "source_hint": "Reuters"
+  },
+  {
+   "id": "2025-01-23-pigen-med-naalen",
+   "date": "2025-01-23",
+   "title": "Pigen med nålen",
+   "en": "The Girl with the Needle",
+   "category": "film",
+   "summary": "Magnus von Horns film havde premiere i konkurrencen i Cannes i 2024 og blev nomineret til Oscar. Dansk biografpremiere.",
+   "layers": [
+    "critical"
+   ],
+   "verified": "V",
+   "source_hint": "DFI",
+   "people": [
+    "Magnus von Horn"
+   ],
+   "sources": [
+    "https://www.dfi.dk/en/english/girl-needle-nominated-oscar"
+   ]
+  },
+  {
+   "id": "2026-vingegaard-vinder-giroen",
+   "date": "2026",
+   "title": "Vingegaard vinder Giroen",
+   "category": "sport",
+   "summary": "Jonas Vingegaard vinder Giro d'Italia og har nu vundet alle tre store etapeløb.",
+   "people": [
+    "Jonas Vingegaard"
+   ],
+   "verified": "V",
+   "source_hint": "Cyclingnews"
+  },
+  {
+   "id": "2026-01-groenlandskrisen",
+   "date": "2026-01",
+   "title": "Grønlandskrisen",
+   "category": "politics",
+   "summary": "Trump vil ikke udelukke magt eller økonomisk pres for at få Grønland. Det skaber krise i NATO.",
+   "people": [
+    "Donald Trump"
+   ],
+   "verified": "V",
+   "source_hint": "Reuters"
+  },
+  {
+   "id": "2026-02-frederiksen-udskriver-valg",
+   "date": "2026-02",
+   "title": "Frederiksen udskriver valg",
+   "category": "politics",
+   "summary": "Statsministeren udskriver valg før tid.",
+   "people": [
+    "Mette Frederiksen"
+   ],
+   "verified": "V",
+   "source_hint": "Wikipedia"
+  },
+  {
+   "id": "2026-03-24-folketingsvalg",
+   "date": "2026-03-24",
+   "title": "Folketingsvalg",
+   "category": "politics",
+   "summary": "Socialdemokratiet får 38 af 175 mandater og sit svageste resultat siden 1903. De tre regeringspartier mister flertallet.",
+   "metrics": "Valgdeltagelse 83,99 %",
+   "people": [
+    "Mette Frederiksen",
+    "Lars Løkke Rasmussen",
+    "Troels Lund Poulsen"
+   ],
+   "verified": "V",
+   "source_hint": "Wikipedia / Lærematerialet s. 64-65"
+  },
+  {
+   "id": "2026-06-stor-mand-mest-streamede-sang",
+   "date": "2026-06",
+   "title": "\"Stor mand\" mest streamede sang",
+   "category": "music",
+   "summary": "Bliver den mest streamede sang i Danmark nogensinde: 90 millioner streams og 9 gange platin.",
+   "metrics": "90 mio. streams · 9x platin",
+   "verified": "V",
+   "source_hint": "Sony Music Denmark"
+  },
+  {
+   "id": "2026-06-01-michelinuddelingen-i-tivoli",
+   "date": "2026-06-01",
+   "title": "Michelinuddelingen i Tivoli",
+   "category": "food",
+   "summary": "Kadeau får tre stjerner. København har 31 stjerner fordelt på 21 restauranter.",
+   "metrics": "31 stjerner · 21 restauranter",
+   "verified": "V",
+   "source_hint": "guide.michelin.com"
+  },
+  {
+   "id": "2026-06-03-frederiksen-fortsaetter-som-statsminister",
+   "date": "2026-06-03",
+   "title": "Frederiksen fortsætter som statsminister",
+   "category": "politics",
+   "summary": "Mette Frederiksen udnævnes til statsminister for tredje gang i en mindretalsregering.",
+   "people": [
+    "Mette Frederiksen"
+   ],
+   "verified": "V",
+   "source_hint": "Lærematerialet s. 76"
+  },
+  {
+   "id": "2026-07-19-vingegaard-styrter-i-touren",
+   "date": "2026-07-19",
+   "title": "Vingegaard styrter i Touren",
+   "category": "sport",
+   "summary": "Han styrter på 15. etape og brækker kravebenet. Pogačar vinder sin femte Tour, og Vingegaards sæson slutter i august.",
+   "people": [
+    "Jonas Vingegaard",
+    "Tadej Pogačar"
+   ],
+   "verified": "V",
+   "source_hint": "letour.fr / Cyclingnews"
+  },
+  {
+   "id": "2026-09-22-groenlandsaftalen-underskrives",
+   "date": "2026-09-22",
+   "title": "Grønlandsaftalen underskrives",
+   "category": "politics",
+   "summary": "Sikkerhedsaftalen mellem USA, Danmark og Grønland, præsenteret 18. september, underskrives i FN og ratificeres senere af Danmark.",
+   "verified": "V",
+   "source_hint": "Reuters"
+  },
+  {
+   "id": "2026-10-14-danmark-siger-fra-over-for-trump",
+   "date": "2026-10-14",
+   "title": "Danmark siger fra over for Trump",
+   "category": "politics",
+   "summary": "Danmark afviser Trumps udmeldinger om olie- og mineralaftaler i Grønland.",
+   "verified": "V",
+   "source_hint": "Reuters"
+  },
+  {
+   "id": "2026-12-spotify-wrapped-gilli-igen",
+   "date": "2026-12",
+   "title": "Spotify Wrapped: Gilli igen",
+   "category": "music",
+   "summary": "Gilli er Danmarks mest streamede kunstner for ottende år i træk.",
+   "people": [
+    "Gilli"
+   ],
+   "verified": "V",
+   "source_hint": "Spotify"
+  }
+ ],
+ "catalogs": {
+  "mustSee": [
+   {
+    "title": "Olsen-banden ser rødt",
+    "year": "1976",
+    "why": "Til at grine: den mest sete danske film i moderne tid.",
+    "ref": "1976-olsen-banden-ser-roedt"
+   },
+   {
+    "title": "Matador",
+    "year": "1978-82",
+    "why": "Den serie, alle kan citere, om livet i Korsbæk.",
+    "ref": "1978-matador"
+   },
+   {
+    "title": "Far til fire i byen",
+    "year": "1956",
+    "why": "Til julen, hvor den vises igen og igen.",
+    "ref": "1956-far-til-fire-i-byen"
+   },
+   {
+    "title": "Krummerne",
+    "alt": "Walter og Carlo - op på fars hat",
+    "year": "1991 / 1985",
+    "why": "Familiekomedie, de fleste danskere har set.",
+    "ref": "1991-krummerne"
+   },
+   {
+    "title": "Festen",
+    "alt": "Jagten",
+    "year": "1998 / 2012",
+    "why": "Når du er klar til noget tungere.",
+    "ref": "1998-festen"
+   },
+   {
+    "title": "Ternet Ninja",
+    "year": "2018",
+    "why": "Det, den yngre generation har set.",
+    "ref": "2018-12-25-ternet-ninja"
+   }
+  ],
+  "boxOffice": [
+   {
+    "title": "De røde heste",
+    "year": 1950,
+    "low": 2000000,
+    "high": 2600000,
+    "note": "skøn"
+   },
+   {
+    "title": "Olsen-banden ser rødt",
+    "year": 1976,
+    "low": 1201293,
+    "high": 1201669,
+    "note": null
+   },
+   {
+    "title": "Olsen-banden deruda'",
+    "year": 1977,
+    "low": 1044801,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Olsen-banden går i krig",
+    "year": 1978,
+    "low": 1005759,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Ternet Ninja",
+    "year": 2018,
+    "low": 1000000,
+    "high": null,
+    "note": "over 1 mio."
+   },
+   {
+    "title": "Walter og Carlo - op på fars hat",
+    "year": 1985,
+    "low": 953743,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Olsen-banden overgiver sig aldrig",
+    "year": 1979,
+    "low": 934878,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Ternet Ninja 2",
+    "year": 2021,
+    "low": 930000,
+    "high": null,
+    "note": "ca."
+   },
+   {
+    "title": "Far til fire i byen",
+    "year": 1956,
+    "low": 877809,
+    "high": 877839,
+    "note": null
+   },
+   {
+    "title": "Krummerne",
+    "year": 1991,
+    "low": 859383,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Den eneste ene",
+    "year": 1999,
+    "low": 820000,
+    "high": 843472,
+    "note": null
+   },
+   {
+    "title": "Klovn - The Movie",
+    "year": 2010,
+    "low": 838881,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Olsen-bandens flugt over plankeværket",
+    "year": 1981,
+    "low": 810956,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Druk",
+    "year": 2020,
+    "low": 785000,
+    "high": 802693,
+    "note": null
+   },
+   {
+    "title": "This Life",
+    "year": 2012,
+    "low": 764516,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Journal 64",
+    "year": 2018,
+    "low": 755808,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Fasandræberne",
+    "year": 2014,
+    "low": 753837,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Olsen-banden over alle bjerge",
+    "year": 1981,
+    "low": 660867,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Jagten",
+    "year": 2013,
+    "low": 653000,
+    "high": null,
+    "note": "ca."
+   },
+   {
+    "title": "Olsen-banden på sporet",
+    "year": 1975,
+    "low": 648057,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Love Is All You Need",
+    "year": 2012,
+    "low": 644729,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Olsen-bandens sidste stik",
+    "year": 1998,
+    "low": 628801,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Klassefesten 2",
+    "year": 2014,
+    "low": 596774,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Krummerne 2",
+    "year": 1992,
+    "low": 537429,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "En kongelig affære",
+    "year": 2012,
+    "low": 515921,
+    "high": 528425,
+    "note": null
+   },
+   {
+    "title": "Far til fire - gi'r aldrig op!",
+    "year": 2005,
+    "low": 506770,
+    "high": null,
+    "note": null
+   },
+   {
+    "title": "Klassefesten",
+    "year": 2011,
+    "low": 505635,
+    "high": null,
+    "note": null
+   }
+  ],
+  "singAlong": {
+   "top100": [
+    [
+     1,
+     "Lyse nætter",
+     "Alberte Winding"
+    ],
+    [
+     2,
+     "Kvinde min",
+     "Gasolin'"
+    ],
+    [
+     3,
+     "Pianomand",
+     "Kim Larsen & Bellami"
+    ],
+    [
+     4,
+     "Om lidt",
+     "Bellami"
+    ],
+    [
+     6,
+     "I morgen er der også en dag",
+     "Andreas Odbjerg"
+    ],
+    [
+     7,
+     "De smukke unge mennesker",
+     "Kim Larsen"
+    ],
+    [
+     19,
+     "Midt om natten",
+     "Kim Larsen"
+    ],
+    [
+     24,
+     "Danmark",
+     "Shu-bi-dua"
+    ],
+    [
+     28,
+     "Den røde tråd",
+     "Shu-bi-dua"
+    ],
+    [
+     30,
+     "Rabalderstræde",
+     "Gasolin'"
+    ],
+    [
+     65,
+     "Hva' gør vi nu, lille du?",
+     "Gasolin'"
+    ],
+    [
+     73,
+     "Hvalborg",
+     "Shu-bi-dua"
+    ]
+   ],
+   "top100Note": "Kim Larsen har syv sange på listen, TV-2 fire, og C.V. Jørgensen, Gasolin', Gnags, Bellami, Nik & Jay, Shu-bi-dua, The Minds of 99 og Thomas Helmig tre hver.",
+   "karaoke": [
+    [
+     "Kim Larsen",
+     [
+      "Midt om natten",
+      "Papirsklip",
+      "Kvinde min",
+      "Susan Himmelblå"
+     ]
+    ],
+    [
+     "Gasolin'",
+     [
+      "Rabalderstræde",
+      "This Is My Life"
+     ]
+    ],
+    [
+     "Shu-bi-dua",
+     [
+      "Hvalen Hvalborg",
+      "Står på en alpetop",
+      "Den røde tråd"
+     ]
+    ],
+    [
+     "Danseorkestret",
+     [
+      "Kom tilbage nu",
+      "Regndans"
+     ]
+    ],
+    [
+     "TV-2",
+     [
+      "De første kærester på månen",
+      "Bag duggede ruder"
+     ]
+    ],
+    [
+     "Thomas Helmig",
+     [
+      "Stupid Man",
+      "Det er mig der står herude og banker på",
+      "Malaga"
+     ]
+    ]
+   ],
+   "hojskole": [
+    "Der er et yndigt land",
+    "I østen stiger solen op",
+    "Det er så yndigt at følges ad",
+    "I Danmark er jeg født",
+    "Den danske sang er en ung blond pige",
+    "Jeg ved en lærkerede",
+    "Det er i dag et vejr",
+    "Se, hvilken morgenstund",
+    "Du kom med alt det der var dig"
+   ],
+   "hojskoleNote": "19. udgave har 601 sange, 161 af dem nye. Blandt de nye: Kim Larsens \"De smukke unge mennesker\", \"Om lidt bli'r her stille\" og \"Når nu min verden bliver kold og forladt\", Gasolin's \"Masser af succes\" og Gnags' \"Danmark\".",
+   "christmas": [
+    [
+     "Højt fra træets grønne top",
+     "V"
+    ],
+    [
+     "Nu er det jul igen",
+     "V"
+    ]
+   ]
+  },
+  "streaming": {
+   "artists": [
+    "Gilli",
+    "Annika",
+    "Lamin",
+    "Kesi",
+    "Artigeardit",
+    "Drake",
+    "D1MA",
+    "Mille",
+    "Benny Jamz",
+    "Justin Bieber"
+   ],
+   "songs": [
+    [
+     "Vil du noget?",
+     "Guldimund & Saveus"
+    ],
+    [
+     "En drøm om et menneske",
+     "Aphaca"
+    ],
+    [
+     "Ham med guitaren",
+     "Christopher"
+    ],
+    [
+     "Livsforladt",
+     "Annika"
+    ],
+    [
+     "Drukner",
+     "Kesi & Annika"
+    ],
+    [
+     "Flue i et spind",
+     "Aphaca"
+    ],
+    [
+     "Ringer om natten",
+     "Christopher"
+    ],
+    [
+     "Stolt",
+     "Annika & Lamin"
+    ],
+    [
+     "Man I Need",
+     "Olivia Dean"
+    ],
+    [
+     "Hele vejen",
+     "Omar & Mumle"
+    ]
+   ],
+   "note": "Spotify Wrapped 2026: danske navne har 8 af 10 kunstnere, 9 af 10 sange og 8 af 10 album.",
+   "global": [
+    [
+     "Lukas Graham",
+     17
+    ],
+    [
+     "MØ",
+     11
+    ],
+    [
+     "JON",
+     10
+    ],
+    [
+     "Aqua",
+     8.1
+    ],
+    [
+     "Enur",
+     7.9
+    ],
+    [
+     "KATO",
+     6.6
+    ],
+    [
+     "Natasja",
+     6.2
+    ],
+    [
+     "Jaxstyle",
+     5.1
+    ],
+    [
+     "MORTEN",
+     5.0
+    ],
+    [
+     "Volbeat",
+     4.5
+    ],
+    [
+     "Safri Duo",
+     4.0
+    ],
+    [
+     "Michael Learns to Rock",
+     3.9
+    ],
+    [
+     "Bombay Rockers",
+     3.8
+    ],
+    [
+     "Martin Jensen",
+     3.2
+    ],
+    [
+     "Whigfield",
+     2.7
+    ],
+    [
+     "Rhye",
+     2.7
+    ],
+    [
+     "Junior Senior",
+     2.4
+    ],
+    [
+     "WhoMadeWho",
+     2.2
+    ],
+    [
+     "Agnes Obel",
+     1.6
+    ]
+   ]
+  },
+  "people": {
+   "1900": [
+    "Niels Finsen",
+    "Carl Nielsen",
+    "Vilhelm Hammershøi",
+    "Georg Brandes",
+    "Knud Rasmussen",
+    "Ole Olsen",
+    "Jacob Ellehammer",
+    "Martin Andersen Nexø",
+    "Johannes V. Jensen",
+    "Valdemar Poulsen"
+   ],
+   "1910": [
+    "Niels Bohr",
+    "Asta Nielsen",
+    "Valdemar Psilander",
+    "Carl Nielsen",
+    "Knud Rasmussen",
+    "Christian X",
+    "August Krogh",
+    "Peter Freuchen",
+    "Benjamin Christensen",
+    "Martin Andersen Nexø"
+   ],
+   "1920": [
+    "Niels Bohr",
+    "Carl Th. Dreyer",
+    "Carl Nielsen",
+    "Knud Rasmussen",
+    "Fy og Bi",
+    "Thorvald Stauning",
+    "Christian X",
+    "Peter Freuchen",
+    "Poul Henningsen",
+    "Johannes V. Jensen"
+   ],
+   "1930": [
+    "Karen Blixen",
+    "Thorvald Stauning",
+    "Niels Bohr",
+    "Arne Jacobsen",
+    "Kaj Munk",
+    "Ole Kirk Christiansen",
+    "Carl Th. Dreyer",
+    "Poul Henningsen",
+    "Piet Hein",
+    "Christian X"
+   ],
+   "1940": [
+    "Christian X",
+    "Frederik IX",
+    "Niels Bohr",
+    "Kaj Munk",
+    "Victor Borge",
+    "Karen Blixen",
+    "Johannes V. Jensen",
+    "Hans Hedtoft",
+    "Vilhelm Buhl",
+    "Arne Jacobsen"
+   ],
+   "1950": [
+    "Dirch Passer",
+    "Ove Sprogøe",
+    "Arne Jacobsen",
+    "Jørn Utzon",
+    "Karen Blixen",
+    "Victor Borge",
+    "Frederik IX",
+    "Carl Th. Dreyer",
+    "Piet Hein",
+    "Niels Bohr"
+   ],
+   "1960": [
+    "Jørn Utzon",
+    "Arne Jacobsen",
+    "Dirch Passer",
+    "Ove Sprogøe",
+    "Ghita Nørby",
+    "Grethe og Jørgen Ingmann",
+    "Jens Otto Krag",
+    "Victor Borge",
+    "Piet Hein",
+    "Niels-Henning Ørsted Pedersen"
+   ],
+   "1970": [
+    "Margrethe II",
+    "Anker Jørgensen",
+    "Mogens Glistrup",
+    "Kim Larsen",
+    "Michael Hardinger",
+    "Ove Sprogøe",
+    "Morten Grunwald",
+    "Poul Bundgaard",
+    "Erik Balling",
+    "Jørn Utzon"
+   ],
+   "1980": [
+    "Margrethe II",
+    "Poul Schlüter",
+    "Kim Larsen",
+    "Michael Laudrup",
+    "Preben Elkjær",
+    "Morten Olsen",
+    "Bille August",
+    "Lars von Trier",
+    "Ghita Nørby",
+    "C.V. Jørgensen"
+   ],
+   "1990": [
+    "Peter Schmeichel",
+    "Brian Laudrup",
+    "Michael Laudrup",
+    "Poul Nyrup Rasmussen",
+    "Lars von Trier",
+    "Thomas Vinterberg",
+    "Mads Mikkelsen",
+    "Lene Nystrøm",
+    "Tim Christensen",
+    "Kim Larsen"
+   ],
+   "2000": [
+    "Anders Fogh Rasmussen",
+    "Helle Thorning-Schmidt",
+    "Margrethe II",
+    "Kronprinsesse Mary",
+    "Susanne Bier",
+    "Lars von Trier",
+    "Mads Mikkelsen",
+    "Nikolaj Coster-Waldau",
+    "Caroline Wozniacki",
+    "Thomas Vinterberg"
+   ],
+   "2010": [
+    "Mette Frederiksen",
+    "Lars Løkke Rasmussen",
+    "Helle Thorning-Schmidt",
+    "Mads Mikkelsen",
+    "Nikolaj Coster-Waldau",
+    "Christian Eriksen",
+    "Viktor Axelsen",
+    "Caroline Wozniacki",
+    "Lukas Forchhammer",
+    "Anders Matthesen"
+   ],
+   "2020": [
+    "Mette Frederiksen",
+    "Frederik X",
+    "Dronning Mary",
+    "Margrethe II",
+    "Mads Mikkelsen",
+    "Christian Eriksen",
+    "Viktor Axelsen",
+    "Gilli",
+    "Annika",
+    "Anders Matthesen"
+   ]
+  },
+  "year": [
+   {
+    "when": "Februar",
+    "title": "Fastelavn",
+    "what": "Børn klæder sig ud og slår katten af tønden.",
+    "v": "V",
+    "source": "https://lex.dk/fastelavn"
+   },
+   {
+    "when": "23. juni",
+    "title": "Sankt Hans aften",
+    "what": "Bål og Drachmanns \"Vi elsker vort land\".",
+    "v": "V",
+    "source": "https://da.wikipedia.org/wiki/Midsommervisen"
+   },
+   {
+    "when": "Sommer",
+    "title": "Roskilde Festival",
+    "what": "Musikfestival, holdt første gang i 1971.",
+    "v": "V",
+    "source": "https://en.wikipedia.org/wiki/Roskilde_Festival"
+   },
+   {
+    "when": "Oktober",
+    "title": "Kulturnatten",
+    "what": "Byens institutioner holder åbent om aftenen.",
+    "v": "M"
+   },
+   {
+    "when": "1. fredag i november",
+    "title": "J-dag",
+    "what": "Tuborg Julebryg kommer på hylderne kl. 20.59.",
+    "v": "V",
+    "source": "https://lex.dk/J-dag"
+   },
+   {
+    "when": "1.-24. december",
+    "title": "Julekalender",
+    "what": "Et afsnit om dagen i tv frem til juleaften.",
+    "v": "V",
+    "source": "https://lex.dk/tv-julekalender"
+   },
+   {
+    "when": "December",
+    "title": "Julefrokost, æbleskiver og gløgg",
+    "what": "Sæsonens samvær med kolleger, venner og familie.",
+    "v": "M"
+   },
+   {
+    "when": "24. december",
+    "title": "Juleaften",
+    "what": "Middag, dans om træet, sang og Disneys juleshow. Risalamanden gemmer en hel mandel, og finderen vinder mandelgaven (det med mandlen er efterprøvet).",
+    "v": "M",
+    "source": "https://da.wikipedia.org/wiki/Risalamande"
+   },
+   {
+    "when": "31. december kl. 18",
+    "title": "Kongens nytårstale",
+    "what": "Sendes på DR og TV 2.",
+    "v": "V",
+    "source": "https://www.dr.dk/nyheder/kultur/er-du-i-udlandet-saadan-ser-du-kongens-nytaarstale-i-aften"
+   },
+   {
+    "when": "Nytårsaften ved midnat",
+    "title": "Kransekage og et hop ned fra stolen",
+    "what": "Man hopper ind i det nye år fra en stol.",
+    "v": "M"
+   }
+  ],
+  "smalltalk": [
+   "Vejret",
+   "Hygge (og udlandets begejstring for ordet)",
+   "Janteloven",
+   "Cykler og cykeltyveri",
+   "Skat og velfærdsstat",
+   "Sommerhuset",
+   "København mod Jylland",
+   "Det danske sprog"
+  ],
+  "design": [
+   {
+    "name": "Arne Jacobsen",
+    "what": "Myren (1952), Syveren (1955), Ægget og Svanen (1958), alle hos Fritz Hansen",
+    "v": "V"
+   },
+   {
+    "name": "Hans J. Wegner",
+    "what": "Y-stolen CH24 (1949), Carl Hansen & Søn",
+    "v": "V"
+   },
+   {
+    "name": "Poul Henningsen",
+    "what": "PH-lamperne, PH 5 (1958), Louis Poulsen",
+    "v": "V"
+   },
+   {
+    "name": "Verner Panton",
+    "what": "Panton-stolen (1960, produceret fra 1967)",
+    "v": "V"
+   },
+   {
+    "name": "Erik Magnussen",
+    "what": "Stelton-kanden EM77 (1977)",
+    "v": "V"
+   },
+   {
+    "name": "Jørn Utzon",
+    "what": "Operahuset i Sydney (åbnet 1973)",
+    "v": "V"
+   },
+   {
+    "name": "Finn Juhl · Børge Mogensen",
+    "what": "Møbelklassikere",
+    "v": "M"
+   }
+  ],
+  "brands": [
+   {
+    "group": "Grundlagt og bekræftet",
+    "items": [
+     "LEGO (1932)",
+     "Bang & Olufsen (1925)",
+     "Carlsberg (1847)",
+     "Georg Jensen (1904)",
+     "Royal Copenhagen (1775)"
+    ],
+    "v": "V"
+   },
+   {
+    "group": "Hjem og møbler",
+    "items": [
+     "Fritz Hansen",
+     "Carl Hansen & Søn",
+     "HAY",
+     "Muuto",
+     "Normann Copenhagen",
+     "&Tradition",
+     "Stelton",
+     "Bodum",
+     "Vipp"
+    ],
+    "v": "M"
+   },
+   {
+    "group": "Hverdag og mode",
+    "items": [
+     "Pandora",
+     "Ecco",
+     "Hummel",
+     "Ganni",
+     "Bestseller (Jack & Jones, Vero Moda)",
+     "Flying Tiger Copenhagen",
+     "Jysk",
+     "Joe & the Juice"
+    ],
+    "v": "M"
+   },
+   {
+    "group": "Store virksomheder",
+    "items": [
+     "Arla",
+     "Lurpak",
+     "Danish Crown",
+     "Mærsk",
+     "Novo Nordisk",
+     "Vestas"
+    ],
+    "v": "M"
+   }
+  ],
+  "food": [
+   {
+    "group": "Klassikere",
+    "items": [
+     "Smørrebrød",
+     "Stegt flæsk med persillesovs",
+     "Frikadeller",
+     "Pølsevogn",
+     "Wienerbrød (kanelsnegl, tebirkes)",
+     "Rugbrød"
+    ],
+    "v": "M"
+   },
+   {
+    "group": "Julen",
+    "items": [
+     "Julefrokost",
+     "Æbleskiver og gløgg",
+     "Risalamande med mandelgave",
+     "Tuborg Julebryg"
+    ],
+    "v": "M"
+   },
+   {
+    "group": "At drikke",
+    "items": [
+     "Carlsberg",
+     "Tuborg",
+     "Mikkeller",
+     "To Øl",
+     "Snaps (Aalborg)",
+     "Cocio"
+    ],
+    "v": "M"
+   },
+   {
+    "group": "Steder",
+    "items": [
+     "Schønnemann (siden 1877)",
+     "Aamanns",
+     "Torvehallerne",
+     "Hart Bageri",
+     "Lagkagehuset"
+    ],
+    "v": "M"
+   }
+  ],
+  "michelin": {
+   "three": [
+    [
+     "Geranium",
+     "Østerbro, 8. sal i Parken",
+     "Rasmus Kofoed; tre stjerner siden 2016"
+    ],
+    [
+     "Jordnær",
+     "Gentofte",
+     ""
+    ],
+    [
+     "Kadeau",
+     "Christianshavn",
+     "Ny i 2026; også grøn stjerne"
+    ]
+   ],
+   "two": [
+    [
+     "Alchemist",
+     "Refshaleøen",
+     "Rasmus Munk; to stjerner siden 2020, plus grøn stjerne"
+    ],
+    [
+     "AOC",
+     "København",
+     ""
+    ],
+    [
+     "Kong Hans Kælder",
+     "København",
+     ""
+    ],
+    [
+     "Koan",
+     "København",
+     ""
+    ],
+    [
+     "Frederikshøj",
+     "Aarhus",
+     ""
+    ],
+    [
+     "Her Kirkeby Kro",
+     "Uden for København",
+     ""
+    ]
+   ],
+   "note": "Uddelingen var i Tivoli 1. juni 2026: 31 stjerner fordelt på 21 restauranter i København. Noma har ingen stjerner i 2026, og René Redzepi trådte tilbage i marts 2026.",
+   "source": "https://guide.michelin.com/fi/en/article/michelin-guide-ceremony/full-list-of-michelin-star-restaurants-in-the-nordic-countries"
+  },
+  "places": [
+   {
+    "region": "København",
+    "items": [
+     [
+      "Tivoli",
+      "V"
+     ],
+     [
+      "Nyhavn",
+      "M"
+     ],
+     [
+      "Rosenborg",
+      "M"
+     ],
+     [
+      "Christiansborg",
+      "M"
+     ],
+     [
+      "Rundetårn",
+      "M"
+     ],
+     [
+      "Den lille Havfrue",
+      "V"
+     ],
+     [
+      "Christiania",
+      "V"
+     ],
+     [
+      "Torvehallerne",
+      "M"
+     ],
+     [
+      "Bakken",
+      "V"
+     ]
+    ]
+   },
+   {
+    "region": "Sjælland",
+    "items": [
+     [
+      "Kronborg",
+      "V"
+     ],
+     [
+      "Frederiksborg",
+      "M"
+     ],
+     [
+      "Louisiana",
+      "V"
+     ],
+     [
+      "Roskilde (Vikingeskibsmuseet, domkirken)",
+      "M"
+     ],
+     [
+      "Møns Klint",
+      "M"
+     ],
+     [
+      "Frilandsmuseet",
+      "V"
+     ]
+    ]
+   },
+   {
+    "region": "Fyn",
+    "items": [
+     [
+      "Odense (H.C. Andersens Hus)",
+      "M"
+     ],
+     [
+      "Egeskov",
+      "M"
+     ],
+     [
+      "Faaborg",
+      "M"
+     ],
+     [
+      "Svendborg",
+      "M"
+     ]
+    ]
+   },
+   {
+    "region": "Jylland",
+    "items": [
+     [
+      "Aarhus (ARoS, Den Gamle By, Moesgaard)",
+      "V"
+     ],
+     [
+      "Jelling",
+      "V"
+     ],
+     [
+      "Legoland",
+      "V"
+     ],
+     [
+      "Ribe",
+      "M"
+     ],
+     [
+      "Skagen",
+      "M"
+     ],
+     [
+      "Rubjerg Knude",
+      "V"
+     ],
+     [
+      "Nationalpark Thy",
+      "V"
+     ],
+     [
+      "Ringkøbing Fjord",
+      "M"
+     ]
+    ]
+   },
+   {
+    "region": "Øerne",
+    "items": [
+     [
+      "Bornholm",
+      "M"
+     ],
+     [
+      "Fanø",
+      "M"
+     ],
+     [
+      "Rømø",
+      "M"
+     ],
+     [
+      "Samsø",
+      "M"
+     ]
+    ]
+   }
+  ],
+  "conflicts": [
+   "Jagten: premiere i Cannes i maj 2012, dansk premiere 10. januar 2013. Billettallet er dateret 2013 i én kilde.",
+   "Far til fire i byen: 877.809 eller 877.839 billetter. Vist som ca. 878.000.",
+   "Den eneste ene: 820.000 eller 843.472 billetter.",
+   "Olsen-banden ser rødt: 1.201.293 eller 1.201.669 billetter.",
+   "En kongelig affære: 515.921 eller 528.425 billetter.",
+   "Ternet Ninja: 857.818 på et tidligt tidspunkt, 929.159 i 2018, senere over 1 million.",
+   "Druk: 802.693 (Nordisk Film), ca. 785.000 (DFI-liste) eller lidt over 800.000 (DFI-tekst).",
+   "Klovn - The Final: ca. 437.000 eller 425.109 billetter.",
+   "Alchemist: to stjerner ifølge Michelin. En enkelt artikel påstår tre.",
+   "\"Danmark\": både Shu-bi-dua (1978) og Gnags (1986) har en sang med den titel. Gnags' er den, der står i Højskolesangbogen i dag.",
+   "Strømer (1976): hovedrollen spilles af Jens Okking, ikke Ole Ernst, som det oprindelige udkast sagde.",
+   "Jeanne d'Arc (1928) og Vampyr (1932) er udenlandske produktioner af den danske instruktør Dreyer, ikke danske film."
+  ]
+ },
+ "meta": {
+  "updated": "2026-12-06",
+  "note": "Ud over SIRI: ikke prøvestof. Hvert punkt er mærket V (bekræftet med kilde), M (ikke efterprøvet) eller ? (tvivl)."
+ }
+}

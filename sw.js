@@ -10,11 +10,11 @@
    it misses is still cached the first time it loads, so a forgotten entry
    costs one offline visit, not correctness. Only this site's own files are
    touched; links out to SIRI are left alone. */
-const CACHE = 'felag-v1';
+const CACHE = 'felag-v2';
 
 const SHELL = [
-  './', './index.html', './site.webmanifest', './favicon.ico',
-  './css/fonts.css', './css/app.css',
+  './', './index.html', './danmark.html', './site.webmanifest', './favicon.ico',
+  './css/fonts.css', './css/app.css', './css/danmark.css', './js/danmark.js', './data/danmark.json',
   './js/app.js', './js/cast.js', './js/ceremony.js', './js/content.js', './js/explanations.js',
   './js/halls.js', './js/icons.js', './js/map.js', './js/navigation.js', './js/profiles.js',
   './js/random.js', './js/reading.js', './js/review.js', './js/scenes.js', './js/search.js',

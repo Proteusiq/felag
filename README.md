@@ -6,7 +6,7 @@
 
 [![Open the site](https://img.shields.io/badge/Begynd%20vandringen-proteusiq.github.io%2Ffelag-d3a24c?style=for-the-badge)](https://proteusiq.github.io/felag/)
 
-[![Version](https://img.shields.io/badge/version-0.0.66-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
+[![Version](https://img.shields.io/badge/version-0.0.67-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
 [![Questions](https://img.shields.io/badge/spørgsmål-544-223448?style=flat-square)](data/questions.jsonl)
 [![Papers](https://img.shields.io/badge/prøver-14%20(2020–2026)-223448?style=flat-square)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/forberedelse-til-indfoedsretsproeven/)
 [![Price](https://img.shields.io/badge/pris-0%20kr-8fae8c?style=flat-square)](#)
@@ -149,6 +149,27 @@ put in at the beach below Hal I, and the locked half of the island stays empty
 and still. They are the guides' own drawings reused at map scale rather than six
 new silhouettes: the figure on the road has to be recognisably the person who
 greeted you, or it is just a token.
+
+## Ud over SIRI: Danmark, årti for årti
+
+The test asks what the læremateriale says. Living here asks more: which films
+everyone has seen, which songs a room sings at a julefrokost, why Euro 1992 still
+comes up, what J-dag is. **[Danmark, årti for årti](https://proteusiq.github.io/felag/danmark.html)**
+is a separate page for that, clearly marked as not exam material.
+
+- **Tidsstrømmen**: 201 entries from the Dannebrog legend to Spotify Wrapped,
+  filterable by twelve subjects and four layers (*se det først*, *syng med*,
+  *danske hits*, *kritikerrost*), searchable, with a decade rail that draws the
+  filtered entries' spread over time.
+- **Every entry is checked.** Each carries its sources and a badge; the 52
+  claims that arrived unverified were looked up, and several were wrong: *Strømer*
+  stars Jens Okking, not Ole Ernst; *Jeanne d'Arc* and *Vampyr* are foreign
+  productions by a Danish director; Gnags' "Danmark", not Shu-bi-dua's, is in
+  today's Højskolesangbog. Where sources disagree the range is shown, and the
+  lists further down that have not been checked yet say so on their face.
+- **Billetkongerne** charts the most-seen Danish films, **Syng med** the songs
+  Danes know by heart, plus streaming, ten known Danes per decade, the Danish
+  year, design, food, Michelin 2026 and places.
 
 ## Sagaerne, where the reading is done
 
@@ -347,6 +368,9 @@ js/sky.js                Stjernehimlen: the material drawn as a sky that lights 
 js/speech.js             Danish read-aloud from the device's own voice
 js/ceremony.js           the moment a paper is passed or a gate opens
 sw.js                    offline, network first; keep its file list whole
+danmark.html             Ud over SIRI: Danmark, årti for årti (not exam material)
+js/danmark.js            the timeline, filters, charts and lists on that page
+data/danmark.json        its entries and lists, written by hand, every entry flagged
 tools/content.py         uv script: fetch, read, ground in the material
 tools/kinship.py         propose and check kinship; never writes it
 tools/stories.py         check authored stories, citations and further reading

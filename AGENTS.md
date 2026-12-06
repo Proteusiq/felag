@@ -27,7 +27,14 @@ Break any of these and the project stops being what it claims to be.
    `currency.jsonl`, `kinship.jsonl`, `principles.jsonl`, `stories.jsonl` or
    `further.json` —
    those are human judgement, joined by id.
-5. **Reading is never gated.** The six halls lock to pace drilling. Sagaerne is
+5. **Ud over SIRI stays outside.** `danmark.html` and `data/danmark.json` are a
+   culture and history timeline, not exam material, and say so on the page. The
+   data is written, not generated. Every timeline entry carries a verification flag
+   (`V` with source URLs, `M` not yet checked, `?` conflicting) and the page shows
+   it; nothing from it may flow into the question bank, explanations or stories.
+   An unverified claim either gets a source or keeps its badge. It is never
+   quietly promoted.
+6. **Reading is never gated.** The six halls lock to pace drilling. Sagaerne is
    open from day one, including for locked halls.
 
 ## The harness does the judging

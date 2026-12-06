@@ -203,6 +203,11 @@ const DESTINATIONS = [
     blurb: 'SIRIs offentliggjorte prøver, én ad gangen, i den rækkefølge spørgsmålene blev stillet, på tid og med prøvens eget beståkrav.',
     tag: 'Som de blev stillet',
   },
+  {
+    id: 'danmark', da: 'Ud over SIRI', en: 'Denmark, decade by decade', accent: '--thor', icon: 'flag',
+    blurb: 'Det, danskerne ser, synger med på og taler om: film, musik, mennesker, mad og traditioner, årti for årti. Hvert punkt med kilde. Ikke prøvestof.',
+    tag: 'Danmark, årti for årti',
+  },
 ];
 
 function modeCard(mode, index) {
@@ -1797,6 +1802,7 @@ $('modes').addEventListener('click', (e) => {
   if (btn.dataset.id === 'sagaer') return reading.showIndex();
   if (btn.dataset.id === 'training') return showTraining();
   if (btn.dataset.id === 'proever') return showPapers();
+  if (btn.dataset.id === 'danmark') return location.assign('./danmark.html');
   if (btn.dataset.id === 'alting') assemblyDoor = showPath;
   openMode(btn.dataset.id);
 });
