@@ -7,6 +7,8 @@
    been looked up yet say so on their face. The page reads one written data
    file, data/danmark.json, and calls nothing outside the site. */
 
+import * as scene from './danmark-scene.js';
+
 const $ = (id) => document.getElementById(id);
 const escape = (text) => String(text ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,6 +35,33 @@ const LAYERS = {
   hit: 'Danske hits',
   critical: 'Kritikerrost',
 };
+const EXTRA_ICONS = {
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
+  headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+  calendar: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  timeline: '<path d="M4 12h16"/><circle cx="7" cy="12" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6v4m6-6v6m6-3v3"/>',
+};
+
+/* The page in order. The bar, the index in the hero and the "next chapter"
+   links all read this, so a section added here appears in all three. */
+const CHAPTERS = [
+  { id: 'must', label: 'Start her', icon: 'star', sub: (d) => `${d.catalogs.mustSee.length} ting alle har set` },
+  { id: 'tidslinjen', label: 'Tidslinjen', icon: 'timeline', sub: (d) => `${d.entries.length} punkter, årti for årti` },
+  { id: 'billetter', label: 'Billetkongerne', icon: 'film', sub: (d) => `${d.catalogs.boxOffice.length} mest sete film` },
+  { id: 'syng', label: 'Syng med', icon: 'music', sub: () => 'Sangene, alle kan udenad' },
+  { id: 'streaming', label: 'Streaming', icon: 'headphones', sub: () => 'Det, danskerne lytter til nu' },
+  { id: 'mennesker', label: 'Mennesker', icon: 'people', sub: (d) => `Ti navne i ${Object.keys(d.catalogs.people).length} årtier` },
+  { id: 'aaret', label: 'Året rundt', icon: 'calendar', sub: (d) => `${d.catalogs.year.length} faste punkter i året` },
+  { id: 'design', label: 'Design', icon: 'design-brand', sub: (d) => `${d.catalogs.design.length} klassikere og brands` },
+  { id: 'mad', label: 'Mad', icon: 'food', sub: () => 'Fra pølsevogn til Michelin' },
+  { id: 'steder', label: 'Steder', icon: 'place', sub: (d) => `${d.catalogs.places.length} egne af landet` },
+  { id: 'kilder', label: 'Kilder', icon: 'check', sub: (d) => `${d.catalogs.conflicts.length} uenigheder, åbent fortalt` },
+];
+
+/* The backdrop for each stretch of history. */
+const eraOf = (decade) => decade <= 1910 ? 'dawn' : decade <= 1940 ? 'harbour' : decade <= 1970 ? 'city' : decade <= 2000 ? 'dusk' : 'night';
+
 const BADGE = {
   V: ['v', 'Kilde'],
   M: ['m', 'Ikke efterprøvet'],
@@ -41,7 +70,7 @@ const BADGE = {
 const MONTHS = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
 
 const icon = (key, className = 'dk-icon') =>
-  `<svg class="${className}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${CATEGORIES[key]?.icon ?? ''}</svg>`;
+  `<svg class="${className}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${CATEGORIES[key]?.icon ?? EXTRA_ICONS[key] ?? ''}</svg>`;
 const badge = (flag) => {
   const [kind, label] = BADGE[flag] ?? BADGE['?'];
   return `<span class="dk-badge ${kind}" title="${flag === 'V' ? 'Efterprøvet mod en kilde' : flag === 'M' ? 'Ikke slået efter endnu' : 'Kilderne er uenige eller usikre'}">${label}</span>`;
@@ -97,27 +126,74 @@ const repeats = (entry) => Boolean(entry.metrics)
 function card(entry) {
   const cat = CATEGORIES[entry.category] ?? CATEGORIES.milestone;
   const sources = entry.sources ?? [];
-  return `<li class="dk-entry" id="e-${entry.id}" style="--cat:var(--c-${entry.category})">
-    <span class="dk-dot" aria-hidden="true">${icon(entry.category)}</span>
+  const layers = (entry.layers ?? []).filter((layer) => LAYERS[layer]);
+  // A checked entry says so once, beside the sources that checked it. Only an
+  // unchecked or disputed one earns a badge at the top, where it is seen first.
+  const proof = entry.verified === 'V'
+    ? `<span class="dk-proof" title="Efterprøvet mod en kilde">✓</span>`
+    : badge(entry.verified);
+  return `<li class="dk-entry${layers.includes('must-see') ? ' must' : ''}" id="e-${entry.id}" style="--cat:var(--c-${entry.category})">
     <article>
       <header>
+        <span class="dk-cat">${icon(entry.category)}${cat.label}</span>
         <time datetime="${escape(entry.date)}">${escape(when(entry))}</time>
-        <span class="dk-cat">${cat.label}</span>
-        ${badge(entry.verified)}
+        ${entry.verified === 'V' ? '' : badge(entry.verified)}
       </header>
-      <h3>${escape(entry.title)}${entry.en ? ` <span class="dk-en">(${escape(entry.en)})</span>` : ''}</h3>
+      <h4>${escape(entry.title)}${entry.en ? ` <span class="dk-en">${escape(entry.en)}</span>` : ''}</h4>
       ${repeats(entry) ? '' : `<p>${escape(entry.summary)}</p>`}
       ${entry.metrics ? `<p class="dk-metrics">${escape(entry.metrics)}</p>` : ''}
       ${entry.conflict ? `<p class="dk-conflict"><b>Kilder er uenige:</b> ${escape(entry.conflict)}</p>` : ''}
-      ${entry.people?.length ? `<p class="dk-people-chips">${entry.people.map((person) => `<button type="button" data-person="${escape(person)}">${escape(person)}</button>`).join('')}</p>` : ''}
+      ${layers.length ? `<p class="dk-layers-line">${layers.map((layer) => `<span class="dk-layer ${layer}">${LAYERS[layer]}</span>`).join('')}</p>` : ''}
       <footer>
-        ${(entry.layers ?? []).filter((layer) => LAYERS[layer]).map((layer) => `<span class="dk-layer ${layer}">${LAYERS[layer]}</span>`).join('')}
-        ${sources.length
-          ? `<span class="dk-sources">${sources.map((url) => `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(host(url))}</a>`).join('')}</span>`
-          : entry.source_hint ? `<span class="dk-sources"><span>${escape(entry.source_hint)}</span></span>` : ''}
+        ${entry.people?.length ? `<span class="dk-people-chips">${entry.people.map((person) => `<button type="button" data-person="${escape(person)}" title="Find ${escape(person)} på tidslinjen">${escape(person)}</button>`).join('')}</span>` : ''}
+        <span class="dk-sources">${entry.verified === 'V' ? proof : ''}${sources.length
+          ? sources.map((url) => `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(host(url))}</a>`).join('')
+          : entry.source_hint ? `<span>${escape(entry.source_hint)}</span>` : ''}</span>
       </footer>
     </article>
   </li>`;
+}
+
+/* An unfiltered decade shows its six most telling entries (four on a phone)
+   and folds the rest behind one button, so the 2020s are minutes away rather
+   than forty screens.
+   "Telling" is read from the data, not judged here: what Danes should see
+   first, then the hits, the critics' picks and the songs, then the rest, each
+   kept in date order. A filter or a search always shows everything it finds. */
+const FOLD = matchMedia('(max-width: 640px)').matches ? 4 : 6;
+const RANK = { 'must-see': 0, hit: 1, critical: 2, 'sing-along': 3 };
+const weight = (entry) => Math.min(9, ...(entry.layers ?? []).map((layer) => RANK[layer] ?? 9));
+const opened = new Set();
+const filtering = () => Boolean(state.q || state.cats.size || state.layers.size);
+
+function visible(items, decade) {
+  if (filtering() || opened.has(String(decade)) || items.length <= FOLD + 2) return items;
+  const ranked = items.map((entry, index) => [entry, index])
+    .sort((a, b) => weight(a[0]) - weight(b[0]) || a[1] - b[1])
+    .map(([entry]) => entry);
+  // At most two from one subject on the first pass, so a decade of films
+  // still shows its song, its match and its scandal before a third film.
+  const keep = new Set();
+  const per = new Map();
+  for (const entry of ranked) {
+    if (keep.size === FOLD) break;
+    if ((per.get(entry.category) ?? 0) >= 2) continue;
+    keep.add(entry);
+    per.set(entry.category, (per.get(entry.category) ?? 0) + 1);
+  }
+  for (const entry of ranked) if (keep.size < FOLD) keep.add(entry);
+  return items.filter((entry) => keep.has(entry));
+}
+
+/* A thin bar of the decade's subjects, in their colours: film-heavy, music-heavy
+   or political at a glance. */
+function mix(items) {
+  const counts = new Map();
+  items.forEach((entry) => counts.set(entry.category, (counts.get(entry.category) ?? 0) + 1));
+  const parts = [...counts].sort((a, b) => b[1] - a[1]);
+  const label = parts.map(([key, count]) => `${CATEGORIES[key]?.label ?? key} ${count}`).join(', ');
+  return `<span class="dk-mix" role="img" aria-label="${escape(label)}">${parts.map(([key, count]) =>
+    `<i style="flex:${count}; background:var(--c-${key})" title="${escape(CATEGORIES[key]?.label ?? key)}: ${count}"></i>`).join('')}</span>`;
 }
 
 function renderTimeline(entries) {
@@ -131,11 +207,21 @@ function renderTimeline(entries) {
   $('dkCount').textContent = shown.length === entries.length
     ? `${entries.length} punkter`
     : `${shown.length} af ${entries.length} punkter`;
-  $('dkTimeline').innerHTML = shown.length ? [...decades].map(([decade, items]) => `
-    <section class="dk-decade" id="d-${decade}" data-decade="${decade}">
-      <h3 class="dk-decade-title"><span>${decadeName(decade)}</span><small>${items.length} ${items.length === 1 ? 'punkt' : 'punkter'}</small></h3>
-      <ol>${items.map(card).join('')}</ol>
-    </section>`).join('')
+  $('dkTimeline').innerHTML = shown.length ? [...decades].map(([decade, items]) => {
+    const list = visible(items, decade);
+    const hidden = items.length - list.length;
+    const isOpen = opened.has(String(decade)) && !filtering() && items.length > FOLD + 2;
+    return `<section class="dk-decade era-${eraOf(decade)}" id="d-${decade}" data-decade="${decade}">
+      <header class="dk-decade-head">
+        <h3 class="dk-decade-title">${decadeName(decade)}</h3>
+        <p class="dk-decade-meta"><b>${items.length}</b> ${items.length === 1 ? 'punkt' : 'punkter'}</p>
+        ${mix(items)}
+      </header>
+      <ol class="dk-cards">${list.map(card).join('')}</ol>
+      ${hidden ? `<button type="button" class="dk-more" data-open="${decade}">Vis alle ${items.length} fra ${decadeName(decade).toLowerCase()} <small>${hidden} mere</small></button>` : ''}
+      ${isOpen ? `<button type="button" class="dk-more less" data-close="${decade}">Vis færre fra ${decadeName(decade).toLowerCase()}</button>` : ''}
+    </section>`;
+  }).join('')
     : `<p class="dk-empty">Intet matcher. <button type="button" id="dkReset">Nulstil filtrene</button></p>`;
   document.getElementById('dkReset')?.addEventListener('click', reset);
 
@@ -150,19 +236,44 @@ function renderTimeline(entries) {
     </button>`;
   }).join('');
   $('dkRailCount').textContent = $('dkCount').textContent;
-  markDecade();
+  follow();
 }
 
-/* The decade being read is the last one whose heading has passed the rail. */
-function markDecade() {
-  const line = $('dkDecades').getBoundingClientRect().bottom + 40;
-  let current = null;
-  document.querySelectorAll('.dk-decade').forEach((section) => {
-    if (section.getBoundingClientRect().top < line) current = section.dataset.decade;
+/* One pass per frame on scroll: which chapter is being read, which decade
+   inside the timeline, how far down the page, and so which backdrop. */
+function follow() {
+  const bar = $('dkBar').getBoundingClientRect().bottom;
+  const line = bar + innerHeight * 0.3;
+  let chapter = 'start';
+  document.querySelectorAll('main > section[data-era]').forEach((section) => {
+    if (section.getBoundingClientRect().top < line) chapter = section.id;
   });
+  let decade = null;
+  const railLine = Math.max($('dkDecades').getBoundingClientRect().bottom + 40, innerHeight * 0.4);
+  document.querySelectorAll('.dk-decade').forEach((section) => {
+    if (section.getBoundingClientRect().top < railLine) decade = section.dataset.decade;
+  });
+
+  const section = document.getElementById(chapter);
+  const era = section?.dataset.era === 'decade' ? eraOf(Number(decade ?? 1890)) : section?.dataset.era;
+  scene.set(era ?? 'dawn');
+
+  $('dkChapters').querySelectorAll('a').forEach((link) => {
+    const here = link.hash === `#${chapter}`;
+    if (here && !link.classList.contains('here')) {
+      const nav = $('dkChapters');
+      if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: link.offsetLeft - nav.clientWidth / 2 + link.offsetWidth / 2, behavior: still.matches ? 'auto' : 'smooth' });
+    }
+    link.classList.toggle('here', here);
+    if (here) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+  });
+  document.body.classList.toggle('at-top', scrollY < innerHeight * 0.45);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('dkProgress').style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0})`;
+
   const rail = $('dkRail');
   rail.querySelectorAll('button').forEach((button) => {
-    const here = button.dataset.decade === current;
+    const here = chapter === 'tidslinjen' && button.dataset.decade === decade;
     if (here && !button.classList.contains('here') && rail.scrollWidth > rail.clientWidth) {
       // Keep the decade being read in view on a narrow rail, without moving the page.
       rail.scrollTo({ left: button.offsetLeft - rail.clientWidth / 2 + button.offsetWidth / 2, behavior: still.matches ? 'auto' : 'smooth' });
@@ -194,7 +305,12 @@ function reset() {
 }
 
 function jumpTo(id) {
-  if (state.q || state.cats.size || state.layers.size) reset();
+  if (filtering()) reset();
+  const entry = entries.find((item) => item.id === id);
+  if (entry && !document.getElementById(`e-${id}`)) {
+    opened.add(String(decadeKey(decadeOf(entry))));
+    renderTimeline(entries);
+  }
   const target = document.getElementById(`e-${id}`);
   if (!target) return;
   target.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
@@ -224,14 +340,30 @@ function renderHero(data) {
       <i style="--p:${share}%"></i>
     </div>
     <p><b>${counts.V} af ${data.entries.length}</b> punkter på tidslinjen er efterprøvet mod ${sources.size} kilder, du selv kan åbne.
-    ${counts.M ? `${counts.M} er ikke slået efter endnu og er mærket.` : 'Lister længere nede, der ikke er slået efter endnu, er mærket.'}</p>`;
-  const first = Math.min(...data.entries.map((entry) => Number(entry.date.slice(0, 4))));
-  $('dkStats').innerHTML = [
-    [data.entries.length, 'punkter'],
-    [new Set(data.entries.map((entry) => entry.category)).size, 'emner'],
-    [`${new Date().getFullYear() - first}`, 'års historie'],
-    [data.catalogs.boxOffice.length, 'billetkonger'],
-  ].map(([value, label]) => `<span><b>${value}</b>${label}</span>`).join('');
+    ${counts.M ? `${counts.M} er ikke slået efter endnu og er mærket.` : 'Lister længere nede, der ikke er slået efter endnu, er mærket.'}
+    <a href="#kilder">Se, hvor kilderne er uenige →</a></p>`;
+}
+
+function renderChapters(data) {
+  $('dkChapters').innerHTML = CHAPTERS.map((chapter) =>
+    `<a href="#${chapter.id}">${escape(chapter.label)}</a>`).join('');
+  // Kilder is reached from the trust note right above the index instead.
+  $('dkIndex').innerHTML = CHAPTERS.filter((chapter) => chapter.id !== 'kilder').map((chapter, index) => `
+    <a href="#${chapter.id}" style="--d:${(index * 0.04).toFixed(2)}s">
+      <span class="dk-index-icon">${icon(chapter.icon)}</span>
+      <b>${escape(chapter.label)}</b>
+      <small>${escape(chapter.sub(data))}</small>
+    </a>`).join('');
+  // Every chapter ends by pointing at the next, so the page reads on without
+  // a trip back to the top.
+  CHAPTERS.forEach((chapter, index) => {
+    const next = CHAPTERS[index + 1];
+    const section = document.getElementById(chapter.id);
+    if (!section || section.querySelector(':scope > .dk-next')) return;
+    section.insertAdjacentHTML('beforeend', next
+      ? `<a class="dk-next" href="#${next.id}"><span>Næste kapitel</span><b>${icon(next.icon)}${escape(next.label)}</b><small>${escape(next.sub(data))}</small><i aria-hidden="true">→</i></a>`
+      : `<a class="dk-next" href="./"><span>Det var Danmark ud over SIRI</span><b>${icon('star')}Tilbage til Félag</b><small>Og videre med træningen til prøven</small><i aria-hidden="true">→</i></a>`);
+  });
 }
 
 function renderMust(data) {
@@ -311,6 +443,11 @@ function renderPeople(data, decade) {
     <button type="button" role="tab" data-decade="${key}" aria-selected="${key === current}">${key}'erne</button>`).join('');
   $('dkPeople').innerHTML = `<p class="dk-panel-flag">${badge('M')} Listerne er ikke slået efter som helhed. Navne, der også står på tidslinjen, er efterprøvet dér.</p>
     <ol class="dk-names">${data.catalogs.people[current].map((name, index) => `<li style="--d:${index * 0.03}s"><button type="button" data-person="${escape(name)}"><b>${index + 1}</b>${escape(name)}</button></li>`).join('')}</ol>`;
+  // The newest decade opens first and sits at the far end of the row; bring
+  // it into view without moving the page.
+  const tabs = $('dkPeopleTabs');
+  const chosen = tabs.querySelector('[aria-selected="true"]');
+  if (chosen) tabs.scrollLeft = chosen.offsetLeft + chosen.offsetWidth - tabs.clientWidth + 8;
 }
 
 function renderYear(data) {
@@ -377,7 +514,9 @@ async function main() {
   readHash();
   $('dkQuery').value = state.q;
 
+  scene.mount($('dkScene'));
   renderHero(data);
+  renderChapters(data);
   renderMust(data);
   update();
   renderBox(data);
@@ -391,10 +530,31 @@ async function main() {
   renderConflicts(data);
 
   let frame = 0;
-  addEventListener('scroll', () => {
+  const soon = () => {
     cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(markDecade);
-  }, { passive: true });
+    frame = requestAnimationFrame(follow);
+  };
+  addEventListener('scroll', soon, { passive: true });
+  // The bar grows a second row on a phone; everything pinned below it, and
+  // every jump to an anchor, has to know how tall it really is.
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--bar-h', `${$('dkBar').offsetHeight}px`);
+    soon();
+  }).observe($('dkBar'));
+  $('dkTimeline').addEventListener('click', (event) => {
+    const more = event.target.closest('[data-open]')?.dataset.open;
+    const less = event.target.closest('[data-close]')?.dataset.close;
+    if (more) {
+      opened.add(more);
+      renderTimeline(entries);
+      document.querySelector(`[data-close="${more}"]`)?.focus({ preventScroll: true });
+    }
+    if (less) {
+      opened.delete(less);
+      renderTimeline(entries);
+      document.getElementById(`d-${less}`)?.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
   $('dkToFilters').addEventListener('click', () => {
     $('dkControls').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
     setTimeout(() => $('dkQuery').focus({ preventScroll: true }), still.matches ? 0 : 400);

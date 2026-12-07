@@ -18,32 +18,29 @@
 <body class="dk">
 
 <a class="dk-skip" href="#tidslinjen">Spring til tidslinjen</a>
+<div class="dk-scene" id="dkScene" aria-hidden="true"></div>
 
-<header class="dk-bar">
+<header class="dk-bar" id="dkBar">
   <a class="dk-back" href="./" aria-label="Tilbage til Félag">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 5-7 7 7 7M8 12h11"/></svg>
     <span>Félag</span>
   </a>
   <span class="dk-bar-title">Ud over SIRI</span>
-  <nav class="dk-bar-links" aria-label="Afsnit">
-    <a href="#tidslinjen">Tidslinjen</a>
-    <a href="#syng">Syng med</a>
-    <a href="#billetter">Billetkongerne</a>
-    <a href="#aaret">Danskernes år</a>
-  </nav>
+  <nav class="dk-chapters" id="dkChapters" aria-label="Kapitler"></nav>
+  <span class="dk-progress" aria-hidden="true"><i id="dkProgress"></i></span>
 </header>
 
 <main>
-  <section class="dk-hero" aria-labelledby="dkTitle">
-    <svg class="dk-flag" viewBox="0 0 370 280" aria-hidden="true"><rect width="370" height="280" fill="#c8102e"/><rect x="120" width="40" height="280" fill="#efe3c8"/><rect y="120" width="370" height="40" fill="#efe3c8"/></svg>
+  <section class="dk-hero" id="start" data-era="dawn" aria-labelledby="dkTitle">
     <p class="dk-kicker"><span class="dk-pill">Ud over SIRI</span> Ikke prøvestof · til at forstå Danmark</p>
     <h1 id="dkTitle">Danmark, <em>årti for årti</em></h1>
     <p class="dk-lead">Det, danskerne ser, synger med på, er stolte af, griner af og taler om. Film og fjernsyn, musik, mennesker, sport, politik, skandaler, design, mad, steder og traditioner, lagt ud langs tiden.</p>
     <div class="dk-trust" id="dkTrust"></div>
-    <div class="dk-hero-stats" id="dkStats"></div>
+    <h2 class="dk-index-title">Hvor vil du begynde?</h2>
+    <nav class="dk-index" id="dkIndex" aria-label="Kapitler på siden"></nav>
   </section>
 
-  <section class="dk-section" id="must" aria-labelledby="mustTitle">
+  <section class="dk-section" id="must" data-era="dawn" aria-labelledby="mustTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">Kom godt i gang</p>
       <h2 id="mustTitle">Det, alle danskere har set</h2>
@@ -52,7 +49,7 @@
     <ol class="dk-must" id="dkMust"></ol>
   </section>
 
-  <section class="dk-section dk-timeline-section" id="tidslinjen" aria-labelledby="timelineTitle">
+  <section class="dk-section dk-timeline-section" id="tidslinjen" data-era="decade" aria-labelledby="timelineTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">Tidslinjen</p>
       <h2 id="timelineTitle">Fra Dannebrog til Spotify Wrapped</h2>
@@ -79,7 +76,7 @@
     <div class="dk-timeline" id="dkTimeline"></div>
   </section>
 
-  <section class="dk-section" id="billetter" aria-labelledby="boxTitle">
+  <section class="dk-section" id="billetter" data-era="night" aria-labelledby="boxTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">Billetkongerne</p>
       <h2 id="boxTitle">De mest sete danske film</h2>
@@ -88,7 +85,7 @@
     <ol class="dk-bars" id="dkBox"></ol>
   </section>
 
-  <section class="dk-section" id="syng" aria-labelledby="singTitle">
+  <section class="dk-section" id="syng" data-era="dusk" aria-labelledby="singTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">Syng med</p>
       <h2 id="singTitle">Sangene, danskerne kan udenad</h2>
@@ -96,7 +93,7 @@
     <div class="dk-grid dk-sing" id="dkSing"></div>
   </section>
 
-  <section class="dk-section" id="streaming" aria-labelledby="streamTitle">
+  <section class="dk-section" id="streaming" data-era="night" aria-labelledby="streamTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">I ørerne nu</p>
       <h2 id="streamTitle">Det, danskerne streamer</h2>
@@ -104,7 +101,7 @@
     <div class="dk-grid dk-stream" id="dkStream"></div>
   </section>
 
-  <section class="dk-section" id="mennesker" aria-labelledby="peopleTitle">
+  <section class="dk-section" id="mennesker" data-era="city" aria-labelledby="peopleTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">Kendte danskere</p>
       <h2 id="peopleTitle">Ti navne for hvert årti</h2>
@@ -114,7 +111,7 @@
     <div class="dk-people" id="dkPeople" role="tabpanel"></div>
   </section>
 
-  <section class="dk-section" id="aaret" aria-labelledby="yearTitle">
+  <section class="dk-section" id="aaret" data-era="harbour" aria-labelledby="yearTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">Det, danskerne taler om</p>
       <h2 id="yearTitle">Danskernes år</h2>
@@ -123,7 +120,7 @@
     <div class="dk-talk" id="dkTalk"></div>
   </section>
 
-  <section class="dk-section" id="design" aria-labelledby="designTitle">
+  <section class="dk-section" id="design" data-era="city" aria-labelledby="designTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">Design og brands</p>
       <h2 id="designTitle">Enkelt, funktionelt og bygget til at holde</h2>
@@ -131,7 +128,7 @@
     <div class="dk-grid" id="dkDesign"></div>
   </section>
 
-  <section class="dk-section" id="mad" aria-labelledby="foodTitle">
+  <section class="dk-section" id="mad" data-era="dusk" aria-labelledby="foodTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">Mad, drikke og stjerner</p>
       <h2 id="foodTitle">Fra pølsevogn til tre stjerner</h2>
@@ -139,7 +136,7 @@
     <div class="dk-grid" id="dkFood"></div>
   </section>
 
-  <section class="dk-section" id="steder" aria-labelledby="placesTitle">
+  <section class="dk-section" id="steder" data-era="dawn" aria-labelledby="placesTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">Steder</p>
       <h2 id="placesTitle">Steder, danskerne sender dig hen</h2>
@@ -147,7 +144,7 @@
     <div class="dk-grid dk-places" id="dkPlaces"></div>
   </section>
 
-  <section class="dk-section" id="kilder" aria-labelledby="sourcesTitle">
+  <section class="dk-section" id="kilder" data-era="night" aria-labelledby="sourcesTitle">
     <header class="dk-section-head">
       <p class="dk-section-kicker">Ærlighed</p>
       <h2 id="sourcesTitle">Hvor kilderne er uenige, og hvad der blev rettet</h2>

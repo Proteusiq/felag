@@ -6,7 +6,7 @@
 
 [![Open the site](https://img.shields.io/badge/Begynd%20vandringen-proteusiq.github.io%2Ffelag-d3a24c?style=for-the-badge)](https://proteusiq.github.io/felag/)
 
-[![Version](https://img.shields.io/badge/version-0.0.67-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
+[![Version](https://img.shields.io/badge/version-0.0.68-d3a24c?style=flat-square)](https://github.com/Proteusiq/felag/releases)
 [![Questions](https://img.shields.io/badge/spørgsmål-544-223448?style=flat-square)](data/questions.jsonl)
 [![Papers](https://img.shields.io/badge/prøver-14%20(2020–2026)-223448?style=flat-square)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/forberedelse-til-indfoedsretsproeven/)
 [![Price](https://img.shields.io/badge/pris-0%20kr-8fae8c?style=flat-square)](#)
@@ -160,7 +160,14 @@ is a separate page for that, clearly marked as not exam material.
 - **Tidsstrømmen**: 201 entries from the Dannebrog legend to Spotify Wrapped,
   filterable by twelve subjects and four layers (*se det først*, *syng med*,
   *danske hits*, *kritikerrost*), searchable, with a decade rail that draws the
-  filtered entries' spread over time.
+  filtered entries' spread over time. Each decade shows its six most telling
+  entries in a grid and folds the rest behind *Vis alle*.
+- **A backdrop that travels through time**: the village at dawn (windmill,
+  stepped-gable church, Dannebrog in the garden), the harbour, the copper-roofed
+  city, the bridge at dusk and the turbines at night, crossfading with the
+  decade you are reading.
+- **Chapters**: an index in the hero, a chapter bar with a reading line, and a
+  *Næste kapitel* link closing every section.
 - **Every entry is checked.** Each carries its sources and a badge; the 52
   claims that arrived unverified were looked up, and several were wrong: *Strømer*
   stars Jens Okking, not Ole Ernst; *Jeanne d'Arc* and *Vampyr* are foreign
@@ -370,6 +377,7 @@ js/ceremony.js           the moment a paper is passed or a gate opens
 sw.js                    offline, network first; keep its file list whole
 danmark.html             Ud over SIRI: Danmark, årti for årti (not exam material)
 js/danmark.js            the timeline, filters, charts and lists on that page
+js/danmark-scene.js      its backdrop: five eras of Danish landscape, drawn as SVG
 data/danmark.json        its entries and lists, written by hand, every entry flagged
 tools/content.py         uv script: fetch, read, ground in the material
 tools/kinship.py         propose and check kinship; never writes it
